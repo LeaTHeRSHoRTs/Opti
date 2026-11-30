@@ -11,7 +11,7 @@ import './namespaces.d.ts';
 import './alterations.d.ts';
 import './classes.d.ts';
 import './interfaces.d.ts';
-import './struct.d.ts.ignore';
+import './struct.d.ts';
 
 declare global {
     //------------------------------------- Global Functions  -------------------------------------
@@ -37,6 +37,7 @@ declare global {
      * @opti
      * @since 1.0.0
      * @param condition The condition to test
+     * @param reason The reason that this conditional failed
      * @throws {AssertionError} Throws if the assertion fails
      * @example
      * ```ts
@@ -49,7 +50,7 @@ declare global {
      * console.log(myVar); // Will not log if myVar is 32 before the assertion
      * ```
      */
-    function assert(condition: boolean): asserts condition;
+    function assert(condition: boolean, reason?: string): asserts condition;
 
     /**
      * Checks whether the value given is empty, `null`, or `undefined`
@@ -288,6 +289,13 @@ declare global {
      * @since 1.0.0
      */
     var Opti: Opti;
+
+    /**
+     * A Struct class for runtime representations of data structures
+     * @opti
+     * @since 1.0.0
+     */
+    var Struct: StructStatic;
 
     /**
      * A placeholder value that can be used anywhere, but cannot be used at runtime. Usually for use when developing website or web apps

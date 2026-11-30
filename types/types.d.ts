@@ -10,8 +10,15 @@ type _ = unknown;
  * @opti
  * @since 1.0.0
  */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line @typescript-eslint/no-explicit-any
 type placeholder<T = _, U = _, V = _, W = _, X = _, Y = _, Z = _> = any;
+
+/**
+ * Detects if the type T matches any
+ * @opti
+ * @since 1.0.0
+ */
+type IsAny<T> = 0 extends (1 & T) ? true : false;
 
 /** 
  * Represents a key in a key-value object

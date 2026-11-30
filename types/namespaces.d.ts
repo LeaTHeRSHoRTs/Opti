@@ -319,6 +319,13 @@ declare namespace Arr {
      */
     type Present<T = unknown> = [T, ...T[]];
 
+    /**
+     * Represents an array with at least `U` values
+     * @opti
+     * @since 1.0.0
+     */
+    type Min<T, U extends number, A extends T[] = []> = A['length'] extends U ? [...A, ...T[]] : Min<T, U, [...A, T]>;
+
     /** 
      * The sort mode for arrays 
      * @opti

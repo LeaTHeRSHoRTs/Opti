@@ -21,7 +21,7 @@ describe("Document.ready", () => {
 
 describe("Document.leaving", () => {
     it("should run when the user attempts to leave using beforeunload", () => {
-        const callback = vi.fn();
+        const callback = vi.fn<() => void>();
     
         document.leaving(callback);
         window.dispatchEvent(new Event("beforeunload"));
@@ -30,7 +30,7 @@ describe("Document.leaving", () => {
     });
     
     it("should run when the user attempts to leave using pagehide", () => {
-        const callback = vi.fn();
+        const callback = vi.fn<() => void>();
     
         document.leaving(callback);
         window.dispatchEvent(new Event("pagehide"));
@@ -39,7 +39,7 @@ describe("Document.leaving", () => {
     });
     
     it("should run when the user attempts to leave using visibilitychange", () => {
-        const callback = vi.fn();
+        const callback = vi.fn<() => void>();
     
         Object.defineProperty(document, "visibilityState", {
             configurable: true,

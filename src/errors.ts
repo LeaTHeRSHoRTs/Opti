@@ -42,6 +42,10 @@ export class AccessError extends Error {
     name = "AccessError";
 }
 export class AssertionError extends Error {
+    constructor(message?: string) {
+        super("Assertion failed" + (message ? `: ${message}` : ""));
+    }
+
     name = "AssertionError";
 }
 export class FetchError extends Error {

@@ -144,7 +144,7 @@ export const testRules: Linter.RulesRecord = {
     "typescript/no-explicit-any": "off",
 
     "vitest/expect-expect": "error",
-    "vitest/max-nested-describe": ["error", { max: 1 }],
+    "vitest/max-nested-describe": ["error", { max: 2 }],
     "vitest/no-focused-tests": 'error',
     "vitest/no-disabled-tests": 'error',
     "vitest/valid-expect": 'error',

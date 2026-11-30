@@ -66,7 +66,7 @@ describe("sleep", () => {
 
         await promise; // ensures microtasks resolve
 
-        callback()
+        callback();
 
         expect(callback).toHaveBeenCalledTimes(1);
     });

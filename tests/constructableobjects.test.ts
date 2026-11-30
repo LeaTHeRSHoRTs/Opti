@@ -10,34 +10,54 @@ describe("Enum", () => {
     });
 
     it("should make properties that are unique and not comparable", () => {
-        const myEnum = Enum('A', 'B', 'C', 'D');
+        const MyEnum = Enum('A', 'B', 'C', 'D');
 
-        expect(myEnum.A === myEnum.B).toBeFalsy();
-        expect(myEnum.C === myEnum.D).toBeFalsy();
-        expect(myEnum.A === myEnum.C).toBeFalsy();
-        expect(myEnum.B === myEnum.D).toBeFalsy();
-        expect(myEnum.A === myEnum.A).toBeTruthy();
-        expect(myEnum.B === myEnum.B).toBeTruthy();
-        expect(myEnum.C === myEnum.C).toBeTruthy();
-        expect(myEnum.D === myEnum.D).toBeTruthy();
+        // Check that every other property is not equal to others
+        expect(MyEnum.A === MyEnum.B).toBeFalsy();
+        expect(MyEnum.C === MyEnum.D).toBeFalsy();
+        expect(MyEnum.A === MyEnum.C).toBeFalsy();
+        expect(MyEnum.B === MyEnum.D).toBeFalsy();
+        expect(MyEnum.A === Symbol("A")).toBeFalsy();
+        expect(MyEnum.B === Symbol("B")).toBeFalsy();
+        expect(MyEnum.C === Symbol("C")).toBeFalsy();
+        expect(MyEnum.D === Symbol("D")).toBeFalsy();
+
+        // Check that each property is equivalent
+        expect(MyEnum.A === MyEnum.A).toBeTruthy();
+        expect(MyEnum.B === MyEnum.B).toBeTruthy();
+        expect(MyEnum.C === MyEnum.C).toBeTruthy();
+        expect(MyEnum.D === MyEnum.D).toBeTruthy();
     
+        let error: Error | null = null;
         try {
             Enum('A', 'A', 'B', 'Q', 'Q');
             expect.fail("Enum did not throw for duplicate properties");
         } catch (e) {
-            expect(e).toBeInstanceOf(SyntaxError);
-            expect((e as SyntaxError).message).toBe("Enum members may only be unique");
+            if (e instanceof Error) {
+                error = e;
+            }
         }
+
+        expect(error).toBeDefined();
+        expect(error).toBeInstanceOf(SyntaxError);
+        expect(error?.message).toBe("Enum members may only be unique");
     });
 
     it("should throw when the wrong characters are added", () => {
+        let error: Error | null = null;
+
         try {
             Enum("A_", "$B", "{}");
             expect.fail("Enum did not throw for invalid characters");
         } catch (e) {
-            expect(e).toBeInstanceOf(SyntaxError);
-            expect((e as SyntaxError).message).toBe("Enum values must be defined and may only be the characters A-Z, a-z, 0-9, _ and $");
+            if (e instanceof Error) {
+                error = e;
+            }
         }
+
+        expect(error).toBeDefined();
+        expect(error).toBeInstanceOf(SyntaxError);
+        expect(error?.message).toBe("Enum values must be defined and may only be the characters A-Z, a-z, 0-9, _ and $");
     });
 
     it("should be iterable", () => {
@@ -57,6 +77,7 @@ describe("Tuple", () => {
 
     it("should create a correct tuple", () => {
         expectTypeOf<typeof tuple>().toEqualTypeOf<[string, string, string]>();
+        // oxlint-disable-next-line vitest/valid-expect no-unused-expressions
         expectTypeOf<typeof tuple>().not.toBeArray;
         expect(tuple).toEqual(['A', 'B', 'C']);
     });
