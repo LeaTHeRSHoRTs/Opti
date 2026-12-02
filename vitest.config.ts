@@ -35,7 +35,8 @@ export default defineConfig({
                         provider: playwright(),
                         instances: [{ browser: "chromium" }],
                         headless: true
-                    }
+                    },
+                    setupFiles: ["./internal/vitest.setup.ts"]
                 }
             },
             {
@@ -58,8 +59,7 @@ export default defineConfig({
                     }
                 }
             }
-        ],
-        setupFiles: ["./internal/vitest.setup.ts"]
+        ]
     },
     server: { fs: { allow: ["../"] } }
 });

@@ -1,14 +1,9 @@
 declare global {
     interface Struct<T = _> {
-        toString(): string;
-        validate(value: unknown): value is T;
+        // oxlint-disable-next-line id-match
+        readonly __brand: T
     }
 
-    /**
-     * The namespace holding all `Struct` types
-     * @opti
-     * @since 1.0.0
-     */
     namespace Struct {
         /**
          * Unwraps structs, turning all nested `Struct` types into their primitives
@@ -20,6 +15,20 @@ declare global {
                 T extends readonly unknown[] ? { [K in keyof T]: Unwrap<T[K]> } :
                     T extends object ? { [K in keyof T]: Unwrap<T[K]> } :
                         T;
+
+        /**
+         * Represents a Struct object parsed from a object full of structs
+         * @opti
+         * @since 1.0.0
+         */
+        type Object<T extends object> = Struct<Unwrap<T>>;
+        
+        /**
+         * Represents a Struct array parsed from an array full of structs
+         * @opti
+         * @since 1.0.0
+         */
+        type Array<T extends Struct> = Struct<Unwrap<T>[]>;
     }
 
     interface StructStatic {
@@ -57,7 +66,7 @@ declare global {
         /**
          * Represents any non-null object.
          * @opti
-         * @since 1.0.0
+         * @since 1.0.0type Object<T extends object> = Struct<Unwrap<T>>;
          */
         Object: Struct<object>;
         /**
@@ -94,9 +103,9 @@ declare global {
         // Complex data type construction
         object<T extends Record<Key, Struct>>(obj: T): Struct.Object<T>;
 
-        array<T>(...types: Arr.Present<Struct<T>>): Struct.Array<T>;
+        array<T extends readonly Struct[]>(...types: Arr.Present<T[number]>): Struct.Array<T[number]>;
 
-        union<T>(...types: Arr.Min<Struct<T>, 2>): Struct.Tuple<T>;
+        union<T extends Arr.Min<Struct<T>, 2>>(...types: T): Struct<T[number]>;
 
         // Static comparison functions
         /**

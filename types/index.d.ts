@@ -423,7 +423,7 @@ declare global {
          * const text = document.createTextNode("Element Text");
          * const text = el.getAncestor(1);
          */
-        ancestor(level: number): ParentNode | null;
+        ancestor<T extends Node = Node>(level: number): T | null;
         /** 
          * Gets the element's ancestor based on a css selector
          * @opti

@@ -86,11 +86,13 @@ export function getParent(this: ChildNode): ParentNode | null {
     return this.parentElement;
 };
 
-export function getAncestor(this: Node, arg: string | number): ParentNode | Element | null {
+export function getAncestor(this: Node, arg: string | number): Node | null {
     // Case 1: numeric level
     if (typeof arg === 'number') {
-        let node: Func.Ret<typeof getAncestor> = this.parentElement;
-        for (let i = 0; i < arg; i++) {
+        if (arg === 0) return this;
+
+        let node = this.parentNode;
+        for (let i = 1; i < arg; i++) {
             if (!node) return null;
             node = node.parentNode;
         }

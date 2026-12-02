@@ -1,12 +1,14 @@
 // oxlint-disable esdoc/require-tags, esdoc/require-param, esdoc/require-example
 
-declare interface ParentNode extends Node {
+declare interface Node extends EventTarget {
     /** @deprecated Use {@link Node.parent} instead. */
     readonly parentElement: HTMLElement | null;
 
     /** @deprecated Use {@link Node.parent} instead. */
     readonly parentNode: ParentNode | null;
+}
 
+declare interface ParentNode extends Node {
     /** @deprecated Use {@link Node.$} instead. */
     querySelector: ParentNode['querySelector'];
 

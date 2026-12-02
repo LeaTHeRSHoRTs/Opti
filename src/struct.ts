@@ -12,7 +12,9 @@ type _StructType = {
     elements: _StructType[]
 };
 
-class Struct<T = _> {
+export class Struct<T = _> {
+    declare readonly __brand: T;
+
     #rep: string;
     #type: _StructType;
     #validator: (value: unknown) => value is T;
@@ -71,8 +73,8 @@ class Struct<T = _> {
         return struct.#validator(value);
     }
 
-    public static object<U extends Record<PropertyKey, Struct>>(obj: U): Struct<Struct.Unwrap<U>> {
-        const children = new Map<PropertyKey, _StructType>();
+    public static object<U extends Record<Key, Struct>>(obj: U): Struct.Object<U> {
+        const children = new Map<Key, _StructType>();
 
         // Map over the properties
         for (const key of Reflect.ownKeys(obj)) {

@@ -14,6 +14,7 @@ const Lists =    await import('./collections');
 const Arrays =   await import('./arrays');
 const Misc =     await import('./misc');
 const Reg =      await import('./registry');
+const StructClass = await import("./struct");
 
 globalThis.Opti = {
     crafty: false,
@@ -28,6 +29,10 @@ globalThis.RegistryError = Errors.RegistryError;
 globalThis.Registries = Reg.Registries;
 globalThis.InternalRegistries = Reg.InternalRegistries;
 globalThis.Future = Promise;
+
+//@ts-expect-error Not assignable because of #private properties
+globalThis.Struct = StructClass.Struct;
+console.log("AFTER STRUCT:", typeof globalThis.Struct);
 Array.prototype.asArr = Arrays.asArr;
 Object.assign(globalThis, Errors);
 
