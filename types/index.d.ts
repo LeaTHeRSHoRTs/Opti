@@ -1,4 +1,4 @@
-// eslint-disable-next-line esdoc/require-tags
+// eslint-disable-next-line jsdoc-js/require-tags
 /**
  * @file opti.lib.d.ts
  * @description Main type declarations for the Opti library
@@ -11,6 +11,7 @@ import './namespaces.d.ts';
 import './alterations.d.ts';
 import './classes.d.ts';
 import './interfaces.d.ts';
+import './errors.d.ts';
 import './struct.d.ts';
 
 declare global {
@@ -160,31 +161,7 @@ declare global {
      * @since 1.0.0
      * @extends Error
      */
-    var NotImplementedError: NotImplementedErrorConstructor;
-
-    /**
-     * Error for unimplemented functions, objects, classes, and others
-     * @opti
-     * @since 1.0.0
-     * @extends Error
-     */
-    var HierarchyError: HierarchyErrorConstructor;
-
-    /**
-     * Error for unknown causes
-     * @opti
-     * @since 1.0.0
-     * @extends Error
-     */
-    var UnknownError: UnknownErrorConstructor;
-
-    /**
-     * Error for illegal access
-     * @opti
-     * @since 1.0.0
-     * @extends Error
-     */
-    var AccessError: AccessErrorConstructor;
+    var NotImplementedError: ErrorClass;
 
     /**
      * Error for assertion related errors
@@ -192,15 +169,7 @@ declare global {
      * @since 1.0.0
      * @extends Error
      */
-    var AssertionError: AssertionErrorConstructor;
-
-    /**
-     * Error for starting a new debounce
-     * @opti
-     * @since 1.0.0
-     * @extends Error
-     */
-    var DebouncedError: DebouncedErrorConstructor;
+    var AssertionError: AssertionErrorClass;
 
     /**
      * Error thrown when cloning of objects is invalid
@@ -208,63 +177,55 @@ declare global {
      * @since 1.0.0
      * @extends Error
      */
-    var CloneError: CloneErrorConstructor;
+    var CloneError: ErrorClass;
 
     /**
-     * Error for all number-related errors
+     * Error thrown when something is unexpectedly zero
+     * @opti
+     * @since 1.0.0
+     * @extends RangeError
+     */
+    var ZeroError: ErrorClass;
+
+    /**
+     * Error thrown when something is malformed
+     * @opti
+     * @since 1.0.0
+     * @extends RangeError
+     */    
+    var MalformedError: ErrorClass;
+
+    /**
+     * Error thrown when something is wrong with a parameter
      * @opti
      * @since 1.0.0
      * @extends Error
      */
-    var NumberError: NumberErrorConstructor;
+    var ParameterError: ErrorClass;
 
     /**
-     * Error for when a fetch request fails unexpectedly (not handled in the .catch block of the returned promise)
+     * Error thrown when a parameter is used in the wrong position
+     * @opti
+     * @since 1.0.0
+     * @extends ParameterError
+     */
+    var ParameterMismatchError: ErrorClass;
+
+    /**
+     * Error thrown when copying fails
      * @opti
      * @since 1.0.0
      * @extends Error
      */
-    var FetchError: FetchErrorConstructor;
+    var CopyError: ErrorClass;
 
     /**
-     * Error for when an invalid action is performed on a registry
+     * Error thrown when a constraint is violated
      * @opti
      * @since 1.0.0
      * @extends Error
      */
-    var RegistryError: RegistryErrorConstructor;
-
-    /**
-     * Error for when an unnecessary operation happens
-     * @opti
-     * @since 1.0.0
-     * @extends Error
-     */
-    var UnnecessaryError: UnnecessaryErrorConstructor;
-
-    /**
-     * Error for invalid selectors
-     * @opti
-     * @since 1.0.0
-     * @extends SyntaxError
-     */
-    var InvalidSelectorError: InvalidSelectorErrorConstructor;
-
-    /**
-     * Error for use of floating point numbers
-     * @opti
-     * @since 1.0.0
-     * @extends SyntaxError
-     */
-    var FloatingNumberError: FloatingNumberErrorConstructor;
-
-    /**
-     * Error for when a duplicate ID would be present
-     * @opti
-     * @since 1.0.0
-     * @extends Error
-     */
-    var DuplicateIDError: DuplicateIDErrorConstructor;
+    var ConstraintError: ErrorClass;
 
     //------------------------------ Classes, Objects, and Variables -------------------------------
 
@@ -308,6 +269,7 @@ declare global {
 
     //-------------------------------------   Augmentations   -------------------------------------
 
+    // oxlint-disable-next-line jsdoc-js/require-jsdoc
     interface Document {
         /** 
          * Gets the styles defined in the document's styles for the element specified by the css selector
@@ -398,6 +360,7 @@ declare global {
         leaving(callback: (this: Document, ev: Event) => void): void;
     }
 
+    // oxlint-disable-next-line jsdoc-js/require-jsdoc
     interface Node {
         /** 
          * Gets the parent of the node
@@ -410,7 +373,7 @@ declare global {
          * 
          * console.log("Target: " + target);
          */
-        parent(this: ChildNode): ParentNode | null;
+        getParent(this: ChildNode): ParentNode | null;
 
         /** 
          * Gets the ancestor of the node by the amount of levels specified
@@ -423,7 +386,7 @@ declare global {
          * const text = document.createTextNode("Element Text");
          * const text = el.getAncestor(1);
          */
-        ancestor<T extends Node = Node>(level: number): T | null;
+        getAncestor<T extends Node = Node>(level: number): T | null;
         /** 
          * Gets the element's ancestor based on a css selector
          * @opti
@@ -434,20 +397,24 @@ declare global {
          * const el = document.$("#child");
          * const target = el.getAncestor("#parent");
          */
-        ancestor<T extends Element>(selector: string): T | null;
+        getAncestor<T extends Element>(selector: string): T | null;
 
         /**
-         * Gets the siblings of the node and, if 'inclusive' is true, includes itself in the list
+         * Gets the siblings of the node, optionally including itself
          * @opti
          * @since 1.0.0
-         * @param inclusive If the returned list should include itself
-         * @returns An array of nodes containing all the siblings of the element, including itself if `inclusive` is set to true
+         * @param inclusive Whether the returned array should include the node itself
+         * @returns An array of sibling nodes, optionally including itself.
+         *          Returns `null` if there are no siblings, or if the node has no parent.
+         *          When `inclusive` is true, the array always contains at least the node itself.
          * @example
          * const el = document.$("#target").getSiblings(true);
          * 
          * el.forEach((sibling, i) => console.log("Sibling " + i + ": " + sibling));
          */
-        siblings(this: Node, inclusive?: boolean): Arr<Node>;
+        getSiblings(this: Node, inclusive: true): Arr.Present<Node>;
+        // oxlint-disable-next-line jsdoc-js/require-jsdoc
+        getSiblings(this: Node, inclusive?: false): Arr<Node>;
 
         /**
          * Gets all the children of the node
@@ -460,9 +427,7 @@ declare global {
          * el.forEach((child, i) => console.log("Child " + i + ": " + child));
          */
         getChildren(): Arr<ChildNode>;
-    }
 
-    interface Node {
         /**
          * Finds children based on the selector specified
          * @opti
@@ -477,13 +442,13 @@ declare global {
          * el.$(".hidden").removeClass("hidden");
          */
         $<K extends keyof HTMLElementTagNameMap>(selector: K): HTMLElementTagNameMap[K] | null;
-        /* eslint-disable esdoc/require-jsdoc, esdoc/require-tags, esdoc/require-param, esdoc/require-example, esdoc/require-returns */
+        /* eslint-disable jsdoc-js/require-jsdoc, jsdoc-js/require-tags, jsdoc-js/require-param, jsdoc-js/require-example, jsdoc-js/require-returns */
         $<K extends keyof SVGElementTagNameMap>(selector: K): SVGElementTagNameMap[K] | null;
         $<K extends keyof MathMLElementTagNameMap>(selector: K): MathMLElementTagNameMap[K] | null;
         /** @deprecated */
         $<K extends keyof HTMLElementDeprecatedTagNameMap>(selector: K): HTMLElementDeprecatedTagNameMap[K] | null;
         $<E extends Element = HTMLElement>(selector: string): E | null;
-        /* eslint-enable esdoc/require-jsdoc, esdoc/require-tags, esdoc/require-param, esdoc/require-example, esdoc/require-returns */
+        /* eslint-enable jsdoc-js/require-jsdoc, jsdoc-js/require-tags, jsdoc-js/require-param, jsdoc-js/require-example, jsdoc-js/require-returns */
 
         /**
          * Finds children based on the selector specified
@@ -499,15 +464,17 @@ declare global {
          * el.$$(".hidden", true).removeClass("hidden");
          */
         $$<K extends keyof HTMLElementTagNameMap>(selector: K): Arr<HTMLElementOf<K>>;
-        /* eslint-disable esdoc/require-jsdoc, esdoc/require-tags, esdoc/require-param, esdoc/require-example, esdoc/require-returns */
+        /* eslint-disable jsdoc-js/require-jsdoc, jsdoc-js/require-tags, jsdoc-js/require-param, jsdoc-js/require-example, jsdoc-js/require-returns */
         $$<K extends keyof SVGElementTagNameMap>(selector: K): Arr<HTMLElementOf<K>>;
         $$<K extends keyof MathMLElementTagNameMap>(selector: K): Arr<MathMLElementOf<K>>;
         /** @deprecated */
         $$<K extends keyof HTMLElementDeprecatedTagNameMap>(selector: K): Arr<HTMLElementDeprecatedTagNameMap[K]>;
         $$<E extends Element = HTMLElement>(selector: string): Arr<E>;
-        /* eslint-enable esdoc/require-jsdoc, esdoc/require-tags, esdoc/require-param, esdoc/require-example, esdoc/require-returns */
+        /* eslint-enable jsdoc-js/require-jsdoc, jsdoc-js/require-tags, jsdoc-js/require-param, jsdoc-js/require-example, jsdoc-js/require-returns */
     }
 
+    
+    // oxlint-disable-next-line jsdoc-js/require-jsdoc
     interface Element {
         /**
          * Adds a class to the element
@@ -675,6 +642,7 @@ declare global {
         attr<K extends keyof this>(key: K, value: this[K] | null): void;
     }
 
+    // oxlint-disable-next-line jsdoc-js/require-jsdoc
     interface HTMLElement {
         /** 
          * Adds inline css to the element.
@@ -793,6 +761,7 @@ declare global {
         readonly isVisible: boolean;
     }
 
+    // oxlint-disable-next-line jsdoc-js/require-jsdoc
     interface HTMLFormElement {
         /**
          * Serializes a form and its elements into a string
@@ -807,6 +776,7 @@ declare global {
         serialize(): string;
     }
 
+    // oxlint-disable-next-line jsdoc-js/require-jsdoc
     interface HTMLInputElement {
         /**
          * Provides better interfacing with the value of an input element
@@ -816,6 +786,7 @@ declare global {
         val: InputValueAccessor;
     }
 
+    // oxlint-disable-next-line jsdoc-js/require-jsdoc
     interface NodeList {
         /**
          * Adds a class to all the elements in the list
@@ -851,6 +822,7 @@ declare global {
         toggleClass(elClass: string): void;
     }
 
+    // oxlint-disable-next-line jsdoc-js/require-jsdoc
     interface HTMLCollection {
         /**
          * Adds a class to all the elements in the list
@@ -886,6 +858,7 @@ declare global {
         toggleClass(elClass: string): void;
     }
 
+    // oxlint-disable-next-line jsdoc-js/require-jsdoc
     interface Math {
         /** 
          * Returns a pseudorandom number between 0 and `max`, inclusively.
@@ -940,6 +913,7 @@ declare global {
         randomIntRange(min: number, max: number): number;
     }
 
+    // oxlint-disable-next-line jsdoc-js/require-jsdoc
     interface Number {
         /**
          * Repeats the iterator the amount of times as the Number
@@ -955,6 +929,7 @@ declare global {
         repeat(iterator: (i: number) => void): void;
     }
 
+    // oxlint-disable-next-line jsdoc-js/require-jsdoc
     interface Array<T> {
         /**
          * Makes all values in an array unique
@@ -1123,6 +1098,7 @@ declare global {
         asArr(): Arr.Safe<this>;
     }
 
+    // oxlint-disable-next-line jsdoc-js/require-jsdoc
     interface String {
         /**
          * Removes text in a string, using a regular expression or search string.
@@ -1203,6 +1179,7 @@ declare global {
     }
 
     // Constructors
+    // oxlint-disable-next-line jsdoc-js/require-jsdoc
     interface FunctionConstructor {
         /**
          * Returns a function that caches the result of `func` every time it is called
@@ -1245,7 +1222,7 @@ declare global {
          * call1.catch(err => console.log(err.message)); // Output: "DebouncedError: Superseded"
          * call2.then(res => console.log(res));          // Output: "Saved: banana" (after 300ms)
          */
-        debounce<T, A extends unknown[], R>(func: Func<T, A, R>, ms: number): Func<T, A, Future<R, DebouncedError>>;
+        debounce<T, A extends unknown[], R>(func: Func<T, A, R>, ms: number): Func<T, A, Future<R>>;
 
         /**
          * Returns a throttled version of the provided function
@@ -1267,6 +1244,7 @@ declare global {
         throttle<T, A extends unknown[], R>(func: Func<T, A, R>, ms: number): Func<T, A, R | null>;
     }
 
+    // oxlint-disable-next-line jsdoc-js/require-jsdoc
     interface ObjectConstructor {
         /**
          * Clones an object
@@ -1320,6 +1298,7 @@ declare global {
         forEach<T extends object>(object: T, iterator: (key: keyof T, value: T[keyof T]) => void): void;
     }
 
+    // oxlint-disable-next-line jsdoc-js/require-jsdoc
     interface DateConstructor {
         /** 
          * Returns an absolute number of time from January 1, 1970 

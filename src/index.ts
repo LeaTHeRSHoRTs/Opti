@@ -17,15 +17,19 @@ const Reg =      await import('./registry');
 const StructClass = await import("./struct");
 
 globalThis.Opti = {
-    crafty: false,
-    query: false,
-    unsync: false,
-    request: false,
-    flow: false
+    version() {
+        return {
+            major: 1,
+            minor: 0,
+            patch: 0,
+            toString(includePatch = true) {
+                return `${this.major}.${this.minor}${includePatch ? '.' + this.patch : ""}`;
+            }
+        };
+    }
 };
 
 // Others may depend on these
-globalThis.RegistryError = Errors.RegistryError;
 globalThis.Registries = Reg.Registries;
 globalThis.InternalRegistries = Reg.InternalRegistries;
 globalThis.Future = Promise;
@@ -34,7 +38,17 @@ globalThis.Future = Promise;
 globalThis.Struct = StructClass.Struct;
 console.log("AFTER STRUCT:", typeof globalThis.Struct);
 Array.prototype.asArr = Arrays.asArr;
-Object.assign(globalThis, Errors);
+
+// Errors
+globalThis.CloneError = Errors.CloneError;
+globalThis.NotImplementedError = Errors.NotImplementedError;
+globalThis.AssertionError = Errors.AssertionError;
+globalThis.ZeroError = Errors.ZeroError;
+globalThis.MalformedError = Errors.MalformedError;
+globalThis.ParameterError = Errors.ParameterError;
+globalThis.ParameterMismatchError = Errors.ParameterMismatchError;
+globalThis.CopyError = Errors.CopyError;
+globalThis.ConstraintError = Errors.ConstraintError;
 
 // eslint-disable-next-line prefer-arrow-callback
 globalThis.placeholder = new Proxy(function () {}, {
@@ -56,9 +70,9 @@ setReadOnly(globalThis, 'f', <T, P extends unknown[], R>(
 
 globalThis.assert = Globals.assert;
 globalThis.sleep = Globals.sleep;
-globalThis.isEmpty = Globals.isEmpty;
 globalThis.Enum = Classes.Enum;
 globalThis.Tuple = Classes.Tuple;
+globalThis.isEmpty = Globals.isEmpty;
 
 [HTMLDocument, Document].forEach(el => el.prototype.ready = Doc.ready);
 [HTMLDocument, Document].forEach(el => el.prototype.leaving = Doc.leaving);
@@ -66,9 +80,9 @@ globalThis.Tuple = Classes.Tuple;
 
 Node.prototype.$ = Elements.$;
 Node.prototype.$$ = Elements.$$;
-Node.prototype.parent = Elements.getParent;
-Node.prototype.ancestor = Elements.getAncestor;
-Node.prototype.siblings = Elements.getSiblings;
+Node.prototype.getParent = Elements.getParent;
+Node.prototype.getAncestor = Elements.getAncestor;
+Node.prototype.getSiblings = Elements.getSiblings;
 Node.prototype.getChildren = Elements.getChildren;
 
 Element.prototype.copy = Elements.copy;

@@ -1,4 +1,4 @@
-// oxlint-disable esdoc/require-jsdoc esdoc/require-tags
+// oxlint-disable jsdoc-js/require-jsdoc jsdoc-js/require-tags
 ///<reference types="../types/index.d.ts" />
 
 /** @internal */

@@ -276,9 +276,9 @@ describe("Function.debounce", () => {
     
         const p1 = debounced();
         // oxlint-disable-next-line vitest/valid-expect
-        const p2 = expect(debounced()).rejects.toBeInstanceOf(DebouncedError);
+        const p2 = expect(debounced()).rejects.toBeInstanceOf(Error);
         // oxlint-disable-next-line vitest/valid-expect
-        const p3 = expect(debounced()).rejects.toBeInstanceOf(DebouncedError);
+        const p3 = expect(debounced()).rejects.toBeInstanceOf(Error);
     
         await vi.advanceTimersByTimeAsync(1000);
     

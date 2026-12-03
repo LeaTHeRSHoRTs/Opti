@@ -1,17 +1,17 @@
 import 'opti';
 
-describe("Node.parent", () => {
+describe("Node.getParent", () => {
     it("should return the direct parent element", () => {
         const parent = document.createElement('div');
         const child = document.createElement('span');
         parent.appendChild(child);
         document.body.appendChild(parent);
 
-        expect(child.parent()).toBe(parent);
+        expect(child.getParent()).toBe(parent);
     });
 });
 
-describe("Node.ancestor", () => {
+describe("Node.getAncestor", () => {
     it("should return the closest matching ancestor", () => {
         const ancestor = document.createElement('section');
         const parent = document.createElement('div');
@@ -22,7 +22,7 @@ describe("Node.ancestor", () => {
         parent.appendChild(child);
         document.body.appendChild(ancestor);
 
-        expect(child.ancestor(".target")).toBe(ancestor);
+        expect(child.getAncestor(".target")).toBe(ancestor);
     });
 
     it("should return null if no matching ancestor", () => {
@@ -32,7 +32,7 @@ describe("Node.ancestor", () => {
         parent.appendChild(child);
         document.body.appendChild(parent);
 
-        expect(child.ancestor("footer")).toBeNull();
+        expect(child.getAncestor("footer")).toBeNull();
     });
 
     it("should return the direct parent when level is 1", () => {
@@ -45,7 +45,7 @@ describe("Node.ancestor", () => {
         document.body.appendChild(grandparent);
 
         // level 1 → direct parent
-        expect(child.ancestor(1)).toBe(parent);
+        expect(child.getAncestor(1)).toBe(parent);
     });
 
     it("should return the grandparent when level is 2", () => {
@@ -60,7 +60,7 @@ describe("Node.ancestor", () => {
         document.body.appendChild(great);
 
         // level 2 → grandparent
-        expect(child.ancestor(2)).toBe(grandparent);
+        expect(child.getAncestor(2)).toBe(grandparent);
     });
 
     it("should return null if the requested level exceeds tree depth", () => {
@@ -71,7 +71,7 @@ describe("Node.ancestor", () => {
         document.body.appendChild(parent);
 
         // Only one ancestor exists; level 2 should be null
-        expect(child.ancestor(100)).toBeNull();
+        expect(child.getAncestor(100)).toBeNull();
     });
 
     it("should return the node itself when level is 0", () => {
@@ -79,7 +79,7 @@ describe("Node.ancestor", () => {
         document.body.appendChild(node);
 
         // level 0 → the node itself
-        expect(node.ancestor(0)).toBe(node);
+        expect(node.getAncestor(0)).toBe(node);
     });
 
     it("should return the closest ancestor of a text node", () => {
@@ -92,7 +92,7 @@ describe("Node.ancestor", () => {
         parent.appendChild(child);
         document.body.appendChild(ancestor);
 
-        expect(child.ancestor(1)).toBe(parent);
+        expect(child.getAncestor(1)).toBe(parent);
     });
 });
 
@@ -114,7 +114,7 @@ describe("Node.getChildren", () => {
     });
 });
 
-describe("Node.siblings", () => {
+describe("Node.getSiblings", () => {
     it("should return all siblings excluding self", () => {
         const parent = document.createElement('div');
         const child1 = document.createElement('span');
@@ -124,7 +124,7 @@ describe("Node.siblings", () => {
         parent.appendChild(child2);
         document.body.appendChild(parent);
 
-        const siblings = child1.siblings();
+        const siblings = child1.getSiblings();
         expect(siblings).toContain(child2);
         expect(siblings).not.toContain(child1);
     });
@@ -138,7 +138,7 @@ describe("Node.siblings", () => {
         parent.appendChild(child2);
         document.body.appendChild(parent);
 
-        const siblings = child1.siblings(true);
+        const siblings = child1.getSiblings(true);
         expect(siblings).toContain(child2);
         expect(siblings).toContain(child1);
     });
@@ -269,7 +269,7 @@ describe("Element.copy", () => {
             error = e;
         }
 
-        expect(error).toBeInstanceOf(DuplicateIDError);
+        expect(error).toBeInstanceOf(CopyError);
     });
 
     afterEach(() => {
@@ -312,7 +312,7 @@ describe("Node.$", () => {
 
     it("should error out and tell users that commas are not allowed", () => {
         expect(() => document.$("div, p"))
-            .toThrow(new InvalidSelectorError("Invalid query selector: commas are not allowed in query selectors that can only select 1 element"));
+            .toThrow(new MalformedError("Invalid query selector: commas are not allowed in query selectors that can only select 1 element"));
     });
 });
 

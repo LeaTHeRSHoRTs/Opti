@@ -11,7 +11,7 @@ export default defineConfig({
     ],
     jsPlugins: [
         {
-            name: "esdoc",
+            name: "jsdoc-js",
             specifier: "eslint-plugin-jsdoc"
         },
         {
@@ -35,7 +35,12 @@ export default defineConfig({
         {
             // Must go after ts files so they have a higher priority
             files: ["**/*.d.ts", "!**/*.ts"],
-            rules: definitionRules
+            rules: {
+                ...definitionRules,
+                // var is used in this scope to expose globals
+                'no-var': 'off',
+                'no-undef': 'off',
+            }
         },
         {
             files: ["**/*.test.ts", "**/*.test.js"],

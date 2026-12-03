@@ -1,6 +1,5 @@
-/* eslint-disable jsdoc/require-jsdoc */
+// oxlint-disable jsdoc-js/require-jsdoc typescript/no-explicit-any
 
 interface JSON {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any esdoc/require-jsdoc
     parse<T = any, R = T>(text: string, reviver?: (this: T, key: string, value: T) => R): R;
 }

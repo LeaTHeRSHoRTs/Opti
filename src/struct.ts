@@ -1,15 +1,15 @@
 type _StructType = {
-    kind: 'primitive',
-    type: Primitive | 'null' | 'any'
+    kind: 'primitive';
+    type: Primitive | 'null' | 'any';
 } | {
-    kind: 'array',
-    element: _StructType,
+    kind: 'array';
+    element: _StructType;
 } | {
-    kind: 'object',
-    element: Map<PropertyKey, _StructType>
+    kind: 'object';
+    element: Map<PropertyKey, _StructType>;
 } | {
-    kind: 'union',
-    elements: _StructType[]
+    kind: 'union';
+    elements: _StructType[];
 };
 
 export class Struct<T = _> {

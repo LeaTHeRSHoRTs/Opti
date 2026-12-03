@@ -1,19 +1,51 @@
-import { camelToDash, dashToCamel, isEventTarget, parseUnit, parseTime } from './helpers';
+import { camelToDash, dashToCamel, parseUnit, parseTime } from './helpers';
 
 export function addClass(this: Element, elClass: string): void {
-    this.classList.add(elClass);
+    try {
+        this.classList.add(elClass);
+    } catch (e) {
+        if (e instanceof DOMException) {
+            throw new MalformedError(e.message, { cause: e });
+        }
+
+        throw e;
+    }
 }
 
 export function removeClass(this: Element, elClass: string): void {
-    this.classList.remove(elClass);
+    try {
+        this.classList.remove(elClass);
+    } catch (e) {
+        if (e instanceof DOMException) {
+            throw new MalformedError(e.message, { cause: e });
+        }
+
+        throw e;
+    }
 }
 
 export function toggleClass(this: Element, elClass: string): boolean {
-    return this.classList.toggle(elClass);
+    try {
+        return this.classList.toggle(elClass);
+    } catch (e) {
+        if (e instanceof DOMException) {
+            throw new MalformedError(e.message, { cause: e });
+        }
+
+        throw e;
+    }
 }
 
 export function hasClass(this: Element, elClass: string): boolean {
-    return this.classList.contains(elClass);
+    try {
+        return this.classList.contains(elClass);
+    } catch (e) {
+        if (e instanceof DOMException) {
+            throw new MalformedError(e.message, { cause: e });
+        }
+
+        throw e;
+    }
 }
 
 export function css(this: HTMLElement): CSS.Object;
@@ -152,15 +184,14 @@ export function toggle(this: HTMLElement): void {
 // oxlint-disable-next-line id-match
 export function $(this: ParentNode, selector: string): Element | null {
     try {
-        if (selector.includes(',')) throw new InvalidSelectorError("commas are not allowed in query selectors that can only select 1 element");
+        if (selector.includes(',')) throw new MalformedError("commas are not allowed in query selectors that can only select 1 element");
         return this.querySelector(selector);
     } catch (e) {
-        throw new InvalidSelectorError(
-            e instanceof SyntaxError || (e instanceof DOMException && e.name === "SyntaxError")
-                ? `Invalid query selector: ${e.message}`
-                : "An unexpected error occurred",
-            { cause: e }
-        );
+        if (e instanceof SyntaxError || (e instanceof DOMException && e.name === "SyntaxError")) {
+            throw new MalformedError(`Invalid query selector: ${e.message}`, { cause: e });
+        }
+        
+        throw e;
     }
 };
 
@@ -169,12 +200,11 @@ export function $$(this: ParentNode, selector: string): Arr<Element> {
     try {
         return Array.from(this.querySelectorAll(selector)).asArr();
     } catch (e) {
-        throw new InvalidSelectorError(
-            e instanceof SyntaxError || (e instanceof DOMException && e.name === "SyntaxError")
-                ? `Invalid query selector: ${e.message}`
-                : "An unexpected error occurred",
-            { cause: e }
-        );
+        if (e instanceof SyntaxError || (e instanceof DOMException && e.name === "SyntaxError")) {
+            throw new MalformedError(`Invalid query selector: ${e.message}`, { cause: e });
+        }
+        
+        throw e;
     }
 };
 
@@ -182,8 +212,13 @@ export function getChildren(this: Node): Arr<ChildNode> {
     return Array.from(this.childNodes).asArr();
 };
 
+export function getSiblings(this: ChildNode, inclusive: true): Arr.Present<ChildNode>;
+export function getSiblings(this: ChildNode, inclusive?: false): Arr<ChildNode>;
 export function getSiblings(this: ChildNode, inclusive?: boolean): Arr<ChildNode> {
-    if (!this.parentNode) return null;
+    if (!this.parentNode) {
+        if (inclusive) return [this];
+        return null;  
+    } 
 
     const siblings = Array.from(this.parentNode.childNodes);
     if (inclusive) {
@@ -216,7 +251,6 @@ const defaultCopy: Required<Omit<ElementCopyOptions, 'fallbackId'>> = {
     copyStyles: true
 };
 
-
 export function copy<T extends Element>(this: T, object: ElementCopyOptions): T;
 export function copy<T extends Element>(this: T, children?: boolean): T;
 export function copy<T extends Element>(this: T, childrenOrObject?: boolean | ElementCopyOptions): T;
@@ -235,7 +269,7 @@ export function copy<T extends Element>(this: T, childrenOrObject: boolean | Ele
     }
 
     if (this.id !== "" && !options.fallbackId) {
-        throw new DuplicateIDError("The duplicate element would have the same ID as the source element. Set a fallbackId to prevent ID duplication");
+        throw new CopyError("The duplicate element would have the same ID as the source element. Set a fallbackId to prevent ID duplication");
     }
 
     const clone = document.createElementNS(this.namespaceURI, this.tagName) as T;

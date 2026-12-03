@@ -1,10 +1,11 @@
-// oxlint-disable esdoc/require-tags, esdoc/require-param, esdoc/require-example
+//@ts-nocheck
+// oxlint-disable jsdoc-js/require-tags, jsdoc-js/require-jsdoc jsdoc-js/require-example
 
 declare interface Node extends EventTarget {
-    /** @deprecated Use {@link Node.parent} instead. */
+    /** @deprecated Use {@link Node.getParent} instead. */
     readonly parentElement: HTMLElement | null;
 
-    /** @deprecated Use {@link Node.parent} instead. */
+    /** @deprecated Use {@link Node.getParent} instead. */
     readonly parentNode: ParentNode | null;
 }
 

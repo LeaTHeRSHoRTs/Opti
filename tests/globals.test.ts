@@ -122,11 +122,16 @@ describe("Opti", () => {
         expect(Opti).toBeDefined();
     });
 
-    it("should have all false properties", () => {
-        expect(Opti.crafty).toBeFalsy();
-        expect(Opti.unsync).toBeFalsy();
-        expect(Opti.flow).toBeFalsy();
-        expect(Opti.query).toBeFalsy();
-        expect(Opti.request).toBeFalsy();
+    it("should have a version function that has version details (that are the right version)", () => {
+        // oxlint-disable-next-line typescript/unbound-method
+        expect(Opti.version).toBeDefined();
+
+        const version = Opti.version();
+
+        expect(version).toBeDefined();
+        expect(version.major).toBe(1);
+        expect(version.minor).toBe(0);
+        expect(version.patch).toBe(0);
+        expect(version.toString()).toBe("1.0.0");
     });
 });

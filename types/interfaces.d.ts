@@ -1,38 +1,57 @@
+/**
+ * Represents a version
+ * @opti
+ * @since 1.0.0
+ */
+interface Version {
+    /**
+     * The major version
+     * @opti
+     * @since 1.0.0
+     */
+    major: number;
+
+    /**
+     * The minor version
+     * @opti
+     * @since 1.0.0
+     */
+    minor: number;
+
+    /**
+     * The patch number
+     * @opti
+     * @since 1.0.0
+     */
+    patch: number;
+
+    // oxlint-disable-next-line jsdoc-js/require-example
+    /**
+     * Returns a string representation of the version
+     * @opti
+     * @since 1.0.0
+     * @param includePatch Whether to include the patch number. defaults to true
+     * @returns A string representation of the version
+     */
+    toString(includePatch?: boolean): string;
+}
+
+/**
+ * The `Opti` object's interface
+ * @opti
+ * @since 1.0.0
+ */
 interface Opti {
     /**
-     * Is true when Crafty is enabled via import
+     * Returns the version that opti is currently on
      * @opti
      * @since 1.0.0
+     * @returns A version object with version details
+     * @example
+     * const version = Opti.version();
+     * console.log(version.major); // 1
      */
-    crafty: boolean;
-
-    /**
-     * Is true when Query is enabled via import
-     * @opti
-     * @since 1.0.0
-     */
-    query: boolean;
-
-    /**
-     * Is true when Unsync is enabled via import
-     * @opti
-     * @since 1.0.0
-     */
-    unsync: boolean;
-
-    /**
-     * Is true when Request is enabled via import
-     * @opti
-     * @since 1.0.0
-     */
-    request: boolean;
-
-    /**
-     * Is true when Flow is enabled via import
-     * @opti
-     * @since 1.0.0
-     */
-    flow: boolean;
+    version(): Version;
 }
 
 /**

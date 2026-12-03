@@ -17,30 +17,13 @@ export class RuntimeError {
     }
 }
 
-export class CloneError extends Error {
-    name = "CloneError";
-}
-export class HierarchyError extends Error {
-    name = "HierarchyError";
-}
-export class NotImplementedError extends Error {
-    name = "NotImplementedError";
+/** Error helper function for making errors */
+function error(Base: ErrorClass = Error): ErrorClass {
+    return class extends Base {
+        name = this.constructor.name;
+    };
 }
 
-//#region NumberErrors
-export class NumberError extends Error {
-    name = "NumberError";
-} 
-export class FloatingNumberError extends NumberError {
-    name = "FloatingNumberError";
-}
-//#endregion
-export class UnknownError extends Error {
-    name = "UnknownError";
-}
-export class AccessError extends Error {
-    name = "AccessError";
-}
 export class AssertionError extends Error {
     constructor(message?: string) {
         super("Assertion failed" + (message ? `: ${message}` : ""));
@@ -48,21 +31,12 @@ export class AssertionError extends Error {
 
     name = "AssertionError";
 }
-export class FetchError extends Error {
-    name = "FetchError";
-}
-export class DebouncedError extends Error {
-    name = "DebouncedError";
-}
-export class RegistryError extends Error {
-    name = "RegistryError";
-}
-export class UnnecessaryError extends Error {
-    name = "UnnecessaryError";
-}
-export class InvalidSelectorError extends SyntaxError {
-    name = "InvalidSelectorError";
-}
-export class DuplicateIDError extends Error {
-    name = "DuplicateIDError";
-}
+
+export const MalformedError = error();
+export const ParameterError = error();
+export const CopyError = error();
+export const ConstraintError = error();
+export const NotImplementedError = error();
+export const CloneError = error();
+export const ZeroError = error(RangeError);
+export const ParameterMismatchError = error(ParameterError);

@@ -1,7 +1,7 @@
 declare global {
     interface Struct<T = _> {
         // oxlint-disable-next-line id-match
-        readonly __brand: T
+        readonly __brand: T;
     }
 
     namespace Struct {

@@ -1,11 +1,12 @@
 import type { Linter } from 'eslint';
 
-// 
 const jsdocPluginContexts = [
     "TSDeclareFunction",
     "TSMethodSignature",
     "TSTypeAliasDeclaration",
     "TSDeclareMethod",
+    "TSDeclareFunction",
+    "TSInterfaceDeclaration",
     "ClassDeclaration",
     "VariableDeclaration"
 ];
@@ -43,6 +44,19 @@ const baseRules: Linter.RulesRecord = {
 
     "stylistic/indent": ["error", 4],
     "stylistic/semi": ['error', 'always'],
+    "stylistic/member-delimiter-style": [
+        "error",
+        {
+            multiline: {
+                delimiter: "semi",
+                requireLast: true
+            },
+            singleline: {
+                delimiter: "comma",
+                requireLast: false
+            }
+        }
+    ],
 
     // "custom-rules/single-line-control-flow": "error",
     // "custom-rules/conditional-single": "error",
@@ -50,9 +64,6 @@ const baseRules: Linter.RulesRecord = {
 };
 
 export const definitionRules: Linter.RulesRecord = {
-    'no-var': 'off',
-    'no-undef': 'off',
-
     "eslint/id-match": [
         "error",
         "^[A-Z_$]\\$?[a-zA-Z0-9]*$|^[a-z_$][a-zA-Z0-9]*$|^[A-Z0-9_]+$"
@@ -70,19 +81,27 @@ export const definitionRules: Linter.RulesRecord = {
             },
         },
     ],
+    
+    // Jsdoc section (oxlint native jsdoc plugin)
+    "jsdoc/require-param": "error",
+    "jsdoc/require-param-description": "error",
+    "jsdoc/require-returns-description": "error",
+    "jsdoc/require-returns": ["error", {
+        forceRequireReturn: false
+    }],
 
-    "esdoc/require-jsdoc": [
+    // Esdoc section (eslint jsdoc plugin)
+    "jsdoc-js/require-jsdoc": [
         "error",
         {
             skipInterveningOverloadedDeclarations: true,
             contexts: jsdocPluginContexts
         }
     ],
-    "esdoc/require-tags": ["error", { tags: ["since","opti"] }],
-    "esdoc/require-param": ["error", { contexts: jsdocPluginContexts }],
-    "esdoc/check-param-names": "error",
-    "esdoc/require-description": "error",
-    "esdoc/require-example": [
+    "jsdoc-js/require-tags": ["error", { tags: ["since","opti"] }],
+    "jsdoc-js/check-param-names": "error",
+    "jsdoc-js/require-description": "error",
+    "jsdoc-js/require-example": [
         "error",
         {
             contexts: [
@@ -92,11 +111,7 @@ export const definitionRules: Linter.RulesRecord = {
             ]
         }
     ],
-    "esdoc/require-returns": ["error", {
-        forceRequireReturn: false,
-        contexts: jsdocPluginContexts 
-    }],
-    "esdoc/sort-tags": [
+    "jsdoc-js/sort-tags": [
         "error",
         {
             reportIntraTagGroupSpacing: false,
@@ -124,8 +139,9 @@ export const typescriptRules: Linter.RulesRecord = {
 
     'no-compare-neg-zero': 'error',
 
-    "esdoc/require-jsdoc": 'off',
-    "esdoc/require-tags": 'off',
+    "jsdoc-js/require-jsdoc": 'off',
+    "jsdoc-js/require-tags": 'off',
+    "jsdoc-js/require-example": 'off',
 
     "typescript/require-array-sort-compare": 'off',
     "typescript/consistent-return": 'off',

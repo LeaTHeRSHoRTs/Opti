@@ -1,11 +1,15 @@
 import 'opti';
 
-const Errors: { name: string, instance: ErrorConstructor }[] = [
-    { name: "CloneError",          instance: CloneError },  
-    { name: "NotImplementedError", instance: NotImplementedError }, 
-    { name: "AccessError",         instance: AccessError }, 
-    { name: "UnknownError",        instance: UnknownError }, 
-    { name: "DebouncedError",      instance: DebouncedError }
+const Errors: { name: string, instance: ErrorClass }[] = [
+    { name: "CloneError",              instance: CloneError },
+    { name: "NotImplementedError",     instance: NotImplementedError },
+    { name: "AssertionError",          instance: AssertionError },
+    { name: "ZeroError",               instance: ZeroError },
+    { name: "MalformedError",          instance: MalformedError },
+    { name: "ParameterError",          instance: ParameterError },
+    { name: "ParameterMismatchError",  instance: ParameterMismatchError },
+    { name: "CopyError",               instance: CopyError },
+    { name: "ConstraintError",         instance: ConstraintError }
 ];
 
 describe.each(Errors)("$name", ({ name, instance }) => {
@@ -19,7 +23,7 @@ describe.each(Errors)("$name", ({ name, instance }) => {
     });
 
     it("should have the right name", () => {
-        expect(normalInstance.name).toBe(name);
+        expect(normalInstance.name).toBe(instance.name);
     });
 
     it("should have the right message", () => {

@@ -7,7 +7,7 @@
 type EnumInstance<T extends readonly string[]> = {
     readonly [K in T[number]]: symbol;
 } & {
-    // eslint-disable-next-line esdoc/require-example
+    // eslint-disable-next-line jsdoc-js/require-example
     /**
      * Provides iteration over each element in the enum
      * @opti
@@ -26,6 +26,11 @@ interface FutureConstructor extends PromiseConstructor {
     new <T, R extends Error = Error>(executor: (resolve: (value: T) => void, reject: (err?: R) => void) => void): Future<T, R>;
 }
 
+/**
+ * The manifest of the main opti registry
+ * @opti
+ * @since 1.0.0
+ */
 interface RegistryManifest {
     readonly HTML_TAGS: { [T in HTMLTag]: Class<HTMLElementOf<T>> };
     readonly SVG_TAGS: { [T in SVGTag]: Class<SVGElementOf<T>> };
