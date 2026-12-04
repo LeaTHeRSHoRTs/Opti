@@ -201,15 +201,7 @@ declare global {
      * @since 1.0.0
      * @extends Error
      */
-    var ParameterError: ErrorClass;
-
-    /**
-     * Error thrown when a parameter is used in the wrong position
-     * @opti
-     * @since 1.0.0
-     * @extends ParameterError
-     */
-    var ParameterMismatchError: ErrorClass;
+    var ParameterError: ParameterErrorClass;
 
     /**
      * Error thrown when copying fails

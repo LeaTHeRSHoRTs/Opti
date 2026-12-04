@@ -13,18 +13,6 @@ describe("Array.unique", () => {
 });
 
 describe("Array.chunk", () => {
-    it("should throw when the chunk size is too small", () => {
-        expect(() => {
-            const arr = [1, 2, 3, 4, 5];
-            arr.chunk(0);
-        }).toThrow(RangeError);
-
-        expect(() => {
-            const arr = [1, 2, 3, 4, 5];
-            arr.chunk(-2);
-        }).toThrow(RangeError);
-    });
-
     it("should turn a normal array into a multidimensional array", () => {
         const arr = [1, 2, 3, 4, 5];
         const newArr = arr.chunk(2);
@@ -38,6 +26,14 @@ describe("Array.chunk", () => {
 
         expect(newArr).toStrictEqual([[[1, 2], [3, 4]], [[5, 6], [7, 8]]]);
     });
+
+    it.each([0, -1, -2, -Infinity])(
+        "should throw a RangeError for invalid chunk size %i",
+        size => expect(() => [1, 2, 3].chunk(size)).toThrow(expect.objectContaining({
+            name: "ParameterError(RangeError)",
+            error: RangeError
+        }))
+    );
 });
 
 describe("Array.pluck", () => {
@@ -65,12 +61,19 @@ describe("Array.pluck", () => {
         expect(arr).toContain(true);
     });
 
-    it.each([-1, arr.length, arr.length + 1])("should throw a RangeError for the invalid index %i", (index) => {
-        expect(() => arr.pluck(index)).toThrow(RangeError);
-    });
+    it.each([-1, 6, 100, -Infinity, Infinity])(
+        "should throw a RangeError for invalid index %i",
+        index => expect(() => [1, 2, 3, 4, 5].pluck(index)).toThrow(expect.objectContaining({
+            name: "ParameterError(RangeError)",
+            error: RangeError
+        }))
+    );
 
-    it("should throw for an empty array", () => {
-        expect(() => [].pluck(0)).toThrow(RangeError);
+    it("should throw a RangeError when accessing an empty array", () => {
+        expect(() => [].pluck(0)).toThrow(expect.objectContaining({
+            name: "ParameterError(RangeError)",
+            error: RangeError
+        }));
     });
 
     it("should return null for undefined array elements", () => {
@@ -99,6 +102,13 @@ describe("Array.pluckLast", () => {
         expect(val).toBe(null);
         expect(arr).toStrictEqual([1, true, 3, 4, false, 5]);
     });
+
+    it("should not convert undefined to null", () => {
+        const undefArr = [1, undefined, 3];
+
+        expect(undefArr.pluckLast(v => v === undefined)).toBeUndefined();
+        expect(undefArr).toEqual([1, 3]);
+    });
 });
 
 describe("Array.insert", () => {
@@ -113,6 +123,16 @@ describe("Array.insert", () => {
         arr.insert(3, 4, 5, 6);
         expect(arr).toStrictEqual([1, 2, 3, 4, 5, 6, 7]);
     });
+
+    it.each([-1, -Infinity, Infinity])(
+        "should throw a RangeError for invalid index %i",
+        index => {
+            expect(() => [1, 2, 3].insert(index, 4)).toThrow(expect.objectContaining({
+                name: "ParameterError(RangeError)",
+                error: RangeError
+            }));
+        }
+    );
 });
 
 describe("Array.relocate", () => {
@@ -129,6 +149,19 @@ describe("Array.relocate", () => {
         expect(arr).toStrictEqual([1, 2, 3, 4]);
         expect(location).toBe(null);
     });
+
+    it.each([-Infinity, Infinity])(
+        "should handle invalid offsets %i",
+        offset => {
+            const arr = [1, 2, 3];
+
+            expect(() => arr.relocate(0, offset)).toThrow(expect.objectContaining({
+                name: "ParameterError(RangeError)",
+                error: RangeError
+            }));
+            expect(arr).toStrictEqual([1, 2, 3]);
+        }
+    );
 });
 
 describe("Array.relocateTo", () => {
@@ -144,14 +177,37 @@ describe("Array.relocateTo", () => {
         expect(arr).toStrictEqual([1, 2, 3, 4]);
         expect(location).toBe(null);
     });
+
+    it.each([-1, 4, 100, -Infinity, Infinity])(
+        "should return null for invalid source index %i",
+        index => {
+            const arr = [1, 2, 3];
+
+            expect(arr.relocateTo(index, 1)).toBe(null);
+            expect(arr).toStrictEqual([1, 2, 3]);
+        }
+    );
+
+    it.each([-1, 3, 4, -Infinity, Infinity])(
+        "should handle invalid destination index %i",
+        index => {
+            const arr = [1, 2, 3];
+
+            expect(() => arr.relocateTo(0, index)).toThrow(expect.objectContaining({
+                name: "ParameterError(RangeError)",
+                error: RangeError
+            }));
+            expect(arr).toStrictEqual([1, 2, 3]);
+        }
+    );
 });
 
 describe("Array.replace", () => {
-    it("should be able to replace the first value that succeed the searcher function", () => {
-        const arr1 = [1, 2, 3, 100, 5];
-        const arr2 = ['A', 'B', 'C', 'Y', 'E'];
-        const arr3: object[] = [{ a: 1, b: 2 }, { y: 100, z: 101 }];
+    const arr1 = [1, 2, 3, 100, 5];
+    const arr2 = ['A', 'B', 'C', 'Y', 'E'];
+    const arr3: object[] = [{ a: 1, b: 2 }, { y: 100, z: 101 }];
 
+    it("should be able to replace the first value that succeed the searcher function", () => {
         const value1 = arr1.replace(v => v > 5, 4);
         const value2 = arr2.replace(v => v.includes('Y'), 'D');
         const value3 = arr3.replace(v => ('y' in v) && ('z' in v), { c: 3, d: 4 });
@@ -166,10 +222,6 @@ describe("Array.replace", () => {
     });
 
     it("should be able to replace based on the index of the item to replace", () => {
-        const arr1 = [1, 2, 3, 100, 5];
-        const arr2 = ['A', 'B', 'C', 'Y', 'E'];
-        const arr3: object[] = [{ a: 1, b: 2 }, { y: 100, z: 101 }];
-
         const value1 = arr1.replace(3, 4);
         const value2 = arr2.replace(3, 'D');
         const value3 = arr3.replace(1, { c: 3, d: 4 });
@@ -182,6 +234,33 @@ describe("Array.replace", () => {
         expect(arr2).toStrictEqual(['A', 'B', 'C', 'D', 'E']);
         expect(arr3).toStrictEqual([{ a: 1, b: 2 }, { c: 3, d: 4 }]);
     });
+
+    it("should return null when the predicate finds no match", () => {
+        const arr = [1, 2, 3];
+
+        expect(arr.replace(v => v > 10, 4)).toBe(null);
+        expect(arr).toStrictEqual([1, 2, 3]);
+    });
+
+    it("should return null when the index does not exist", () => {
+        const arr = [1, 2, 3];
+
+        expect(arr.replace(3, 4)).toBe(null);
+        expect(arr).toStrictEqual([1, 2, 3]);
+    });
+
+    it.each([-1, 4, 100, -Infinity, Infinity])(
+        "should handle invalid index %i",
+        index => {
+            const arr = [1, 2, 3];
+
+            expect(() => arr.replace(index, 4)).toThrow(expect.objectContaining({
+                name: "ParameterError(RangeError)",
+                error: RangeError
+            }));
+            expect(arr).toStrictEqual([1, 2, 3]);
+        }
+    );
 });
 
 describe("Array.sortBy", () => {

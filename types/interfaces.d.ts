@@ -177,3 +177,12 @@ interface InputValueAccessor {
      */
     get type(): 'string' | 'number' | 'date' | 'boolean';
 }
+
+/**
+ * The options for a ParameterError
+ * @opti
+ * @since 1.0.0
+ */
+interface ParameterErrorOptions extends ErrorOptions {
+    error?: Class<Error>;
+}

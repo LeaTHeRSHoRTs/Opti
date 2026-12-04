@@ -10,15 +10,13 @@ export function unique<T>(this: T[]): T[] {
     return [...new Set(this)];
 };
 
-export function pluck<T>(this: T[], finder: ((v: T) => boolean) | number): T | null {
-    if (typeof finder === 'number') {
-        // Don't allow negative indices
-        if (finder < 0) throw new RangeError("The parameter for pluck cannot be negative");
-        if (finder >= this.length) throw new RangeError("The parameter for pluck cannot exceed the array's length");
-        return this[finder] ?? null;
+export function pluck<T>(this: T[], finderOrIndex: ((v: T) => boolean) | number): T | null {
+    if (typeof finderOrIndex === 'number') {
+        if (finderOrIndex < 0 || finderOrIndex >= this.length) throw new ParameterError(RangeError, `Index ${finderOrIndex} out of bounds`);
+        return this[finderOrIndex] ?? null;
     } else {
         // Find the index of the item
-        const res = this.findIndex(finder);
+        const res = this.findIndex(finderOrIndex);
 
         // Couldn't find the item
         if (res === -1) return null;
@@ -34,11 +32,13 @@ export function pluckLast<T>(this: T[], finder: (v: T) => boolean): T | null {
 
     if (index === -1) return null;
 
-    const [item] = this.splice(index, 1);
-    return item ?? null;
+    return this.splice(index, 1)[0] as T;
 }
 
 export function relocate(this: unknown[], index: number, offset: number): number | null {
+    if (index < 0 || index >= this.length) throw new ParameterError(RangeError, `Index ${index} for parameter "index" out of bounds`);
+    if (offset < -this.length || offset >= this.length) throw new ParameterError(RangeError, `Index ${index} for parameter "offset" out of bounds`);
+
     // Grab the value
     const value = this.splice(index, 1)[0];
 
@@ -52,6 +52,9 @@ export function relocate(this: unknown[], index: number, offset: number): number
 }
 
 export function relocateTo(this: unknown[], index: number, location: number): number | null {
+    if (index < 0 || index >= this.length) throw new ParameterError(RangeError, `Index ${index} for parameter "index" out of bounds`);
+    if (location < 0 || location >= this.length) throw new ParameterError(RangeError, `Index ${index} for parameter "location" out of bounds`);
+
     // Grab the value
     const value = this.splice(index, 1)[0];
 
@@ -63,10 +66,7 @@ export function relocateTo(this: unknown[], index: number, location: number): nu
 }
 
 const originalSort = Array.prototype.sort;
-export function sortBy<T>(this: T[], order?: Arr.SortMode<T> | ((a: T, b: T) => number)): T[] {
-    if (typeof order === 'function') return originalSort.call(this, order);
-    else if (order === undefined) return originalSort.call(this);
-
+export function sortBy<T>(this: T[], order: Arr.SortMode<T>): T[] {
     const copy = [...this];
     if (arrType(this, Date)) {
         switch (order) {
@@ -91,6 +91,8 @@ export function sortBy<T>(this: T[], order?: Arr.SortMode<T> | ((a: T, b: T) => 
 
 export function replace<T>(this: T[], index: number | ((value: T) => boolean), newVal: T): T | null {
     if (typeof index === 'number') {
+        if (index < 0 || index >= this.length) throw new ParameterError(RangeError, `Index ${index} out of bounds`);
+
         const oldVal = this[index];
         this[index] = newVal;
 
@@ -107,8 +109,7 @@ export function replace<T>(this: T[], index: number | ((value: T) => boolean), n
 }
 
 export function chunk<T>(this: T[], chunkSize: number): T[][] {
-    if (chunkSize <= 0) throw new RangeError("`chunkSize` cannot be a number below 1");
-    if (chunkSize > this.length) throw new RangeError("`chunkSize` cannot be greater than the length of the array");
+    if (chunkSize <= 0) throw new ParameterError(RangeError, "`Chunks must be at least 1 element long");
 
     const newArr: T[][] = [];
     let tempArr: T[] = [];

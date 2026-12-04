@@ -43,7 +43,6 @@ globalThis.AssertionError = Errors.AssertionError;
 globalThis.ZeroError = Errors.ZeroError;
 globalThis.MalformedError = Errors.MalformedError;
 globalThis.ParameterError = Errors.ParameterError;
-globalThis.ParameterMismatchError = Errors.ParameterMismatchError;
 globalThis.CopyError = Errors.CopyError;
 globalThis.ConstraintError = Errors.ConstraintError;
 globalThis.FloatingPointError = Errors.FloatingPointError;

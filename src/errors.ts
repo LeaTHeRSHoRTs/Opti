@@ -30,12 +30,20 @@ export class AssertionError extends Error {
     name = "AssertionError";
 }
 
+export class ParameterError<T extends Class<Error> | null> extends Error {
+    readonly error: T;
+
+    constructor(err: T, message?: string, options?: ErrorOptions) {
+        super(message, options);
+        this.name = `${this.constructor.name}${err ? `(${err.name})` : ""}`;
+        this.error = err;
+    }
+}
+
 export const MalformedError = error();
-export const ParameterError = error();
 export const CopyError = error();
 export const ConstraintError = error();
 export const NotImplementedError = error();
 export const CloneError = error();
 export const ZeroError = error(RangeError);
 export const FloatingPointError = error(RangeError);
-export const ParameterMismatchError = error(ParameterError);

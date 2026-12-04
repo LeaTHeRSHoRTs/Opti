@@ -39,6 +39,24 @@ interface ErrorClass {
 }
 
 /**
+ * The ParameterErrorClass interface represents a ParameterError in opti
+ * @opti
+ * @since 1.0.0
+ */
+interface ParameterErrorClass {
+    new<T extends Class<Error> | null>(error: T, message?: string, options?: ErrorOptions): ParameterError<T>;
+}
+
+/**
+ * Represents an instance of the `ParameterError` class
+ * @opti
+ * @since 1.0.0
+ */
+interface ParameterError<T extends Class<Error> | null> {
+    readonly error: T;
+}
+
+/**
  * The `AssertionErrorClass` interface represents an AssertionError in opti
  * @opti
  * @since 1.0.0
