@@ -52,7 +52,7 @@ export class Struct<T = _> {
     public static BigInt: Struct<bigint> = new this({ kind: 'primitive', type: "bigint" }, v => typeof v === 'bigint');
     public static Boolean: Struct<boolean> = new this({ kind: 'primitive', type: "boolean" }, v => typeof v === 'boolean');
     public static Symbol: Struct<symbol> = new this({ kind: 'primitive', type: "symbol" }, v => typeof v === 'symbol');
-    public static Object: Struct<object> = new this({ kind: 'primitive', type: "object" }, v => typeof v === 'object' && v !== null);
+    public static Object: Struct<object> = new this({ kind: 'primitive', type: "object" }, (v): v is object => typeof v === 'object' && v !== null && !Array.isArray(v));
     public static Function: Struct<Func> = new this({ kind: 'primitive', type: "function" }, (v): v is Func => typeof v === 'function');
     public static Array: Struct<_[]> = new this({ kind: 'array', element: { kind: 'primitive', type: 'any' } }, v => Array.isArray(v));
     public static Null: Struct<null> = new this({ kind: 'primitive', type: "null" }, v => v === null);

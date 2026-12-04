@@ -238,6 +238,13 @@ declare global {
     //------------------------------ Classes, Objects, and Variables -------------------------------
 
     /**
+     * The `Opti` object provides information about the `opti` module
+     * @opti
+     * @since 1.0.0
+     */
+    var Opti: Opti;
+
+    /**
      * The `Registry` class contains data that should not be modified or changed, but can be read
      * @opti
      * @since 1.0.0
@@ -251,13 +258,6 @@ declare global {
      * @extends Promise
      */
     var Future: FutureConstructor;
-
-    /**
-     * The `Opti` object provides information about the `opti` module
-     * @opti
-     * @since 1.0.0
-     */
-    var Opti: Opti;
 
     /**
      * A Struct class for runtime representations of data structures
@@ -404,6 +404,7 @@ declare global {
          * const text = el.getAncestor(1);
          */
         getAncestor<T extends Node = Node>(level: number): T | null;
+
         /** 
          * Gets the element's ancestor based on a css selector
          * @opti
@@ -417,20 +418,29 @@ declare global {
         getAncestor<T extends Element>(selector: string): T | null;
 
         /**
-         * Gets the siblings of the node, optionally including itself
+         * Gets the siblings of the node, including
          * @opti
          * @since 1.0.0
          * @param inclusive Whether the returned array should include the node itself
-         * @returns An array of sibling nodes, optionally including itself.
-         *          Returns `null` if there are no siblings, or if the node has no parent.
-         *          When `inclusive` is true, the array always contains at least the node itself.
+         * @returns An array of sibling nodes, including itself. It never returns null, always an array with at least 1 element
          * @example
          * const el = document.$("#target").getSiblings(true);
          * 
          * el.forEach((sibling, i) => console.log("Sibling " + i + ": " + sibling));
          */
         getSiblings(this: Node, inclusive: true): Arr.Present<Node>;
-        // oxlint-disable-next-line jsdoc-js/require-jsdoc
+
+        /**
+         * Gets the siblings of the node, excluding itself
+         * @opti
+         * @since 1.0.0
+         * @param inclusive Whether the returned array should include the node itself
+         * @returns An array of sibling nodes, excluding itself. Returns `null` if there are no siblings, or if the node has no parent.
+         * @example
+         * const el = document.$("#target").getSiblings();
+         * 
+         * el.forEach((sibling, i) => console.log("Sibling " + i + ": " + sibling));
+         */
         getSiblings(this: Node, inclusive?: false): Arr<Node>;
 
         /**
@@ -606,15 +616,14 @@ declare global {
          * @opti
          * @since 1.0.0
          * @param children Whether the children should be copied
-         * @param events Whether the events should be copied
          * @returns A copy of the element
-         * @throws {DuplicateIDError} When the original element has an ID that will be copied over to the new element
+         * @throws {CopyError} When something goes wrong during copying
          * @example
          * const element = document.$("#target");
          * const copy = target.copy(true, false);
          * document.body.append(copy);
          */
-        copy<T extends Element>(this: T, children?: boolean, events?: boolean): T;
+        copy<T extends Element>(this: T, children?: boolean): T;
 
         /**
          * Copies an element, with optional children and event copying
@@ -622,8 +631,7 @@ declare global {
          * @since 1.0.0
          * @param options An object representing the things to copy off of the element
          * @returns A copy of the element
-         * @throws {DuplicateIDError} When the original element has an ID that will be 
-         * copied over to the new element, and a `fallbackID` is not set
+         * @throws {CopyError} When something goes wrong during copying
          * @example
          * const element = document.$("#target");
          * const copy = target.copy({
@@ -728,17 +736,6 @@ declare global {
          * console.log(el.css());
          */
         css(): CSS.Object;
-
-        /**
-         * Gets the element's tag name
-         * @opti
-         * @since 1.0.0
-         * @example
-         * const el = document.$("#target");
-         * 
-         * console.log(el.tag); // Logs tag name
-         */
-        readonly tag: HTMLTag;
 
         /**
          * Shows an element on the page, using CSS styles
@@ -908,7 +905,7 @@ declare global {
          * @since 1.0.0
          * @param max The maximum integer for the random number
          * @returns A random whole number between 0 and `max`, including the two boundaries
-         * @throws {FloatingNumberError} When `max` is not a whole number
+         * @throws {FloatingPointError} When `max` is not a whole number
          * @example
          * const rand = Math.randomIntRange(5);
          * console.log(rand);
@@ -922,7 +919,7 @@ declare global {
          * @param min The minimum integer for the random number
          * @param max The maximum integer for the random number
          * @returns A random whole number between 0 and `max`, including the two boundaries
-         * @throws {FloatingNumberError} When `min` or `max` is not a whole number
+         * @throws {FloatingPointError} When `min` or `max` is not a whole number
          * @example
          * const rand = Math.randomIntRange(5);
          * console.log(rand);
@@ -1346,5 +1343,7 @@ declare global {
             seconds?: number,
             ms?: number
         ): number;
+
+        DefinitelyNotImplemented: any;
     }
 }

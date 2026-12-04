@@ -10,6 +10,22 @@ export function remove(this: string, finder: string | RegExp): string {
     return this.replace(finder, "");
 };
 
+export function removeCaptured(this: string, finder: RegExp): string {
+    const res = finder.exec(this);
+
+    if (res === null) return this;
+
+    // oxlint-disable-next-line typescript/no-this-alias
+    let newString = this;
+    for (const capture of res.slice(1)) {
+        if (capture !== undefined) {
+            newString = newString.replace(capture, '');
+        }
+    }
+
+    return newString;
+}
+
 export function capitalize(this: string): string {
     const m = this.match(/^(\s*)([a-z])/);
     if (

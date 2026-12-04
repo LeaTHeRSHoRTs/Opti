@@ -24,6 +24,7 @@
     // Features and Emit
     "noEmit": true,
     "noEmitOnError": true,
+    "tsBuildInfoFile": null,
     "emitDecoratorMetadata": false,
     "useDefineForClassFields": true,
     "experimentalDecorators": true,

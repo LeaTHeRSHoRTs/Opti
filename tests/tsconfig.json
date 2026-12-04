@@ -3,7 +3,8 @@
   "compilerOptions": {
     "types": [
       "vitest/globals",
-      "@testing-library/jest-dom/vitest"
+      "@testing-library/jest-dom/vitest",
+      "vite/client"
     ],
     "paths": {
       "opti": ["../types/index.d.ts"]

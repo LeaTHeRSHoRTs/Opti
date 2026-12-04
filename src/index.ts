@@ -110,6 +110,7 @@ HTMLCollection.prototype.removeClass = Dom.removeClassList;
 HTMLCollection.prototype.toggleClass = Dom.toggleClassList;
 
 String.prototype.remove = Primitives.remove;
+String.prototype.removeCaptured = Primitives.removeCaptured;
 String.prototype.contains = Primitives.contains;
 String.prototype.capitalize = Primitives.capitalize;
 String.prototype.toCase = Primitives.toCase;
