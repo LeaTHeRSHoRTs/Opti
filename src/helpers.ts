@@ -11,13 +11,6 @@ export function arrType<T extends Class.Constructor | StringConstructor | Number
     );
 }
 
-export function isEventTarget(obj: Partial<EventTarget>): obj is EventTarget {
-    return (obj &&
-        typeof obj.addEventListener === 'function' &&
-        typeof obj.removeEventListener === 'function' &&
-        typeof obj.dispatchEvent === 'function');
-}
-
 export function setGetter<T>(
     object: T,
     prop: keyof T,
@@ -36,13 +29,6 @@ export function setReadOnly<T, K extends keyof T>(object: T, prop: K, val: T[K])
         enumerable: false,
         configurable: true
     });
-}
-
-export function registerErrors<T extends Record<string, ErrorConstructor>>(
-    errors: T,
-): T {
-    Object.assign(globalThis, errors);
-    return errors;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -80,11 +66,6 @@ export function initializer<T extends object>(object: T, init: () => void): T {
     init();
     return object;
 }
-
-export function isNum(value: unknown): value is int {
-    return typeof value === 'number' || typeof value === 'bigint';
-}
-
 
 // Future
 export function mixin<T extends Func>(

@@ -16,7 +16,7 @@ interface RuntimeErrorConstructor {
 interface RuntimeError {
     name: 'RuntimeError';
     message: string;
-    stack?: string;
+    stack: string | undefined;
     cause?: unknown;
 
     // oxlint-disable-next-line jsdoc-js/require-example

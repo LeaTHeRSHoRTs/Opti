@@ -3,13 +3,13 @@ import 'opti';
 const Errors: { name: string, instance: ErrorClass }[] = [
     { name: "CloneError",              instance: CloneError },
     { name: "NotImplementedError",     instance: NotImplementedError },
-    { name: "AssertionError",          instance: AssertionError },
     { name: "ZeroError",               instance: ZeroError },
     { name: "MalformedError",          instance: MalformedError },
     { name: "ParameterError",          instance: ParameterError },
     { name: "ParameterMismatchError",  instance: ParameterMismatchError },
     { name: "CopyError",               instance: CopyError },
-    { name: "ConstraintError",         instance: ConstraintError }
+    { name: "ConstraintError",         instance: ConstraintError },
+    { name: "FloatingPointError",      instance: FloatingPointError }
 ];
 
 describe.each(Errors)("$name", ({ name, instance }) => {

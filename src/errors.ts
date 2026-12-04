@@ -1,5 +1,3 @@
-// This module uses Object.assign to assign to globalThis. 
-// Do NOT add any exported members that are not in the documentation
 export class RuntimeError {
     name = 'RuntimeError' as const;
     message: string;
@@ -39,4 +37,5 @@ export const ConstraintError = error();
 export const NotImplementedError = error();
 export const CloneError = error();
 export const ZeroError = error(RangeError);
+export const FloatingPointError = error(RangeError);
 export const ParameterMismatchError = error(ParameterError);

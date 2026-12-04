@@ -1,4 +1,4 @@
-//* Function
+/* Function */
 export function throttle<T, A extends unknown[], R>(func: Func<T, A, R>, ms: number): Func<T, A, R | null> {
     let timer: ReturnType<typeof setTimeout> | null = null;
     let storedArgs: A | null = null;
@@ -33,20 +33,20 @@ export function throttle<T, A extends unknown[], R>(func: Func<T, A, R>, ms: num
     };
 }
 
-export function debounce<T, A extends unknown[], R>(func: Func<T, A, R>, ms: number): Func<T, A, Future<R, DebouncedError>> {
+export function debounce<T, A extends unknown[], R>(func: Func<T, A, R>, ms: number): Func<T, A, Future<R>> {
     let timer: ReturnType<typeof setTimeout> | null = null;
-    let currentReject: ((err: DebouncedError) => void) | null = null;
+    let currentReject: ((err: Error) => void) | null = null;
 
-    return function (this: T, ...rest: A): Future<R, DebouncedError> {
+    return function (this: T, ...rest: A): Future<R> {
     // Immediately cancel previous pending call
         if (currentReject) {
-            currentReject(new DebouncedError("Function was called again before this one could resolve"));
+            currentReject(new Error("Function was called again before this one could resolve"));
             if (timer) {
                 clearTimeout(timer);
             }
         }
 
-        return new Future<R, DebouncedError>((resolve, reject) => {
+        return new Future<R>((resolve, reject) => {
             currentReject = reject;
             timer = setTimeout(() => {
                 currentReject = null;
@@ -57,13 +57,14 @@ export function debounce<T, A extends unknown[], R>(func: Func<T, A, R>, ms: num
     };
 }
 
+const memoStore = new WeakMap<Func, Map<string, unknown>>();
 export function memo<T extends Func>(func: T): T {
     // Always check the registry first for persistent state
-    let cache = InternalRegistries.MEMO.get(func) as Map<string, Func.Ret<T>>;
+    let cache = memoStore.get(func) as Map<string, Func.Ret<T>>;
 
     if (!cache) {
         cache = new Map<string, Func.Ret<T>>();
-        InternalRegistries.MEMO.set(func, cache);
+        memoStore.set(func, cache);
     }
 
     return function (this: Func.This<T>, ...rest: Func.Arguments<T>): Func.Ret<T> {
@@ -80,12 +81,12 @@ export function memo<T extends Func>(func: T): T {
     } as T;
 }
 
-//* Date
+/* Date */
 export function atDate(year: number, monthIndex: number, date?: number, hours?: number, minutes?: number, seconds?: number, ms?: number): number {
     return new Date(year, monthIndex, date, hours, minutes, seconds, ms).getTime();
 }
 
-//* Object
+/* Object */
 export function clone<T>(object: symbol, deep?: boolean): never;
 export function clone<T>(object: T, deep?: boolean): T;
 export function clone<T>(object: T, deep: boolean = true): T {
@@ -148,51 +149,7 @@ export function forEach<T>(object: T, iterator: (key: keyof T, value: T[keyof T]
     }
 };
 
-//* Number
-export function repeat(this: number, iterator: (i: number) => void): void {
-    for (let i = 0; i < this; i++) {
-        iterator(i);
-    }
-};
-
-//* Strings
-export function remove(this: string, finder: string | RegExp): string {
-    return this.replace(finder, "");
-};
-
-export function capitalize(this: string): string {
-    const m = this.match(/^(\s*)([a-z])/);
-    if (
-        !m || 
-    m[0] === undefined || 
-    m[1] === undefined || 
-    m[2] === undefined
-    ) {
-        return this;
-    }
-
-    return m[1] + m[2].toUpperCase() + this.slice(m[0].length);
-};
-
-export function contains(this: string, regexp: string | RegExp): boolean {
-    return this.search(regexp) !== -1;
-};
-
-export function toCase(this: string, format: Str.Case): string {
-    const regex = /([\s_-]+)(\S)/g;
-    const charRegex = /[\s]+/g;
-
-    switch (format) {
-        case "kebab": return this.replace(charRegex, '-');
-        case "snake": return this.replace(charRegex, '_');
-        case "dot": return this.replace(charRegex, '.');
-        case "camel": return this.replace(regex, (_, _s, next) => next.toUpperCase());
-        case "pascal": return this.replace(regex, (_, _s, next) => next.toUpperCase()).replace(/^\s*(\S)/, (_, first) => first.toUpperCase());
-        case "train": return this.replace(regex, (_, _s, next) => next.toUpperCase()).replace(/^\s*(\S)/, (_, first) => first.toUpperCase());
-    }
-}
-
-//* Math
+/* Math */
 export function randomRange(minOrMax: number, max?: number): number {
     const min = max === undefined ? Math.min(0, minOrMax) : Math.min(minOrMax, max);
     const upper = max === undefined ? Math.max(0, minOrMax) : Math.max(minOrMax, max);
@@ -202,7 +159,7 @@ export function randomRange(minOrMax: number, max?: number): number {
 
 export function randomIntRange(minOrMax: number, max?: number): number {
     if (!Number.isInteger(minOrMax) || (max !== undefined && !Number.isInteger(max))) {
-        throw new FloatingNumberError("Cannot set the limit to a floating point number. Limits must be whole numbers (integers) on the function randomIntRange");
+        throw new FloatingPointError("Cannot set the limit to a floating point number. Limits must be whole numbers (integers) on the function randomIntRange");
     }
 
     const min = max === undefined ? Math.min(0, minOrMax) : Math.min(minOrMax, max);

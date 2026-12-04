@@ -1,5 +1,192 @@
 import { camelToDash, dashToCamel, parseUnit, parseTime } from './helpers';
 
+/* Document */
+export function ready(callback: (this: Document, ev: Event) => unknown): void {
+    document.addEventListener('DOMContentLoaded', callback);
+}
+
+export function leaving(callback: (this: Document, ev: Event) => unknown): void {
+    let called = false;
+    
+    function handler(e: Event) {
+        if (called) return;
+        
+        try { callback.call(document, e); }
+        finally { called = true; }
+    }
+
+    if ("onbeforeunload" in window) {
+        window.addEventListener("beforeunload", handler, { once: true });
+    }
+    
+    if ("onpagehide" in window) {
+        window.addEventListener('pagehide', handler, { once: true });
+    }
+    
+    document.addEventListener('visibilitychange', (e) => {
+        if (document.visibilityState === "hidden") {
+            handler(e);
+        }
+    }, { once: true });
+}
+
+export function documentCss(
+    element: keyof HTMLElementTagNameMap
+): Partial<Record<keyof CSSStyleDeclaration, string>>;
+export function documentCss(
+    element: keyof HTMLElementTagNameMap,
+    object: Partial<Record<keyof CSSStyleDeclaration, string | number>>
+): void;
+export function documentCss(
+    element: string
+): Partial<Record<keyof CSSStyleDeclaration, string>>;
+export function documentCss(
+    element: string,
+    object: Partial<Record<keyof CSSStyleDeclaration, string | number>>
+): void;
+export function documentCss(
+    element: string,
+    object?: Partial<Record<keyof CSSStyleDeclaration, string | number>>
+): Partial<Record<keyof CSSStyleDeclaration, string>> | void {
+    const selector = element.trim();
+    if (!selector) {
+        throw new SyntaxError("Selector cannot be empty.");
+    }
+
+    let styleTag: HTMLStyleElement | null = document.querySelector<HTMLStyleElement>("style[js-styles]");
+
+    if (!styleTag) {
+        styleTag = document.createElement<'style'>('style');
+        styleTag.setAttribute("js-styles", "");
+        document.head.appendChild(styleTag);
+    }
+
+    const sheet = styleTag.sheet as CSSStyleSheet;
+    let ruleIndex = -1;
+    const existingStyles: StringRecord<string> = {};
+
+    for (let i = 0; i < sheet.cssRules.length; i++) {
+        const rule = sheet.cssRules[i];
+        if (rule instanceof CSSStyleRule && rule.selectorText === selector) {
+            ruleIndex = i;
+            const declarations = rule.style;
+            for (let j = 0; j < declarations.length; j++) {
+                const name = declarations[j];
+                if (!name) continue;
+
+                existingStyles[name] = declarations.getPropertyValue(name).trim();
+            }
+            break;
+        }
+    }
+
+    if (!object || Object.keys(object).length === 0) {
+        return existingStyles;
+    }
+
+    // Convert camelCase to kebab-case
+    const newStyles: StringRecord<string> = {};
+    for (const [prop, value] of Object.entries(object)) {
+        if (value !== null && value !== undefined) {
+            const kebab = prop.replace(/[A-Z]/g, m => `-${m.toLowerCase()}`);
+            newStyles[kebab] = value.toString();
+        }
+    }
+
+    const mergedStyles = { ...existingStyles, ...newStyles };
+    const styleString = Object.entries(mergedStyles)
+        .map(([prop, value]) => `${prop}: ${value};`)
+        .join(' ');
+
+    if (ruleIndex !== -1) {
+        sheet.deleteRule(ruleIndex);
+    }
+
+    try {
+        sheet.insertRule(`${selector} { ${styleString} }`, sheet.cssRules.length);
+    } catch (err) {
+        console.error("Failed to insert CSS rule:", err, { selector, styleString });
+    }
+}
+
+/* Nodes */
+export function getParent(this: ChildNode): ParentNode | null {
+    return this.parentElement;
+};
+
+export function getAncestor(this: Node, arg: string | number): Node | null {
+    // Case 1: numeric level
+    if (typeof arg === 'number') {
+        if (arg === 0) return this;
+
+        let node = this.parentNode;
+        for (let i = 1; i < arg; i++) {
+            if (!node) return null;
+            node = node.parentNode;
+        }
+        return node;
+    }
+
+    // Case 2: selector string
+    const selector = arg;
+    let el = this instanceof Element ? this : this.parentElement;
+    while (el) {
+        if (el.matches(selector)) {
+            return el;
+        }
+        el = el.parentElement;
+    }
+    return null;
+}
+
+export function getChildren(this: Node): Arr<ChildNode> {
+    return Array.from(this.childNodes).asArr();
+}
+
+export function getSiblings(this: ChildNode, inclusive: true): Arr.Present<ChildNode>;
+export function getSiblings(this: ChildNode, inclusive?: false): Arr<ChildNode>;
+export function getSiblings(this: ChildNode, inclusive?: boolean): Arr<ChildNode> {
+    if (!this.parentNode) {
+        if (inclusive) return [this];
+        return null;  
+    } 
+
+    const siblings = Array.from(this.parentNode.childNodes);
+    if (inclusive) {
+        return siblings.asArr(); // Include current node as part of siblings
+    } else {
+        return siblings.filter(node => !node.isSameNode(this)).asArr();
+    }
+}
+
+// oxlint-disable-next-line id-match
+export function $(this: ParentNode, selector: string): Element | null {
+    try {
+        if (selector.includes(',')) throw new SyntaxError("commas are not allowed in query selectors that can only select 1 element");
+        return this.querySelector(selector);
+    } catch (e) {
+        if (e instanceof SyntaxError || (e instanceof DOMException && e.name === "SyntaxError")) {
+            throw new MalformedError(`Invalid query selector: ${e.message}`, { cause: e });
+        }
+        
+        throw e;
+    }
+}
+
+// oxlint-disable-next-line id-match
+export function $$(this: ParentNode, selector: string): Arr<Element> {
+    try {
+        return Array.from(this.querySelectorAll(selector)).asArr();
+    } catch (e) {
+        if (e instanceof SyntaxError || (e instanceof DOMException && e.name === "SyntaxError")) {
+            throw new MalformedError(`Invalid query selector: ${e.message}`, { cause: e });
+        }
+        
+        throw e;
+    }
+}
+
+/* Elements */
 export function addClass(this: Element, elClass: string): void {
     try {
         this.classList.add(elClass);
@@ -112,37 +299,7 @@ export function css(
             }
         }
     }
-};
-
-export function getParent(this: ChildNode): ParentNode | null {
-    return this.parentElement;
-};
-
-export function getAncestor(this: Node, arg: string | number): Node | null {
-    // Case 1: numeric level
-    if (typeof arg === 'number') {
-        if (arg === 0) return this;
-
-        let node = this.parentNode;
-        for (let i = 1; i < arg; i++) {
-            if (!node) return null;
-            node = node.parentNode;
-        }
-        return node;
-    }
-
-    // Case 2: selector string
-    const selector = arg;
-    let el = this instanceof Element ? this : this.parentElement;
-    while (el) {
-        if (el.matches(selector)) {
-            return el;
-        }
-        el = el.parentElement;
-    }
-    return null;
 }
-
 
 export function html(this: Element): string;
 export function html(this: Element, input: string): void;
@@ -150,7 +307,7 @@ export function html(this: Element, input?: string): string | void {
     if (input) {
         this.innerHTML = input;
     } else return this.innerHTML;
-};
+}
 
 export function text(this: Element, internalText?: string | ((oldText: string) => string), ...input: string[]): string {
     // If text is provided, update the textContent
@@ -163,15 +320,22 @@ export function text(this: Element, internalText?: string | ((oldText: string) =
         }
     }
     return this.textContent;
-};
+}
+
+export function attr<T extends Element, K extends keyof T>(this: T, key: K, value?: T[K]): T[K] | void {
+    if (value) {
+        this[key] = value;
+    }
+    else return this[key];
+}
 
 export function show(this: HTMLElement): void {
     this.css('visibility', "visible");
-};
+}
 
 export function hide(this: HTMLElement): void {
     this.css('visibility', "hidden");
-};
+}
 
 export function toggle(this: HTMLElement): void {
     if (this.css('visibility') === "visible" || this.css('visibility') === "") {
@@ -179,70 +343,7 @@ export function toggle(this: HTMLElement): void {
     } else {
         this.show();
     }
-};
-
-// oxlint-disable-next-line id-match
-export function $(this: ParentNode, selector: string): Element | null {
-    try {
-        if (selector.includes(',')) throw new MalformedError("commas are not allowed in query selectors that can only select 1 element");
-        return this.querySelector(selector);
-    } catch (e) {
-        if (e instanceof SyntaxError || (e instanceof DOMException && e.name === "SyntaxError")) {
-            throw new MalformedError(`Invalid query selector: ${e.message}`, { cause: e });
-        }
-        
-        throw e;
-    }
-};
-
-// oxlint-disable-next-line id-match
-export function $$(this: ParentNode, selector: string): Arr<Element> {
-    try {
-        return Array.from(this.querySelectorAll(selector)).asArr();
-    } catch (e) {
-        if (e instanceof SyntaxError || (e instanceof DOMException && e.name === "SyntaxError")) {
-            throw new MalformedError(`Invalid query selector: ${e.message}`, { cause: e });
-        }
-        
-        throw e;
-    }
-};
-
-export function getChildren(this: Node): Arr<ChildNode> {
-    return Array.from(this.childNodes).asArr();
-};
-
-export function getSiblings(this: ChildNode, inclusive: true): Arr.Present<ChildNode>;
-export function getSiblings(this: ChildNode, inclusive?: false): Arr<ChildNode>;
-export function getSiblings(this: ChildNode, inclusive?: boolean): Arr<ChildNode> {
-    if (!this.parentNode) {
-        if (inclusive) return [this];
-        return null;  
-    } 
-
-    const siblings = Array.from(this.parentNode.childNodes);
-    if (inclusive) {
-        return siblings.asArr(); // Include current node as part of siblings
-    } else {
-        return siblings.filter(node => !node.isSameNode(this)).asArr();
-    }
-};
-
-export function serialize(this: HTMLFormElement): string {
-    const formData = new FormData(this);
-
-    const entries: [string, string][] = [];
-
-    formData.forEach((value, key) => {
-        entries.push([key, value instanceof File ? value.name : value]);
-    });
-
-    return entries
-        .map(([key, value]) => {
-            return encodeURIComponent(key) + '=' + encodeURIComponent(value);
-        })
-        .join('&');
-};
+}
 
 const defaultCopy: Required<Omit<ElementCopyOptions, 'fallbackId'>> = {
     copyAll: false,
@@ -321,6 +422,45 @@ export function isVisible(this: HTMLElement): boolean {
     );
 }
 
+
+
+/* Collections */
+export function addClassList<T extends Element>(this: Iterable<T>, elClass: string): void {
+    for (const el of this) {
+        el.addClass(elClass);
+    }
+};
+
+export function removeClassList<T extends Element>(this: Iterable<T>, elClass: string): void {
+    for (const el of this) {
+        el.removeClass(elClass);
+    }
+};
+
+export function toggleClassList<T extends Element>(this: Iterable<T>, elClass: string): void {
+    for (const el of this) {
+        el.toggleClass(elClass);
+    }
+};
+
+
+/* Specific html elements */
+export function serialize(this: HTMLFormElement): string {
+    const formData = new FormData(this);
+
+    const entries: [string, string][] = [];
+
+    formData.forEach((value, key) => {
+        entries.push([key, value instanceof File ? value.name : value]);
+    });
+
+    return entries
+        .map(([key, value]) => {
+            return encodeURIComponent(key) + '=' + encodeURIComponent(value);
+        })
+        .join('&');
+}
+
 export function val(this: HTMLInputElement): InputValueAccessor {
     // oxlint-disable-next-line typescript/no-this-alias
     const self = this;
@@ -385,11 +525,4 @@ export function val(this: HTMLInputElement): InputValueAccessor {
             }
         }
     };
-};
-
-export function attr<T extends Element, K extends keyof T>(this: T, key: K, value?: T[K]): T[K] | void {
-    if (value) {
-        this[key] = value;
-    }
-    else return this[key];
 }

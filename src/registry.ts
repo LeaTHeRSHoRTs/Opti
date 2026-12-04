@@ -214,7 +214,3 @@ export const Registries = {
         semantics: MathMLElement,
     } as const
 };
-
-export const InternalRegistries = {
-    MEMO: new WeakMap<Func, Map<string, unknown>>()
-};

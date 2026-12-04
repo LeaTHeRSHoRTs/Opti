@@ -227,6 +227,14 @@ declare global {
      */
     var ConstraintError: ErrorClass;
 
+    /**
+     * Error thrown when a number received is a floating point number
+     * @opti
+     * @since 1.0.0
+     * @extends RangeError
+     */
+    var FloatingPointError: ErrorClass;
+
     //------------------------------ Classes, Objects, and Variables -------------------------------
 
     /**
@@ -259,7 +267,16 @@ declare global {
     var Struct: StructStatic;
 
     /**
-     * A placeholder value that can be used anywhere, but cannot be used at runtime. Usually for use when developing website or web apps
+     * A placeholder type and value intended for development purposes.
+     * 
+     * **Type**: Resolves to any, allowing it to be used wherever a type is expected 
+     * without imposing type constraints.
+     * 
+     * **Value**: Represents an unavailable or unimplemented value. 
+     * It can be used during development as a temporary stand-in, but throws whenever access or used
+     * 
+     * Particularly useful when developing websites and web applications where functionality has yet to be implemented.
+     * 
      * @opti
      * @since 1.0.0
      * @throws {NotImplementedError} When used to signify that it has no application

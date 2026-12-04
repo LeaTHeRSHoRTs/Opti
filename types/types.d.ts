@@ -5,12 +5,7 @@
  */
 type _ = unknown;
 
-/** 
- * Used as a placeholder type (is the type `any` underneath)
- * @opti
- * @since 1.0.0
- */
-// oxlint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line @typescript-eslint/no-explicit-any jsdoc-js/require-jsdoc
 type placeholder<T = _, U = _, V = _, W = _, X = _, Y = _, Z = _> = any;
 
 /**
