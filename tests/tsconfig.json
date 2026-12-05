@@ -2,8 +2,8 @@
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
     "types": [
-      "vitest/globals",
       "@testing-library/jest-dom/vitest",
+      "vitest/globals",
       "vite/client"
     ],
     "paths": {
