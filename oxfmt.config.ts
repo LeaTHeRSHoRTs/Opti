@@ -1,4 +1,4 @@
-import { defineConfig } from 'oxfmt';
+import { defineConfig } from "oxfmt";
 
 export default defineConfig({
     printWidth: 100,
@@ -6,6 +6,5 @@ export default defineConfig({
     useTabs: false,
     semi: true,
     singleQuote: false,
-    trailingComma: 'none',
-    jsdoc: true
+    trailingComma: "none"
 });

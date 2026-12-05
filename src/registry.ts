@@ -111,7 +111,7 @@ export const Registries = {
         ul: HTMLUListElement,
         var: HTMLElement,
         video: HTMLVideoElement,
-        wbr: HTMLElement,
+        wbr: HTMLElement
     } as const,
 
     SVG_TAGS: {
@@ -177,8 +177,8 @@ export const Registries = {
         title: SVGTitleElement,
         tspan: SVGTSpanElement,
         use: SVGUseElement,
-        view: SVGViewElement,
-    }as const,
+        view: SVGViewElement
+    } as const,
 
     MATHML_TAGS: {
         a: MathMLElement,
@@ -211,6 +211,6 @@ export const Registries = {
         mtr: MathMLElement,
         munder: MathMLElement,
         munderover: MathMLElement,
-        semantics: MathMLElement,
+        semantics: MathMLElement
     } as const
 };

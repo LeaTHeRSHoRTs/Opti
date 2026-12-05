@@ -1,18 +1,14 @@
 {
-  "extends": "../tsconfig.base.json",
-  "compilerOptions": {
-    "paths": {
-      "@crafty":  ["../types/crafty/index.d.ts"],
-      "@query":   ["../types/query/index.d.ts"],
-      "@request": ["../types/request/index.d.ts"],
-      "@unsync":  ["../types/unsync/index.d.ts"],
-      "@flow":    ["../types/flow/index.d.ts"]
+    "extends": "../tsconfig.base.json",
+    "compilerOptions": {
+        "paths": {
+            "@crafty": ["../types/crafty/index.d.ts"],
+            "@query": ["../types/query/index.d.ts"],
+            "@request": ["../types/request/index.d.ts"],
+            "@unsync": ["../types/unsync/index.d.ts"],
+            "@flow": ["../types/flow/index.d.ts"]
+        },
+        "typeRoots": ["node_modules", "types"]
     },
-    "typeRoots": ["node_modules", "types"]
-  },
-  "include": [
-    "**/*.ts",
-    "../types/index.d.ts",
-    "../internal/secrets.d.ts"
-  ]
+    "include": ["**/*.ts", "../types/index.d.ts", "../internal/secrets.d.ts"]
 }

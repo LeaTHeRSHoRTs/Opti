@@ -1,5 +1,8 @@
 /* Function */
-export function throttle<T, A extends unknown[], R>(func: Func<T, A, R>, ms: number): Func<T, A, R | null> {
+export function throttle<T, A extends unknown[], R>(
+    func: Func<T, A, R>,
+    ms: number
+): Func<T, A, R | null> {
     let timer: ReturnType<typeof setTimeout> | null = null;
     let storedArgs: A | null = null;
     let context: T | null = null;
@@ -14,7 +17,7 @@ export function throttle<T, A extends unknown[], R>(func: Func<T, A, R>, ms: num
 
         // Leading execution
         const result = func.apply(this, rest);
-    
+
         const startTimer = () => {
             timer = setTimeout(() => {
                 if (storedArgs) {
@@ -33,12 +36,15 @@ export function throttle<T, A extends unknown[], R>(func: Func<T, A, R>, ms: num
     };
 }
 
-export function debounce<T, A extends unknown[], R>(func: Func<T, A, R>, ms: number): Func<T, A, Future<R>> {
+export function debounce<T, A extends unknown[], R>(
+    func: Func<T, A, R>,
+    ms: number
+): Func<T, A, Future<R>> {
     let timer: ReturnType<typeof setTimeout> | null = null;
     let currentReject: ((err: Error) => void) | null = null;
 
     return function (this: T, ...rest: A): Future<R> {
-    // Immediately cancel previous pending call
+        // Immediately cancel previous pending call
         if (currentReject) {
             currentReject(new Error("Function was called again before this one could resolve"));
             if (timer) {
@@ -82,7 +88,15 @@ export function memo<T extends Func>(func: T): T {
 }
 
 /* Date */
-export function atDate(year: number, monthIndex: number, date?: number, hours?: number, minutes?: number, seconds?: number, ms?: number): number {
+export function atDate(
+    year: number,
+    monthIndex: number,
+    date?: number,
+    hours?: number,
+    minutes?: number,
+    seconds?: number,
+    ms?: number
+): number {
     return new Date(year, monthIndex, date, hours, minutes, seconds, ms).getTime();
 }
 
@@ -90,7 +104,7 @@ export function atDate(year: number, monthIndex: number, date?: number, hours?: 
 export function clone<T>(object: symbol, deep?: boolean): never;
 export function clone<T>(object: T, deep?: boolean): T;
 export function clone<T>(object: T, deep: boolean = true): T {
-    if (typeof object === 'symbol') {
+    if (typeof object === "symbol") {
         throw new CloneError("Symbols cannot be cloned");
     }
 
@@ -101,11 +115,7 @@ export function clone<T>(object: T, deep: boolean = true): T {
         return { ...object };
     }
 
-    if (
-        object === null ||
-    object === undefined ||
-    typeof object !== 'object'
-    ) {
+    if (object === null || object === undefined || typeof object !== "object") {
         return object;
     }
 
@@ -115,7 +125,7 @@ export function clone<T>(object: T, deep: boolean = true): T {
 
     // Handle Arrays
     if (Array.isArray(object)) {
-        return object.map(item => clone(item, true)) as T;
+        return object.map((item) => clone(item, true)) as T;
     }
 
     // Handle Maps
@@ -125,7 +135,7 @@ export function clone<T>(object: T, deep: boolean = true): T {
 
     // Handle Sets
     if (object instanceof Set) {
-        return new Set([...object].map(item => clone(item, true))) as T;
+        return new Set([...object].map((item) => clone(item, true))) as T;
     }
 
     // Handle plain objects
@@ -139,15 +149,18 @@ export function clone<T>(object: T, deep: boolean = true): T {
     }
 
     return result;
-};
+}
 
-export function forEach<T>(object: T, iterator: (key: keyof T, value: T[keyof T]) => unknown): void {
+export function forEach<T>(
+    object: T,
+    iterator: (key: keyof T, value: T[keyof T]) => unknown
+): void {
     for (const key in object) {
         if (Object.prototype.hasOwnProperty.call(object, key)) {
             iterator(key, object[key]);
         }
     }
-};
+}
 
 /* Math */
 export function randomRange(minOrMax: number, max?: number): number {
@@ -155,15 +168,17 @@ export function randomRange(minOrMax: number, max?: number): number {
     const upper = max === undefined ? Math.max(0, minOrMax) : Math.max(minOrMax, max);
 
     return Math.random() * (upper - min) + min;
-};
+}
 
 export function randomIntRange(minOrMax: number, max?: number): number {
     if (!Number.isInteger(minOrMax) || (max !== undefined && !Number.isInteger(max))) {
-        throw new FloatingPointError("Cannot set the limit to a floating point number. Limits must be whole numbers (integers) on the function randomIntRange");
+        throw new FloatingPointError(
+            "Cannot set the limit to a floating point number. Limits must be whole numbers (integers) on the function randomIntRange"
+        );
     }
 
     const min = max === undefined ? Math.min(0, minOrMax) : Math.min(minOrMax, max);
     const upper = max === undefined ? Math.max(0, minOrMax) : Math.max(minOrMax, max);
 
     return Math.floor(Math.random() * (upper - min + 1)) + min;
-};
+}

@@ -11,10 +11,10 @@ declare interface Node extends EventTarget {
 
 declare interface ParentNode extends Node {
     /** @deprecated Use {@link Node.$} instead. */
-    querySelector: ParentNode['querySelector'];
+    querySelector: ParentNode["querySelector"];
 
     /** @deprecated Use {@link Node.$$} instead. */
-    querySelectorAll: ParentNode['querySelectorAll'];
+    querySelectorAll: ParentNode["querySelectorAll"];
 
     /** @deprecated Use {@link Element.txt} instead. */
     textContent: string | null;
@@ -22,35 +22,68 @@ declare interface ParentNode extends Node {
 
 interface Document {
     /** @deprecated Use {@link document.ready} instead. */
-    addEventListener(type: 'DOMContentLoaded', listener: (this: Document, ev: Event) => unknown, options?: boolean | AddEventListenerOptions): void;
+    addEventListener(
+        type: "DOMContentLoaded",
+        listener: (this: Document, ev: Event) => unknown,
+        options?: boolean | AddEventListenerOptions
+    ): void;
 
     /** @deprecated Use {@link document.ready} instead. */
-    addEventListener(type: 'load', listener: (this: Document, ev: Event) => unknown, options?: boolean | AddEventListenerOptions): void;
+    addEventListener(
+        type: "load",
+        listener: (this: Document, ev: Event) => unknown,
+        options?: boolean | AddEventListenerOptions
+    ): void;
 
     /** @deprecated Use {@link document.leaving} instead. */
-    addEventListener(type: 'unload', listener: (this: Window, ev: Event) => unknown, options?: boolean | AddEventListenerOptions): void;
+    addEventListener(
+        type: "unload",
+        listener: (this: Window, ev: Event) => unknown,
+        options?: boolean | AddEventListenerOptions
+    ): void;
 }
 
 interface Window {
-    /** @deprecated Use {@link window.width} instead. See https://developer.mozilla.org/docs/Web/API/Window/innerWidth */
+    /**
+     * @deprecated Use {@link window.width} instead. See
+     *   https://developer.mozilla.org/docs/Web/API/Window/innerWidth
+     */
     readonly innerWidth: number;
 
     /** @deprecated Use {@link document.ready} instead. */
-    addEventListener(type: 'DOMContentLoaded', listener: (this: Document, ev: Event) => unknown, options?: boolean | AddEventListenerOptions): void;
+    addEventListener(
+        type: "DOMContentLoaded",
+        listener: (this: Document, ev: Event) => unknown,
+        options?: boolean | AddEventListenerOptions
+    ): void;
 
     /** @deprecated Use {@link document.leaving} instead. */
-    addEventListener(type: 'beforeunload', listener: (this: Window, ev: BeforeUnloadEvent) => unknown, options?: boolean | AddEventListenerOptions): void;
+    addEventListener(
+        type: "beforeunload",
+        listener: (this: Window, ev: BeforeUnloadEvent) => unknown,
+        options?: boolean | AddEventListenerOptions
+    ): void;
 
     /** @deprecated Use {@link document.leaving} instead. */
-    addEventListener(type: 'unload', listener: (this: Window, ev: Event) => unknown, options?: boolean | AddEventListenerOptions): void;
+    addEventListener(
+        type: "unload",
+        listener: (this: Window, ev: Event) => unknown,
+        options?: boolean | AddEventListenerOptions
+    ): void;
 }
 
 interface Element {
-    /** @deprecated Use {@link HTMLElement.html} instead. See https://developer.mozilla.org/docs/Web/API/Element/innerHTML */
+    /**
+     * @deprecated Use {@link HTMLElement.html} instead. See
+     *   https://developer.mozilla.org/docs/Web/API/Element/innerHTML
+     */
     innerHTML: string;
 }
 
 interface HTMLElement {
-    /** @deprecated Use {@link Element.txt} instead. See https://developer.mozilla.org/docs/Web/API/HTMLElement/innerText */
+    /**
+     * @deprecated Use {@link Element.txt} instead. See
+     *   https://developer.mozilla.org/docs/Web/API/HTMLElement/innerText
+     */
     innerText: string;
 }

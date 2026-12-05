@@ -1,4 +1,4 @@
-import 'opti';
+import "opti";
 
 /* String */
 
@@ -31,7 +31,7 @@ describe("String.remove", () => {
     });
 
     it("should remove a substring by a string", () => {
-        expect("Hello_ World_".remove('_')).toBe("Hello World_");
+        expect("Hello_ World_".remove("_")).toBe("Hello World_");
         expect("Hello_  W World_".remove("_  W")).toBe("Hello World_");
     });
 });
@@ -40,40 +40,40 @@ describe("String.toCase", () => {
     const sample = "hello world example";
 
     it("should convert to kebab-case", () => {
-        expect(sample.toCase('kebab')).toBe("hello-world-example");
+        expect(sample.toCase("kebab")).toBe("hello-world-example");
     });
 
     it("should convert to snake_case", () => {
-        expect(sample.toCase('snake')).toBe("hello_world_example");
+        expect(sample.toCase("snake")).toBe("hello_world_example");
     });
 
     it("should convert to dot.case", () => {
-        expect(sample.toCase('dot')).toBe("hello.world.example");
+        expect(sample.toCase("dot")).toBe("hello.world.example");
     });
 
     it("should convert to camelCase", () => {
-        expect(sample.toCase('camel')).toBe("helloWorldExample");
+        expect(sample.toCase("camel")).toBe("helloWorldExample");
     });
 
     it("should convert to PascalCase", () => {
-        expect(sample.toCase('pascal')).toBe("HelloWorldExample");
+        expect(sample.toCase("pascal")).toBe("HelloWorldExample");
     });
 
     it("should convert to Train-Case", () => {
-        expect(sample.toCase('train')).toBe("HelloWorldExample");
+        expect(sample.toCase("train")).toBe("HelloWorldExample");
     });
 
     it("should handle a single word without spaces", () => {
-        expect("word".toCase('kebab')).toBe("word");
-        expect("word".toCase('camel')).toBe("word");
+        expect("word".toCase("kebab")).toBe("word");
+        expect("word".toCase("camel")).toBe("word");
     });
 
     it("should handle multiple consecutive spaces", () => {
         const spaced = "a  b   c";
-        expect(spaced.toCase('kebab')).toBe("a-b-c");
-        expect(spaced.toCase('snake')).toBe("a_b_c");
-        expect(spaced.toCase('dot')).toBe("a.b.c");
-        expect(spaced.toCase('camel')).toBe("aBC");
+        expect(spaced.toCase("kebab")).toBe("a-b-c");
+        expect(spaced.toCase("snake")).toBe("a_b_c");
+        expect(spaced.toCase("dot")).toBe("a.b.c");
+        expect(spaced.toCase("camel")).toBe("aBC");
     });
 });
 
@@ -146,13 +146,15 @@ describe("Object.clone", () => {
         expect(copied).toBeInstanceOf(Custom);
         expect(copied.method()).toBe(123);
     });
-  
+
     it("should throw when it tries to clone symbols", () => {
         expect(() => Object.clone(Symbol("Hello"))).toThrow(CloneError);
     });
 
     it("should be able to make shallow copies", () => {
-        const obj = new class Example { run() {} };
+        const obj = new (class Example {
+            run() {}
+        })();
         const arr = [3, 2, 1];
 
         expect(Object.clone(obj)).toEqual(obj);
@@ -168,19 +170,18 @@ describe("Object.forEach", () => {
             c: false
         };
 
-        let
-            ai = false,
+        let ai = false,
             bi = false,
             ci = false;
 
         Object.forEach(obj, (key, value) => {
-            if (key === 'a' && typeof value === 'number') {
+            if (key === "a" && typeof value === "number") {
                 ai = true;
             }
-            if (key === 'b' && typeof value === 'string') {
+            if (key === "b" && typeof value === "string") {
                 bi = true;
             }
-            if (key === 'c' && typeof value === 'boolean') {
+            if (key === "c" && typeof value === "boolean") {
                 ci = true;
             }
         });

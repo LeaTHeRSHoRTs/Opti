@@ -1,7 +1,11 @@
-import 'opti';
+import "opti";
 
-beforeEach(() => { document.body.innerHTML = ""; });
-afterAll(() => { document.body.innerHTML = ""; });
+beforeEach(() => {
+    document.body.innerHTML = "";
+});
+afterAll(() => {
+    document.body.innerHTML = "";
+});
 
 /* Document */
 
@@ -23,40 +27,40 @@ describe("Document.ready", () => {
 describe("Document.leaving", () => {
     it("should run when the user attempts to leave using beforeunload", () => {
         const callback = vi.fn<() => void>();
-    
+
         document.leaving(callback);
         window.dispatchEvent(new Event("beforeunload"));
-    
+
         expect(callback).toHaveBeenCalledOnce();
     });
-    
+
     it("should run when the user attempts to leave using pagehide", () => {
         const callback = vi.fn<() => void>();
-    
+
         document.leaving(callback);
         window.dispatchEvent(new Event("pagehide"));
-    
+
         expect(callback).toHaveBeenCalledOnce();
     });
-    
+
     it("should run when the user attempts to leave using visibilitychange", () => {
         const callback = vi.fn<() => void>();
-    
+
         Object.defineProperty(document, "visibilityState", {
             configurable: true,
             value: "hidden"
         });
-    
+
         document.leaving(callback);
         document.dispatchEvent(new Event("visibilitychange"));
-    
+
         expect(callback).toHaveBeenCalledOnce();
     });
 });
 
 describe("Document.css", () => {
     it("should set the css for an element", () => {
-        const div = document.createElement('div');
+        const div = document.createElement("div");
         div.className = "target";
         document.body.appendChild(div);
 
@@ -68,8 +72,8 @@ describe("Document.css", () => {
 
         expect(sheet).toBeDefined();
 
-        const rule = Array.from(sheet?.cssRules ?? []).find(r => 
-            r instanceof CSSStyleRule && r.selectorText === "div.target"
+        const rule = Array.from(sheet?.cssRules ?? []).find(
+            (r) => r instanceof CSSStyleRule && r.selectorText === "div.target"
         ) as CSSStyleRule | null;
 
         expect(rule).toBeDefined();
@@ -77,11 +81,11 @@ describe("Document.css", () => {
     });
 
     it("should be able to get the css for an element", () => {
-        const div = document.createElement('div');
+        const div = document.createElement("div");
         div.className = "target";
         document.body.appendChild(div);
 
-        const styleSheet = document.createElement('style');
+        const styleSheet = document.createElement("style");
         document.head.appendChild(styleSheet);
 
         expect(styleSheet.sheet).toBeDefined();
@@ -104,8 +108,8 @@ describe("Document.css", () => {
 
 describe("Node.getParent", () => {
     it("should return the direct parent element", () => {
-        const parent = document.createElement('div');
-        const child = document.createElement('span');
+        const parent = document.createElement("div");
+        const child = document.createElement("span");
         parent.appendChild(child);
         document.body.appendChild(parent);
 
@@ -115,9 +119,9 @@ describe("Node.getParent", () => {
 
 describe("Node.getAncestor", () => {
     it("should return the closest matching ancestor", () => {
-        const ancestor = document.createElement('section');
-        const parent = document.createElement('div');
-        const child = document.createElement('span');
+        const ancestor = document.createElement("section");
+        const parent = document.createElement("div");
+        const child = document.createElement("span");
 
         ancestor.classList.add("target");
         ancestor.appendChild(parent);
@@ -128,8 +132,8 @@ describe("Node.getAncestor", () => {
     });
 
     it("should return null if no matching ancestor", () => {
-        const parent = document.createElement('div');
-        const child = document.createElement('span');
+        const parent = document.createElement("div");
+        const child = document.createElement("span");
 
         parent.appendChild(child);
         document.body.appendChild(parent);
@@ -138,9 +142,9 @@ describe("Node.getAncestor", () => {
     });
 
     it("should return the direct parent when level is 1", () => {
-        const grandparent = document.createElement('div');
-        const parent = document.createElement('section');
-        const child = document.createElement('span');
+        const grandparent = document.createElement("div");
+        const parent = document.createElement("section");
+        const child = document.createElement("span");
 
         grandparent.appendChild(parent);
         parent.appendChild(child);
@@ -151,10 +155,10 @@ describe("Node.getAncestor", () => {
     });
 
     it("should return the grandparent when level is 2", () => {
-        const great = document.createElement('article');
-        const grandparent = document.createElement('div');
-        const parent = document.createElement('section');
-        const child = document.createElement('span');
+        const great = document.createElement("article");
+        const grandparent = document.createElement("div");
+        const parent = document.createElement("section");
+        const child = document.createElement("span");
 
         great.appendChild(grandparent);
         grandparent.appendChild(parent);
@@ -166,8 +170,8 @@ describe("Node.getAncestor", () => {
     });
 
     it("should return null if the requested level exceeds tree depth", () => {
-        const parent = document.createElement('div');
-        const child = document.createElement('span');
+        const parent = document.createElement("div");
+        const child = document.createElement("span");
 
         parent.appendChild(child);
         document.body.appendChild(parent);
@@ -177,7 +181,7 @@ describe("Node.getAncestor", () => {
     });
 
     it("should return the node itself when level is 0", () => {
-        const node = document.createElement('div');
+        const node = document.createElement("div");
         document.body.appendChild(node);
 
         // level 0 → the node itself
@@ -185,8 +189,8 @@ describe("Node.getAncestor", () => {
     });
 
     it("should return the closest ancestor of a text node", () => {
-        const ancestor = document.createElement('section');
-        const parent = document.createElement('div');
+        const ancestor = document.createElement("section");
+        const parent = document.createElement("div");
         const child = document.createTextNode("span");
 
         ancestor.classList.add("target");
@@ -200,9 +204,9 @@ describe("Node.getAncestor", () => {
 
 describe("Node.getChildren", () => {
     it("should return all element children", () => {
-        const parent = document.createElement('div');
-        const child1 = document.createElement('p');
-        const child2 = document.createElement('span');
+        const parent = document.createElement("div");
+        const child1 = document.createElement("p");
+        const child2 = document.createElement("span");
 
         parent.appendChild(child1);
         parent.appendChild(child2);
@@ -218,9 +222,9 @@ describe("Node.getChildren", () => {
 
 describe("Node.getSiblings", () => {
     it("should return all siblings excluding self", () => {
-        const parent = document.createElement('div');
-        const child1 = document.createElement('span');
-        const child2 = document.createElement('a');
+        const parent = document.createElement("div");
+        const child1 = document.createElement("span");
+        const child2 = document.createElement("a");
 
         parent.appendChild(child1);
         parent.appendChild(child2);
@@ -232,9 +236,9 @@ describe("Node.getSiblings", () => {
     });
 
     it("should return all siblings including itself when inclusive is set to true", () => {
-        const parent = document.createElement('div');
-        const child1 = document.createElement('span');
-        const child2 = document.createElement('a');
+        const parent = document.createElement("div");
+        const child1 = document.createElement("span");
+        const child2 = document.createElement("a");
 
         parent.appendChild(child1);
         parent.appendChild(child2);
@@ -248,30 +252,30 @@ describe("Node.getSiblings", () => {
 
 describe("Node.$", () => {
     it("should return the first matching descendant", () => {
-        const root = document.createElement('div');
-        const match = document.createElement('b');
+        const root = document.createElement("div");
+        const match = document.createElement("b");
 
         root.appendChild(match);
         document.body.appendChild(root);
 
-        expect(root.$('b')).toEqual(match);
+        expect(root.$("b")).toEqual(match);
     });
 
     it("should return null if no match is found", () => {
-        const root = document.createElement('div');
+        const root = document.createElement("div");
         document.body.appendChild(root);
 
-        expect(root.$('section')).toBeNull();
+        expect(root.$("section")).toBeNull();
     });
 
     it("should support complex selectors", () => {
-        const inner = document.createElement('p');
-        const outside = document.createElement('div');
+        const inner = document.createElement("p");
+        const outside = document.createElement("div");
 
         outside.appendChild(inner);
         document.body.appendChild(outside);
 
-        inner.className = 'x';
+        inner.className = "x";
         inner.id = "outsider";
         inner.setAttribute("data-test", "testing");
 
@@ -280,22 +284,25 @@ describe("Node.$", () => {
     });
 
     it("should error out and tell users that commas are not allowed", () => {
-        expect(() => document.$("div, p"))
-            .toThrow(new MalformedError("Invalid query selector: commas are not allowed in query selectors that can only select 1 element"));
+        expect(() => document.$("div, p")).toThrow(
+            new MalformedError(
+                "Invalid query selector: commas are not allowed in query selectors that can only select 1 element"
+            )
+        );
     });
 });
 
 describe("Node.$$", () => {
     it("should return all matching descendants", () => {
-        const root = document.createElement('div');
-        const em1 = document.createElement('em');
-        const em2 = document.createElement('em');
+        const root = document.createElement("div");
+        const em1 = document.createElement("em");
+        const em2 = document.createElement("em");
 
         root.appendChild(em1);
         root.appendChild(em2);
         document.body.appendChild(root);
 
-        const found = root.$$('em');
+        const found = root.$$("em");
         expect(found).toBeDefined();
         expect(found).toContain(em1);
         expect(found).toContain(em2);
@@ -303,17 +310,17 @@ describe("Node.$$", () => {
     });
 
     it("should return null if no elements match", () => {
-        const root = document.createElement('div');
+        const root = document.createElement("div");
         document.body.appendChild(root);
 
-        const found = root.$$('footer');
+        const found = root.$$("footer");
         expect(found).toBeNull();
     });
 
     it("should support more advanced selectors", () => {
-        const root = document.createElement('div');
-        const em1 = document.createElement('em');
-        const em2 = document.createElement('em');
+        const root = document.createElement("div");
+        const em1 = document.createElement("em");
+        const em2 = document.createElement("em");
 
         em1.id = "child1";
         em1.className = "target";
@@ -326,7 +333,9 @@ describe("Node.$$", () => {
         root.appendChild(em2);
         document.body.appendChild(root);
 
-        const found = root.$$(".target#child1[data-test=testing], .target#child2[data-test=testing]");
+        const found = root.$$(
+            ".target#child1[data-test=testing], .target#child2[data-test=testing]"
+        );
 
         expect(found).toBeDefined();
         expect(found).toContain(em1);
@@ -341,7 +350,7 @@ describe("Element.txt", () => {
     let element: Element;
 
     beforeEach(() => {
-        element = document.createElement('div');
+        element = document.createElement("div");
     });
 
     it("should set text content", () => {
@@ -356,7 +365,7 @@ describe("Element.txt", () => {
 
     it("should be able to set the content based on a function", () => {
         element.textContent = "Hello";
-        element.txt(original => original + "_World");
+        element.txt((original) => original + "_World");
         expect(element.textContent).toBe("Hello_World");
     });
 });
@@ -365,7 +374,7 @@ describe("Element.html", () => {
     let element: Element;
 
     beforeEach(() => {
-        element = document.createElement('div');
+        element = document.createElement("div");
     });
 
     it("should set inner HTML content", () => {
@@ -383,7 +392,7 @@ describe("Element.addClass", () => {
     let element: Element;
 
     beforeEach(() => {
-        element = document.createElement('div');
+        element = document.createElement("div");
     });
 
     it("should add a class to the element", () => {
@@ -396,7 +405,7 @@ describe("Element.removeClass", () => {
     let element: Element;
 
     beforeEach(() => {
-        element = document.createElement('div');
+        element = document.createElement("div");
         element.classList.add("test-class");
     });
 
@@ -410,7 +419,7 @@ describe("Element.toggleClass", () => {
     let element: Element;
 
     beforeEach(() => {
-        element = document.createElement('div');
+        element = document.createElement("div");
     });
 
     it("should toggle a class on the element", () => {
@@ -425,7 +434,7 @@ describe("Element.hasClass", () => {
     let element: Element;
 
     beforeEach(() => {
-        element = document.createElement('div');
+        element = document.createElement("div");
     });
 
     it("should return true if the element has the specified class", () => {
@@ -439,9 +448,9 @@ describe("Element.hasClass", () => {
 });
 
 describe("Element.copy", () => {
-    const el = document.createElement('div');
-    const child1 = document.createElement('p');
-    const child2 = document.createElement('p');
+    const el = document.createElement("div");
+    const child1 = document.createElement("p");
+    const child2 = document.createElement("p");
 
     beforeAll(() => {
         child1.className = "child1";
@@ -477,7 +486,7 @@ describe("Element.copy", () => {
             display: "none",
             color: "red"
         });
-        
+
         expect(copy.dataset).toMatchObject({
             id: "one",
             name: "MyName"
@@ -485,11 +494,11 @@ describe("Element.copy", () => {
     });
 
     it("should be able to copy over attributes of special elements", () => {
-        const input = document.createElement('input');
-        const link = document.createElement('a');
-        const img = document.createElement('img');
-        const select = document.createElement('select');
-        const option = document.createElement('option');
+        const input = document.createElement("input");
+        const link = document.createElement("a");
+        const img = document.createElement("img");
+        const select = document.createElement("select");
+        const option = document.createElement("option");
 
         input.value = "Some input";
         input.placeholder = "Input placeholder";
@@ -498,13 +507,13 @@ describe("Element.copy", () => {
         link.href = "https://example.org";
         img.src = "https://example.org/image";
 
-        select.value = 'b';
+        select.value = "b";
         select.innerHTML = `
             <option value="a">A</option>
             <option value="b" selected>B</option>
         `;
 
-        option.value = 'c';
+        option.value = "c";
         option.text = "Option";
         option.selected = true;
 
@@ -517,12 +526,12 @@ describe("Element.copy", () => {
         expect(link.href).toContain("https://example.org");
         expect(img.src).toContain("https://example.org/image");
         expect(select).toMatchObject<Partial<HTMLSelectElement>>({
-            value: 'b',
+            value: "b",
             selectedIndex: 1
         });
 
         expect(option).toMatchObject<Partial<HTMLOptionElement>>({
-            value: 'c',
+            value: "c",
             text: "Option",
             selected: true
         });
@@ -577,7 +586,7 @@ describe("HTMLElement.css", () => {
     let element: HTMLElement;
 
     beforeAll(() => {
-        element = document.createElement('div');
+        element = document.createElement("div");
         document.body.append(element);
     });
 
@@ -589,7 +598,7 @@ describe("HTMLElement.css", () => {
         element.css({ color: "red" });
         expect(element.style.color).toBe("red");
 
-        element.css('color', "green");
+        element.css("color", "green");
         expect(element.style.color).toBe("green");
     });
 
@@ -610,23 +619,23 @@ describe("HTMLElement.css", () => {
         element.style.backgroundColor = "green";
         element.style.fontWeight = "300";
 
-        expect(element.css('color')).toBe("red");
-        expect(element.css('backgroundColor')).toBe("green");
-        expect(element.css('fontWeight')).toBe(300);
+        expect(element.css("color")).toBe("red");
+        expect(element.css("backgroundColor")).toBe("green");
+        expect(element.css("fontWeight")).toBe(300);
     });
 
     it("should be able to handle values that could be 0 accordingly", () => {
-        element.style.opacity = '0';
+        element.style.opacity = "0";
         element.style.width = "0px";
 
-        expect(element.css('opacity')).toBe(0);
-        expect(element.css('width')).toBe(0);
+        expect(element.css("opacity")).toBe(0);
+        expect(element.css("width")).toBe(0);
     });
 
     it("should be able to handle invalid cases", () => {
         const original = window.getComputedStyle(element);
-        element.css('accentColor', "nothing");
-        element.css('color', 12);
+        element.css("accentColor", "nothing");
+        element.css("color", 12);
         const computed = window.getComputedStyle(element);
         expect(computed.accentColor).toBeOneOf([original.accentColor, "rgba(0, 0, 0, 0)"]);
         expect(computed.color).toBeOneOf([original.color, "rgba(0, 0, 0, 0)"]);
@@ -639,8 +648,8 @@ describe("HTMLElement.css", () => {
         expect(element.style.color).toBe("red");
         expect(element.style.width).toBe("100px");
 
-        element.css('color', null);
-        element.css('width', null);
+        element.css("color", null);
+        element.css("width", null);
 
         expect(element.style.color).toBe("");
         expect(element.style.width).toBe("");
@@ -651,7 +660,7 @@ describe("HTMLElement.show", () => {
     let element: HTMLElement;
 
     beforeEach(() => {
-        element = document.createElement('div');
+        element = document.createElement("div");
     });
 
     it("should show the element", () => {
@@ -665,7 +674,7 @@ describe("HTMLElement.hide", () => {
     let element: HTMLElement;
 
     beforeEach(() => {
-        element = document.createElement('div');
+        element = document.createElement("div");
     });
 
     it("should hide the element", () => {
@@ -679,7 +688,7 @@ describe("HTMLElement.toggle", () => {
     let element: HTMLElement;
 
     beforeEach(() => {
-        element = document.createElement('div');
+        element = document.createElement("div");
         element.style.visibility = "visible";
     });
 
@@ -695,7 +704,7 @@ describe("HTMLFormElement.serialize", () => {
     let el: HTMLFormElement;
 
     beforeEach(() => {
-        el = document.createElement('form');
+        el = document.createElement("form");
         document.body.append(el); // just in case serialization needs to be in DOM
     });
 
@@ -708,7 +717,7 @@ describe("HTMLFormElement.serialize", () => {
     });
 
     it("should serialize single input", () => {
-        const input = document.createElement('input');
+        const input = document.createElement("input");
         input.name = "username";
         input.value = "broski";
         el.append(input);
@@ -716,13 +725,13 @@ describe("HTMLFormElement.serialize", () => {
     });
 
     it("should serialize multiple inputs", () => {
-        el = document.createElement('form');
-    
-        const user = document.createElement('input');
+        el = document.createElement("form");
+
+        const user = document.createElement("input");
         user.name = "user";
         user.value = "broski";
 
-        const age = document.createElement('input');
+        const age = document.createElement("input");
         age.name = "age";
         age.value = "15";
 
@@ -731,25 +740,25 @@ describe("HTMLFormElement.serialize", () => {
     });
 
     it("should skip inputs without name", () => {
-        const skip = document.createElement('input');
+        const skip = document.createElement("input");
         skip.value = "npc";
 
-        const keep = document.createElement('input');
+        const keep = document.createElement("input");
         keep.name = "real";
-        keep.value = 'W';
+        keep.value = "W";
 
         el.append(skip, keep);
         expect(el.serialize()).toBe("real=W");
     });
 
     it("should only serialize checked checkboxes", () => {
-        const cb1 = document.createElement('input');
+        const cb1 = document.createElement("input");
         cb1.type = "checkbox";
         cb1.name = "sub";
         cb1.value = "yes";
         cb1.checked = true;
 
-        const cb2 = document.createElement('input');
+        const cb2 = document.createElement("input");
         cb2.type = "checkbox";
         cb2.name = "sub";
         cb2.value = "no";
@@ -760,12 +769,12 @@ describe("HTMLFormElement.serialize", () => {
     });
 
     it("should only include selected radio", () => {
-        const r1 = document.createElement('input');
+        const r1 = document.createElement("input");
         r1.type = "radio";
         r1.name = "plan";
         r1.value = "basic";
 
-        const r2 = document.createElement('input');
+        const r2 = document.createElement("input");
         r2.type = "radio";
         r2.name = "plan";
         r2.value = "premium";
@@ -776,7 +785,7 @@ describe("HTMLFormElement.serialize", () => {
     });
 
     it("should URL-encode keys and values", () => {
-        const input = document.createElement('input');
+        const input = document.createElement("input");
         input.name = "user name";
         input.value = "bro ski";
 
@@ -786,7 +795,7 @@ describe("HTMLFormElement.serialize", () => {
 });
 
 describe("HTMLInputElement.val", () => {
-    const el: HTMLInputElement = document.createElement('input');
+    const el: HTMLInputElement = document.createElement("input");
 
     it("should return an empty value for empty input elements", () => {
         expect(el.val.asString()).toBe("");
@@ -804,7 +813,7 @@ describe("HTMLInputElement.val", () => {
 
 describe("HTMLElement.isVisible", () => {
     beforeAll(() => {
-        const styles = document.createElement('style');
+        const styles = document.createElement("style");
         styles.innerHTML = `
       footer, div, section, article, header { display: block; }
       span, a, b, i { display: inline; }
@@ -823,8 +832,8 @@ describe("HTMLElement.isVisible", () => {
     });
 
     it("should return true for normally created and appended elements", () => {
-        const el1 = document.createElement('footer');
-        const el2 = document.createElement('div');
+        const el1 = document.createElement("footer");
+        const el2 = document.createElement("div");
 
         document.body.append(el1, el2);
 
@@ -833,8 +842,8 @@ describe("HTMLElement.isVisible", () => {
     });
 
     it("should return false when visibility is set to hidden or display is set to none", () => {
-        const el1 = document.createElement('footer');
-        const el2 = document.createElement('div');
+        const el1 = document.createElement("footer");
+        const el2 = document.createElement("div");
 
         document.body.append(el1, el2);
 
@@ -846,19 +855,19 @@ describe("HTMLElement.isVisible", () => {
     });
 
     it("should return false when the element isn't in the DOM", () => {
-        const el1 = document.createElement('footer');
-        const el2 = document.createElement('div');
+        const el1 = document.createElement("footer");
+        const el2 = document.createElement("div");
 
         expect(el1.isVisible).toBe(false);
         expect(el2.isVisible).toBe(false);
     });
 
     it("should return false when the opacity of elements is set to 0", () => {
-        const el1 = document.createElement('footer');
-        const el2 = document.createElement('div');
-    
-        el1.style.opacity = '0';
-        el2.style.opacity = '0';
+        const el1 = document.createElement("footer");
+        const el2 = document.createElement("div");
+
+        el1.style.opacity = "0";
+        el2.style.opacity = "0";
 
         expect(el1.isVisible).toBe(false);
         expect(el2.isVisible).toBe(false);
@@ -871,13 +880,13 @@ describe("NodeList.addClass, NodeList.removeClass, NodeList.toggleClass", () => 
     let nodeList: NodeListOf<Element>;
 
     beforeEach(() => {
-        const div1 = document.createElement('div');
-        const div2 = document.createElement('div');
+        const div1 = document.createElement("div");
+        const div2 = document.createElement("div");
         document.body.append(div1);
         document.body.append(div2);
         div1.classList.add("item");
         div2.classList.add("item");
-        nodeList = document.querySelectorAll('div');
+        nodeList = document.querySelectorAll("div");
     });
 
     it("should add the class to each element", () => {
@@ -907,24 +916,24 @@ describe("HTMLCollection.addClass, HTMLCollection.removeClass, HTMLCollection.to
     let htmlCollection: HTMLCollectionOf<HTMLDivElement>;
 
     beforeEach(() => {
-        const div1 = document.createElement('div');
-        const div2 = document.createElement('div');
+        const div1 = document.createElement("div");
+        const div2 = document.createElement("div");
         document.body.append(div1);
         document.body.append(div2);
         div1.classList.add("item");
         div2.classList.add("item");
-        htmlCollection = document.getElementsByTagName('div');
+        htmlCollection = document.getElementsByTagName("div");
     });
 
     it("should add the class to each element", () => {
-    //@ts-ignore
+        //@ts-ignore
         htmlCollection.addClass("new-class");
         expect(htmlCollection[0]?.classList.contains("new-class")).toBeTruthy();
         expect(htmlCollection[1]?.classList.contains("new-class")).toBeTruthy();
     });
 
     it("should add the class to each element", () => {
-    //@ts-ignore
+        //@ts-ignore
         htmlCollection.removeClass("item");
         expect(htmlCollection[0]?.classList.contains("item")).toBeFalsy();
         expect(htmlCollection[1]?.classList.contains("item")).toBeFalsy();

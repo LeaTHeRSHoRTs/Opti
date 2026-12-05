@@ -1,21 +1,25 @@
-export function arrType<T extends Class.Constructor | StringConstructor | NumberConstructor | BooleanConstructor | SymbolConstructor>(
-    array: unknown[],
-    type: T
-): array is Unboxed<T>[] {
-    return array.every(v =>
-        type === String ? typeof v === 'string' :
-            type === Number ? typeof v === 'number' :
-                type === Boolean ? typeof v === 'boolean' :
-                    type === Symbol ? typeof v === 'symbol' :
-                        v instanceof type
+export function arrType<
+    T extends
+        | Class.Constructor
+        | StringConstructor
+        | NumberConstructor
+        | BooleanConstructor
+        | SymbolConstructor
+>(array: unknown[], type: T): array is Unboxed<T>[] {
+    return array.every((v) =>
+        type === String
+            ? typeof v === "string"
+            : type === Number
+                ? typeof v === "number"
+                : type === Boolean
+                    ? typeof v === "boolean"
+                    : type === Symbol
+                        ? typeof v === "symbol"
+                        : v instanceof type
     );
 }
 
-export function setGetter<T>(
-    object: T,
-    prop: keyof T,
-    getter: () => unknown
-): void {
+export function setGetter<T>(object: T, prop: keyof T, getter: () => unknown): void {
     Object.defineProperty(object, prop, {
         get: getter,
         enumerable: false,
@@ -37,7 +41,9 @@ export function placeholderFunc(): any {
 }
 
 export function throwPlaceholder(): never {
-    throw new NotImplementedError("The placeholder value is intended for use in development. Consider using an actual value instead.");
+    throw new NotImplementedError(
+        "The placeholder value is intended for use in development. Consider using an actual value instead."
+    );
 }
 
 export function parseUnit(unit: string): string | number {
@@ -51,12 +57,12 @@ export function dashToCamel(str: string): string {
 }
 
 export function camelToDash(str: string): string {
-    return str.replace(/[A-Z]/g, m => '-' + m.toLowerCase());
+    return str.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
 }
 
 export function parseTime(value: string): Date {
-    const [h, m, s] = value.split(':');
-    const [sec, ms] = (s ?? '0').split('.');
+    const [h, m, s] = value.split(":");
+    const [sec, ms] = (s ?? "0").split(".");
     const date = new Date();
     date.setHours(+(h || 0), +(m || 0), +(sec || 0), +(ms || 0));
     return date;
@@ -68,34 +74,30 @@ export function initializer<T extends object>(object: T, init: () => void): T {
 }
 
 // Future
-export function mixin<T extends Func>(
-    fn: T,
-    location: 'HEAD',
-    mixinFn: T
-): T;
+export function mixin<T extends Func>(fn: T, location: "HEAD", mixinFn: T): T;
 export function mixin<T extends Func, This = ThisParameterType<T>, Ret = ReturnType<T>>(
     fn: T,
-    location: 'TAIL',
+    location: "TAIL",
     mixinFn: (this: This & { mixin: { value: Ret } }, ...args: Parameters<T>) => Ret
 ): T;
 export function mixin<T extends Func, This = Func.This<T>, Ret = Func.Ret<T>>(
     fn: T,
-    location: 'HEAD' | 'TAIL',
+    location: "HEAD" | "TAIL",
     mixinFn: Func
 ): T {
     switch (location) {
         case "HEAD":
-            return (function (this: This, ...args: Parameters<T>): Ret {
+            return function (this: This, ...args: Parameters<T>): Ret {
                 mixinFn.call(this, ...args);
                 return fn.call(this, ...args) as Ret;
-            }) as T;
+            } as T;
 
         case "TAIL":
-            return (function (this: This, ...args: Parameters<T>): Ret {
+            return function (this: This, ...args: Parameters<T>): Ret {
                 const result = fn.call(this, ...args);
                 const self = Object.assign({ mixin: { value: result } }, this);
                 mixinFn.call(self, ...args);
                 return result as Ret;
-            }) as T;
+            } as T;
     }
 }

@@ -1,21 +1,11 @@
 {
-  "extends": "../tsconfig.base.json",
-  "compilerOptions": {
-    "types": [
-      "@testing-library/jest-dom/vitest",
-      "vitest/globals",
-      "vite/client"
-    ],
-    "paths": {
-      "opti": ["../types/index.d.ts"]
-    }
-  },
-  "exclude": [
-    "**/node_modules",
-    "**/coverage"
-  ],
-  "include": [
-    "**/*.test.ts",
-    "../internal/secrets.d.ts"
-  ]
+    "extends": "../tsconfig.base.json",
+    "compilerOptions": {
+        "types": ["@testing-library/jest-dom/vitest", "vitest/globals", "vite/client"],
+        "paths": {
+            "opti": ["../types/index.d.ts"]
+        }
+    },
+    "exclude": ["**/node_modules", "**/coverage"],
+    "include": ["**/*.test.ts", "../internal/secrets.d.ts"]
 }

@@ -1,15 +1,15 @@
-import 'opti';
+import "opti";
 
 const Errors: { name: string, instance: ErrorClass }[] = [
-    { name: "CloneError",              instance: CloneError },
-    { name: "NotImplementedError",     instance: NotImplementedError },
-    { name: "ZeroError",               instance: ZeroError },
-    { name: "MalformedError",          instance: MalformedError },
-    { name: "ParameterError",          instance: ParameterError },
-    { name: "ParameterMismatchError",  instance: ParameterMismatchError },
-    { name: "CopyError",               instance: CopyError },
-    { name: "ConstraintError",         instance: ConstraintError },
-    { name: "FloatingPointError",      instance: FloatingPointError }
+    { name: "CloneError", instance: CloneError },
+    { name: "NotImplementedError", instance: NotImplementedError },
+    { name: "ZeroError", instance: ZeroError },
+    { name: "MalformedError", instance: MalformedError },
+    { name: "ParameterError", instance: ParameterError },
+    { name: "ParameterMismatchError", instance: ParameterMismatchError },
+    { name: "CopyError", instance: CopyError },
+    { name: "ConstraintError", instance: ConstraintError },
+    { name: "FloatingPointError", instance: FloatingPointError }
 ];
 
 describe.each(Errors)("$name", ({ name, instance }) => {
@@ -42,7 +42,7 @@ describe.each(Errors)("$name", ({ name, instance }) => {
 
     it("should give the right stack trace", () => {
         const error = new instance("Test error");
-        
+
         expect(error.stack).toBeDefined();
         expect(error.stack).toContain(instance.name);
     });
@@ -67,7 +67,7 @@ describe("AssertionError", () => {
 
     it("should give the right stack trace", () => {
         const error = new AssertionError("Test error");
-        
+
         expect(error.stack).toBeDefined();
         expect(error.stack).toContain("AssertionError");
     });

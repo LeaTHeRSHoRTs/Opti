@@ -1,19 +1,16 @@
-if (
-    typeof window === 'undefined' || 
-    typeof document === 'undefined'
-) throw new Error("Opti requires a browser environment.");
+if (typeof window === "undefined" || typeof document === "undefined")
+    throw new Error("Opti requires a browser environment.");
 
 // Import helpers and rest of code
-const { setGetter, setReadOnly, throwPlaceholder } = await import('./helpers');
-const Registry =   await import('./registry');
-const Globals =    await import('./globals');
-const Objects =    await import('./objects');
-const Primitives = await import('./primitives');
-const Arrays =     await import('./arrays');
-const Dom =        await import('./dom');
-const Errors =     await import('./errors');
-const Struct =     await import('./struct');
-
+const { setGetter, setReadOnly, throwPlaceholder } = await import("./helpers");
+const Registry = await import("./registry");
+const Globals = await import("./globals");
+const Objects = await import("./objects");
+const Primitives = await import("./primitives");
+const Arrays = await import("./arrays");
+const Dom = await import("./dom");
+const Errors = await import("./errors");
+const Struct = await import("./struct");
 
 globalThis.Opti = {
     version() {
@@ -22,7 +19,7 @@ globalThis.Opti = {
             minor: 0,
             patch: 0,
             toString(includePatch = true) {
-                return `${this.major}.${this.minor}${includePatch ? '.' + this.patch : ""}`;
+                return `${this.major}.${this.minor}${includePatch ? "." + this.patch : ""}`;
             }
         };
     }
@@ -49,21 +46,22 @@ globalThis.FloatingPointError = Errors.FloatingPointError;
 
 // eslint-disable-next-line prefer-arrow-callback
 globalThis.placeholder = new Proxy(function () {}, {
-    get:            throwPlaceholder,
-    set:            throwPlaceholder,
-    has:            throwPlaceholder,
-    ownKeys:        throwPlaceholder,
+    get: throwPlaceholder,
+    set: throwPlaceholder,
+    has: throwPlaceholder,
+    ownKeys: throwPlaceholder,
     getPrototypeOf: throwPlaceholder,
-    apply:          throwPlaceholder,
-    construct:      throwPlaceholder
+    apply: throwPlaceholder,
+    construct: throwPlaceholder
 });
 
 // f(...)
-setReadOnly(globalThis, 'f', <T, P extends unknown[], R>(
-    iife: Func<T, P, R>,
-    args?: P,
-    thisArg?: T
-): R => iife.apply(thisArg as T, (args || []) as P));
+setReadOnly(
+    globalThis,
+    "f",
+    <T, P extends unknown[], R>(iife: Func<T, P, R>, args?: P, thisArg?: T): R =>
+        iife.apply(thisArg as T, (args || []) as P)
+);
 
 globalThis.assert = Globals.assert;
 globalThis.sleep = Globals.sleep;
@@ -71,9 +69,9 @@ globalThis.Enum = Globals.Enum;
 globalThis.Tuple = Globals.Tuple;
 globalThis.isEmpty = Globals.isEmpty;
 
-[HTMLDocument, Document].forEach(el => el.prototype.ready = Dom.ready);
-[HTMLDocument, Document].forEach(el => el.prototype.leaving = Dom.leaving);
-[HTMLDocument, Document].forEach(el => el.prototype.css = Dom.documentCss);
+[HTMLDocument, Document].forEach((el) => (el.prototype.ready = Dom.ready));
+[HTMLDocument, Document].forEach((el) => (el.prototype.leaving = Dom.leaving));
+[HTMLDocument, Document].forEach((el) => (el.prototype.css = Dom.documentCss));
 
 Node.prototype.$ = Dom.$;
 Node.prototype.$$ = Dom.$$;
@@ -95,9 +93,9 @@ HTMLElement.prototype.css = Dom.css;
 HTMLElement.prototype.show = Dom.show;
 HTMLElement.prototype.hide = Dom.hide;
 HTMLElement.prototype.toggle = Dom.toggle;
-setGetter(HTMLElement.prototype, 'isVisible', Dom.isVisible);
+setGetter(HTMLElement.prototype, "isVisible", Dom.isVisible);
 
-setGetter(HTMLInputElement.prototype, 'val', Dom.val);
+setGetter(HTMLInputElement.prototype, "val", Dom.val);
 HTMLFormElement.prototype.serialize = Dom.serialize;
 
 NodeList.prototype.addClass = Dom.addClassList;

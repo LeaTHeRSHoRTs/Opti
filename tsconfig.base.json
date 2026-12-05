@@ -1,44 +1,37 @@
 {
-  "compilerOptions": {
-    "target": "ES2020",
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "rootDir": "./",
-    "incremental": true,
-    "disableSizeLimit": true,
+    "compilerOptions": {
+        "target": "ES2020",
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "rootDir": "./",
+        "incremental": true,
+        "disableSizeLimit": true,
 
-    // Type Checking
-    "strict": true,
-    "noImplicitThis": true,
-    "exactOptionalPropertyTypes": true,
-    "useUnknownInCatchVariables": true,
-    "noUncheckedIndexedAccess": true,
-    "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true,
+        // Type Checking
+        "strict": true,
+        "noImplicitThis": true,
+        "exactOptionalPropertyTypes": true,
+        "useUnknownInCatchVariables": true,
+        "noUncheckedIndexedAccess": true,
+        "forceConsistentCasingInFileNames": true,
+        "skipLibCheck": true,
 
-    // JS Interop
-    "allowJs": true,
-    "checkJs": true,
-    "esModuleInterop": true,
+        // JS Interop
+        "allowJs": true,
+        "checkJs": true,
+        "esModuleInterop": true,
 
-    // Features and Emit
-    "noEmit": true,
-    "noEmitOnError": true,
-    "tsBuildInfoFile": null,
-    "emitDecoratorMetadata": false,
-    "useDefineForClassFields": true,
-    "experimentalDecorators": true,
-    
-    // Libs
-    "lib": [
-      "DOM",
-      "DOM.Iterable",
-      "ES2022"
-    ],
-    "types": []
-  },
-  "exclude": [
-    "**/node_modules/**",
-    "**/dist/**"
-  ]
+        // Features and Emit
+        "noEmit": true,
+        "noEmitOnError": true,
+        "tsBuildInfoFile": null,
+        "emitDecoratorMetadata": false,
+        "useDefineForClassFields": true,
+        "experimentalDecorators": true,
+
+        // Libs
+        "lib": ["DOM", "DOM.Iterable", "ES2022"],
+        "types": []
+    },
+    "exclude": ["**/node_modules/**", "**/dist/**"]
 }

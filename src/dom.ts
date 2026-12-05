@@ -1,33 +1,40 @@
-import { camelToDash, dashToCamel, parseUnit, parseTime } from './helpers';
+import { camelToDash, dashToCamel, parseUnit, parseTime } from "./helpers";
 
 /* Document */
 export function ready(callback: (this: Document, ev: Event) => unknown): void {
-    document.addEventListener('DOMContentLoaded', callback);
+    document.addEventListener("DOMContentLoaded", callback);
 }
 
 export function leaving(callback: (this: Document, ev: Event) => unknown): void {
     let called = false;
-    
+
     function handler(e: Event) {
         if (called) return;
-        
-        try { callback.call(document, e); }
-        finally { called = true; }
+
+        try {
+            callback.call(document, e);
+        } finally {
+            called = true;
+        }
     }
 
     if ("onbeforeunload" in window) {
         window.addEventListener("beforeunload", handler, { once: true });
     }
-    
+
     if ("onpagehide" in window) {
-        window.addEventListener('pagehide', handler, { once: true });
+        window.addEventListener("pagehide", handler, { once: true });
     }
-    
-    document.addEventListener('visibilitychange', (e) => {
-        if (document.visibilityState === "hidden") {
-            handler(e);
-        }
-    }, { once: true });
+
+    document.addEventListener(
+        "visibilitychange",
+        (e) => {
+            if (document.visibilityState === "hidden") {
+                handler(e);
+            }
+        },
+        { once: true }
+    );
 }
 
 export function documentCss(
@@ -37,9 +44,7 @@ export function documentCss(
     element: keyof HTMLElementTagNameMap,
     object: Partial<Record<keyof CSSStyleDeclaration, string | number>>
 ): void;
-export function documentCss(
-    element: string
-): Partial<Record<keyof CSSStyleDeclaration, string>>;
+export function documentCss(element: string): Partial<Record<keyof CSSStyleDeclaration, string>>;
 export function documentCss(
     element: string,
     object: Partial<Record<keyof CSSStyleDeclaration, string | number>>
@@ -53,10 +58,11 @@ export function documentCss(
         throw new SyntaxError("Selector cannot be empty.");
     }
 
-    let styleTag: HTMLStyleElement | null = document.querySelector<HTMLStyleElement>("style[js-styles]");
+    let styleTag: HTMLStyleElement | null =
+        document.querySelector<HTMLStyleElement>("style[js-styles]");
 
     if (!styleTag) {
-        styleTag = document.createElement<'style'>('style');
+        styleTag = document.createElement<"style">("style");
         styleTag.setAttribute("js-styles", "");
         document.head.appendChild(styleTag);
     }
@@ -88,7 +94,7 @@ export function documentCss(
     const newStyles: StringRecord<string> = {};
     for (const [prop, value] of Object.entries(object)) {
         if (value !== null && value !== undefined) {
-            const kebab = prop.replace(/[A-Z]/g, m => `-${m.toLowerCase()}`);
+            const kebab = prop.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
             newStyles[kebab] = value.toString();
         }
     }
@@ -96,7 +102,7 @@ export function documentCss(
     const mergedStyles = { ...existingStyles, ...newStyles };
     const styleString = Object.entries(mergedStyles)
         .map(([prop, value]) => `${prop}: ${value};`)
-        .join(' ');
+        .join(" ");
 
     if (ruleIndex !== -1) {
         sheet.deleteRule(ruleIndex);
@@ -112,11 +118,11 @@ export function documentCss(
 /* Nodes */
 export function getParent(this: ChildNode): ParentNode | null {
     return this.parentElement;
-};
+}
 
 export function getAncestor(this: Node, arg: string | number): Node | null {
     // Case 1: numeric level
-    if (typeof arg === 'number') {
+    if (typeof arg === "number") {
         if (arg === 0) return this;
 
         let node = this.parentNode;
@@ -148,27 +154,30 @@ export function getSiblings(this: ChildNode, inclusive?: false): Arr<ChildNode>;
 export function getSiblings(this: ChildNode, inclusive?: boolean): Arr<ChildNode> {
     if (!this.parentNode) {
         if (inclusive) return [this];
-        return null;  
-    } 
+        return null;
+    }
 
     const siblings = Array.from(this.parentNode.childNodes);
     if (inclusive) {
         return siblings.asArr(); // Include current node as part of siblings
     } else {
-        return siblings.filter(node => !node.isSameNode(this)).asArr();
+        return siblings.filter((node) => !node.isSameNode(this)).asArr();
     }
 }
 
 // oxlint-disable-next-line id-match
 export function $(this: ParentNode, selector: string): Element | null {
     try {
-        if (selector.includes(',')) throw new SyntaxError("commas are not allowed in query selectors that can only select 1 element");
+        if (selector.includes(","))
+            throw new SyntaxError(
+                "commas are not allowed in query selectors that can only select 1 element"
+            );
         return this.querySelector(selector);
     } catch (e) {
         if (e instanceof SyntaxError || (e instanceof DOMException && e.name === "SyntaxError")) {
             throw new MalformedError(`Invalid query selector: ${e.message}`, { cause: e });
         }
-        
+
         throw e;
     }
 }
@@ -181,7 +190,7 @@ export function $$(this: ParentNode, selector: string): Arr<Element> {
         if (e instanceof SyntaxError || (e instanceof DOMException && e.name === "SyntaxError")) {
             throw new MalformedError(`Invalid query selector: ${e.message}`, { cause: e });
         }
-        
+
         throw e;
     }
 }
@@ -249,7 +258,7 @@ export function css(
 
     // If request for computed styles or all styles
     if (!key || key === true) {
-    // Return all styles
+        // Return all styles
         const result: CSS.Object = {};
         for (let i = 0; i < icss.length; i++) {
             const prop: CSSStyleDeclaration[number] = icss[i] as CSSStyleDeclaration[number];
@@ -280,7 +289,7 @@ export function css(
         return result;
     }
 
-    if (typeof key === 'string') {
+    if (typeof key === "string") {
         if (value === undefined) {
             return parseUnit(icss.getPropertyValue(camelToDash(key)).trim());
         } else if (value === null) {
@@ -292,7 +301,7 @@ export function css(
             }
         }
     } else {
-    // Set multiple
+        // Set multiple
         for (const [prop, ival] of Object.entries(key)) {
             if (ival !== null && ival !== undefined) {
                 icss.setProperty(camelToDash(prop), ival.toString());
@@ -309,12 +318,16 @@ export function html(this: Element, input?: string): string | void {
     } else return this.innerHTML;
 }
 
-export function text(this: Element, internalText?: string | ((oldText: string) => string), ...input: string[]): string {
+export function text(
+    this: Element,
+    internalText?: string | ((oldText: string) => string),
+    ...input: string[]
+): string {
     // If text is provided, update the textContent
     if (internalText !== undefined) {
-        if (typeof internalText === 'string') {
+        if (typeof internalText === "string") {
             input.unshift(internalText); // Add the text parameter to the beginning of the input array
-            this.textContent = input.join(' ');
+            this.textContent = input.join(" ");
         } else {
             this.textContent = internalText(this.textContent);
         }
@@ -322,30 +335,33 @@ export function text(this: Element, internalText?: string | ((oldText: string) =
     return this.textContent;
 }
 
-export function attr<T extends Element, K extends keyof T>(this: T, key: K, value?: T[K]): T[K] | void {
+export function attr<T extends Element, K extends keyof T>(
+    this: T,
+    key: K,
+    value?: T[K]
+): T[K] | void {
     if (value) {
         this[key] = value;
-    }
-    else return this[key];
+    } else return this[key];
 }
 
 export function show(this: HTMLElement): void {
-    this.css('visibility', "visible");
+    this.css("visibility", "visible");
 }
 
 export function hide(this: HTMLElement): void {
-    this.css('visibility', "hidden");
+    this.css("visibility", "hidden");
 }
 
 export function toggle(this: HTMLElement): void {
-    if (this.css('visibility') === "visible" || this.css('visibility') === "") {
+    if (this.css("visibility") === "visible" || this.css("visibility") === "") {
         this.hide();
     } else {
         this.show();
     }
 }
 
-const defaultCopy: Required<Omit<ElementCopyOptions, 'fallbackId'>> = {
+const defaultCopy: Required<Omit<ElementCopyOptions, "fallbackId">> = {
     copyAll: false,
     copyAttributes: true,
     copyChildren: false,
@@ -354,23 +370,31 @@ const defaultCopy: Required<Omit<ElementCopyOptions, 'fallbackId'>> = {
 
 export function copy<T extends Element>(this: T, object: ElementCopyOptions): T;
 export function copy<T extends Element>(this: T, children?: boolean): T;
-export function copy<T extends Element>(this: T, childrenOrObject?: boolean | ElementCopyOptions): T;
-export function copy<T extends Element>(this: T, childrenOrObject: boolean | ElementCopyOptions = true): T {
+export function copy<T extends Element>(
+    this: T,
+    childrenOrObject?: boolean | ElementCopyOptions
+): T;
+export function copy<T extends Element>(
+    this: T,
+    childrenOrObject: boolean | ElementCopyOptions = true
+): T {
     let options: ElementCopyOptions;
-    if (typeof childrenOrObject === 'boolean') {
-        options = { 
-            ...defaultCopy, 
+    if (typeof childrenOrObject === "boolean") {
+        options = {
+            ...defaultCopy,
             copyChildren: childrenOrObject
         };
     } else {
-        options = { 
+        options = {
             ...defaultCopy,
             ...childrenOrObject
         };
     }
 
     if (this.id !== "" && !options.fallbackId) {
-        throw new CopyError("The duplicate element would have the same ID as the source element. Set a fallbackId to prevent ID duplication");
+        throw new CopyError(
+            "The duplicate element would have the same ID as the source element. Set a fallbackId to prevent ID duplication"
+        );
     }
 
     const clone = document.createElementNS(this.namespaceURI, this.tagName) as T;
@@ -385,7 +409,7 @@ export function copy<T extends Element>(this: T, childrenOrObject: boolean | Ele
                     this.id = options.fallbackId;
                 }
             }
-      
+
             clone.setAttribute(attribute.name, attribute.value);
         }
     }
@@ -393,7 +417,9 @@ export function copy<T extends Element>(this: T, childrenOrObject: boolean | Ele
     if (options.copyChildren || options.copyAll) {
         for (const child of Array.from(this.childNodes)) {
             if ("id" in child && child.id !== "") {
-                console.warn("Child node has ID. Duplicate node IDs possible, skipping copy of IDs...");
+                console.warn(
+                    "Child node has ID. Duplicate node IDs possible, skipping copy of IDs..."
+                );
                 child.id = "";
             }
 
@@ -412,37 +438,32 @@ export function copy<T extends Element>(this: T, childrenOrObject: boolean | Ele
 
 export function isVisible(this: HTMLElement): boolean {
     if (!this.isConnected) return false;
-  
+
     const elCss = window.getComputedStyle(this);
 
     return (
-        elCss.display !== "none" &&
-    elCss.visibility !== "hidden" &&
-    parseFloat(elCss.opacity) > 0
+        elCss.display !== "none" && elCss.visibility !== "hidden" && parseFloat(elCss.opacity) > 0
     );
 }
-
-
 
 /* Collections */
 export function addClassList<T extends Element>(this: Iterable<T>, elClass: string): void {
     for (const el of this) {
         el.addClass(elClass);
     }
-};
+}
 
 export function removeClassList<T extends Element>(this: Iterable<T>, elClass: string): void {
     for (const el of this) {
         el.removeClass(elClass);
     }
-};
+}
 
 export function toggleClassList<T extends Element>(this: Iterable<T>, elClass: string): void {
     for (const el of this) {
         el.toggleClass(elClass);
     }
-};
-
+}
 
 /* Specific html elements */
 export function serialize(this: HTMLFormElement): string {
@@ -456,9 +477,9 @@ export function serialize(this: HTMLFormElement): string {
 
     return entries
         .map(([key, value]) => {
-            return encodeURIComponent(key) + '=' + encodeURIComponent(value);
+            return encodeURIComponent(key) + "=" + encodeURIComponent(value);
         })
-        .join('&');
+        .join("&");
 }
 
 export function val(this: HTMLInputElement): InputValueAccessor {
@@ -472,8 +493,8 @@ export function val(this: HTMLInputElement): InputValueAccessor {
                 case "radio":
                     return self.checked;
                 default:
-                    if (self.value === "true" || self.value === '1') return true;
-                    if (self.value === "false" || self.value === '0') return false;
+                    if (self.value === "true" || self.value === "1") return true;
+                    if (self.value === "false" || self.value === "0") return false;
 
                     // For anything else (text, number, etc.), parse as truthy
                     return null;
@@ -498,30 +519,30 @@ export function val(this: HTMLInputElement): InputValueAccessor {
         inferred() {
             const dateVal = this.asDate();
             if (dateVal !== null) return dateVal;
-        
+
             const numVal = this.asNumber();
             if (numVal !== null && !isNaN(numVal)) return numVal;
-        
+
             // Only attempt the wide boolean inference path if authorized by your flag
             const boolVal = this.asBoolean();
             if (boolVal !== null) return boolVal;
-        
+
             return this.asString();
         },
-        get type(): 'boolean' | 'date' | 'string' | 'number' {
+        get type(): "boolean" | "date" | "string" | "number" {
             if (self.valueAsDate && !isNaN(self.valueAsDate.getTime())) {
-                return 'date';
+                return "date";
             } else if (!isNaN(self.valueAsNumber)) {
-                return 'number';
+                return "number";
             } else if (
                 self.value === "true" ||
                 self.value === "false" ||
-                self.value === '1' ||
-                self.value === '0'
+                self.value === "1" ||
+                self.value === "0"
             ) {
-                return 'boolean';
+                return "boolean";
             } else {
-                return 'string';
+                return "string";
             }
         }
     };

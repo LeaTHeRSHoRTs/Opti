@@ -1,4 +1,4 @@
-import 'opti';
+import "opti";
 
 /* Date */
 
@@ -94,19 +94,19 @@ describe("Function.debounce", () => {
     it.skip("should only execute once after multiple rapid calls", async () => {
         const fn = vi.fn<() => void>();
         const debounced = Function.debounce(fn, 1000);
-    
+
         const p1 = debounced();
         // oxlint-disable-next-line vitest/valid-expect
         const p2 = expect(debounced()).rejects.toBeInstanceOf(Error);
         // oxlint-disable-next-line vitest/valid-expect
         const p3 = expect(debounced()).rejects.toBeInstanceOf(Error);
-    
+
         await vi.advanceTimersByTimeAsync(1000);
-    
+
         await expect(p1).resolves.toBeUndefined();
         await p2;
         await p3;
-    
+
         expect(fn).toHaveBeenCalledTimes(1);
     }, 10_000);
 

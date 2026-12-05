@@ -1,4 +1,4 @@
-import { arrType } from './helpers';
+import { arrType } from "./helpers";
 
 export function asArr<T extends readonly _[]>(this: T): Arr.Safe<T> {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
@@ -8,11 +8,12 @@ export function asArr<T extends readonly _[]>(this: T): Arr.Safe<T> {
 export function unique<T>(this: T[]): T[] {
     // Sets are unique by default, so convert to set and then back to array
     return [...new Set(this)];
-};
+}
 
 export function pluck<T>(this: T[], finderOrIndex: ((v: T) => boolean) | number): T | null {
-    if (typeof finderOrIndex === 'number') {
-        if (!Number.isInteger(finderOrIndex) || finderOrIndex < 0 || finderOrIndex >= this.length) throw new ParameterError(RangeError, `Index ${finderOrIndex} out of bounds`);
+    if (typeof finderOrIndex === "number") {
+        if (!Number.isInteger(finderOrIndex) || finderOrIndex < 0 || finderOrIndex >= this.length)
+            throw new ParameterError(RangeError, `Index ${finderOrIndex} out of bounds`);
         return this[finderOrIndex] ?? null;
     } else {
         // Find the index of the item
@@ -36,10 +37,12 @@ export function pluckLast<T>(this: T[], finder: (v: T) => boolean): T | null {
 }
 
 export function relocate(this: unknown[], index: number, offset: number): number | null {
-    if (index < 0 || index >= this.length) throw new ParameterError(RangeError, `Index ${index} for parameter "index" out of bounds`);
+    if (index < 0 || index >= this.length)
+        throw new ParameterError(RangeError, `Index ${index} for parameter "index" out of bounds`);
 
     const destination = index + offset;
-    if (!Number.isInteger(destination) || destination < 0 || destination >= this.length) return null;
+    if (!Number.isInteger(destination) || destination < 0 || destination >= this.length)
+        return null;
 
     // Check and grab the value
     if (!(index in this)) return null;
@@ -50,8 +53,13 @@ export function relocate(this: unknown[], index: number, offset: number): number
 }
 
 export function relocateTo(this: unknown[], index: number, location: number): number | null {
-    if (!Number.isInteger(index) || index < 0 || index >= this.length) throw new ParameterError(RangeError, `Index ${index} for parameter "index" out of bounds`);
-    if (!Number.isInteger(location) || location < 0 || location >= this.length) throw new ParameterError(RangeError, `Index ${index} for parameter "location" out of bounds`);
+    if (!Number.isInteger(index) || index < 0 || index >= this.length)
+        throw new ParameterError(RangeError, `Index ${index} for parameter "index" out of bounds`);
+    if (!Number.isInteger(location) || location < 0 || location >= this.length)
+        throw new ParameterError(
+            RangeError,
+            `Index ${index} for parameter "location" out of bounds`
+        );
 
     // Check and grab the value
     if (!(index in this)) return null;
@@ -67,18 +75,24 @@ export function sortBy<T>(this: T[], order: Arr.SortMode<T>): T[] {
     const copy = [...this];
     if (arrType(this, Date)) {
         switch (order) {
-            case "earlier": return originalSort.call(copy, (a, b) => a.getTime() - b.getTime());
-            case "later": return originalSort.call(copy, (a, b) => b.getTime() - a.getTime());
+            case "earlier":
+                return originalSort.call(copy, (a, b) => a.getTime() - b.getTime());
+            case "later":
+                return originalSort.call(copy, (a, b) => b.getTime() - a.getTime());
         }
     } else if (arrType(this, String)) {
         switch (order) {
-            case "alpha": return originalSort.call(copy);
-            case "alpha-reverse": return originalSort.call(copy).reverse();
+            case "alpha":
+                return originalSort.call(copy);
+            case "alpha-reverse":
+                return originalSort.call(copy).reverse();
         }
     } else if (arrType(this, Number)) {
         switch (order) {
-            case "increasing": return originalSort.call(copy, (a, b) => a - b);
-            case "decreasing": return originalSort.call(copy, (a, b) => b - a);
+            case "increasing":
+                return originalSort.call(copy, (a, b) => a - b);
+            case "decreasing":
+                return originalSort.call(copy, (a, b) => b - a);
         }
     }
 
@@ -86,9 +100,14 @@ export function sortBy<T>(this: T[], order: Arr.SortMode<T>): T[] {
     return copy.sort();
 }
 
-export function replace<T>(this: T[], index: number | ((value: T) => boolean), newVal: T): T | null {
-    if (typeof index === 'number') {
-        if (!Number.isInteger(index) || index < 0 || index >= this.length) throw new ParameterError(RangeError, `Index ${index} out of bounds`);
+export function replace<T>(
+    this: T[],
+    index: number | ((value: T) => boolean),
+    newVal: T
+): T | null {
+    if (typeof index === "number") {
+        if (!Number.isInteger(index) || index < 0 || index >= this.length)
+            throw new ParameterError(RangeError, `Index ${index} out of bounds`);
 
         if (!(index in this)) return null;
 
@@ -108,7 +127,11 @@ export function replace<T>(this: T[], index: number | ((value: T) => boolean), n
 }
 
 export function chunk<T>(this: T[], chunkSize: number): T[][] {
-    if (!Number.isInteger(chunkSize) || chunkSize <= 0) throw new ParameterError(RangeError, "`Chunks must be at least 1 element long and cannot be NaN");
+    if (!Number.isInteger(chunkSize) || chunkSize <= 0)
+        throw new ParameterError(
+            RangeError,
+            "`Chunks must be at least 1 element long and cannot be NaN"
+        );
 
     const newArr: T[][] = [];
 
@@ -117,10 +140,11 @@ export function chunk<T>(this: T[], chunkSize: number): T[][] {
     }
 
     return newArr;
-};
+}
 
 export function insert<U>(this: U[], index: number, ...values: U[]): void {
-    if (!Number.isInteger(index) || index < 0 || index > this.length) throw new ParameterError(RangeError, `Index ${index} out of bounds`);
+    if (!Number.isInteger(index) || index < 0 || index > this.length)
+        throw new ParameterError(RangeError, `Index ${index} out of bounds`);
 
     this.splice(index, 0, ...values);
 }

@@ -1,5 +1,6 @@
 /**
  * The constructor for runtime errors
+ *
  * @opti
  * @since 1.0.0
  */
@@ -10,18 +11,20 @@ interface RuntimeErrorConstructor {
 
 /**
  * The class representing runtime errors
+ *
  * @opti
  * @since 1.0.0
  */
 interface RuntimeError {
-    name: 'RuntimeError';
+    name: "RuntimeError";
     message: string;
     stack: string | undefined;
     cause?: unknown;
 
     // oxlint-disable-next-line jsdoc-js/require-example
-    /** 
+    /**
      * Returns a string representation of this instance
+     *
      * @opti
      * @since 1.0.0
      * @returns A string representation of the instance
@@ -31,6 +34,7 @@ interface RuntimeError {
 
 /**
  * The `ErrorClass` interface represents an error in opti
+ *
  * @opti
  * @since 1.0.0
  */
@@ -40,15 +44,21 @@ interface ErrorClass {
 
 /**
  * The ParameterErrorClass interface represents a ParameterError in opti
+ *
  * @opti
  * @since 1.0.0
  */
 interface ParameterErrorClass {
-    new<T extends Class<Error> | null>(error: T, message?: string, options?: ErrorOptions): ParameterError<T>;
+    new <T extends Class<Error> | null>(
+        error: T,
+        message?: string,
+        options?: ErrorOptions
+    ): ParameterError<T>;
 }
 
 /**
  * Represents an instance of the `ParameterError` class
+ *
  * @opti
  * @since 1.0.0
  */
@@ -58,6 +68,7 @@ interface ParameterError<T extends Class<Error> | null> {
 
 /**
  * The `AssertionErrorClass` interface represents an AssertionError in opti
+ *
  * @opti
  * @since 1.0.0
  */

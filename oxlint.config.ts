@@ -1,14 +1,8 @@
-import { defineConfig } from 'oxlint';
-import { typescriptRules, definitionRules, testRules } from './internal/oxlint.rules.ts';
+import { defineConfig } from "oxlint";
+import { typescriptRules, definitionRules, testRules } from "./internal/oxlint.rules.ts";
 
 export default defineConfig({
-    plugins: [
-        'eslint',
-        'typescript',
-        'vitest',
-        'promise',
-        'node'
-    ],
+    plugins: ["eslint", "typescript", "vitest", "promise", "node"],
     jsPlugins: [
         {
             name: "jsdoc-js",
@@ -22,9 +16,9 @@ export default defineConfig({
     settings: { jsdoc: { mode: "typescript" } },
     options: { typeAware: true },
     categories: {
-        correctness: 'error',
-        suspicious: 'warn',
-        perf: 'warn'
+        correctness: "error",
+        suspicious: "warn",
+        perf: "warn"
     },
     ignorePatterns: ["**/_.*"],
     overrides: [
@@ -38,13 +32,13 @@ export default defineConfig({
             rules: {
                 ...definitionRules,
                 // var is used in this scope to expose globals
-                'no-var': 'off',
-                'no-undef': 'off',
+                "no-var": "off",
+                "no-undef": "off"
             }
         },
         {
             files: ["**/*.test.ts", "**/*.test.js"],
             rules: testRules
         }
-    ],
+    ]
 });

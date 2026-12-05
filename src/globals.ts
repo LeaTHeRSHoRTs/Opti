@@ -12,7 +12,7 @@ export function isEmpty<T>(val: T): val is Empty<T> {
     if (val === null || val === undefined || val === false || val === "") return true;
 
     // Number checking
-    if (typeof val === 'number') return val === 0 || Number.isNaN(val);
+    if (typeof val === "number") return val === 0 || Number.isNaN(val);
 
     // Array checking
     if (Array.isArray(val) && val.length === 0) return true;
@@ -22,7 +22,7 @@ export function isEmpty<T>(val: T): val is Empty<T> {
     }
 
     // Object checking
-    if (typeof val === 'object') {
+    if (typeof val === "object") {
         const proto = Object.getPrototypeOf(val);
         const isPlain = proto === Object.prototype || proto === null;
         return isPlain && Object.keys(val).length === 0;
@@ -40,7 +40,9 @@ export function Enum<T extends readonly string[]>(...values: T): EnumInstance<T>
 
     values.forEach((val) => {
         if (!/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(val)) {
-            throw new SyntaxError("Enum values must be defined and may only be the characters A-Z, a-z, 0-9, _ and $");
+            throw new SyntaxError(
+                "Enum values must be defined and may only be the characters A-Z, a-z, 0-9, _ and $"
+            );
         } else if (Object.prototype.hasOwnProperty.call(obj, val)) {
             throw new SyntaxError("Enum members may only be unique");
         }
@@ -49,18 +51,18 @@ export function Enum<T extends readonly string[]>(...values: T): EnumInstance<T>
             value: Symbol(val),
             enumerable: true,
             configurable: false,
-            writable: false,
+            writable: false
         });
     });
 
     // Add iterator
     Object.defineProperty(obj, Symbol.iterator, {
         enumerable: false,
-        value: function*(): IterableIterator<T[number]> {
+        value: function* (): IterableIterator<T[number]> {
             for (const val of values) {
                 yield val;
             }
-        },
+        }
     });
 
     return obj;

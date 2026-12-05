@@ -1,5 +1,5 @@
 export class RuntimeError {
-    name = 'RuntimeError' as const;
+    name = "RuntimeError" as const;
     message: string;
     cause: unknown;
     stack: string | undefined;

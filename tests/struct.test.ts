@@ -1,4 +1,4 @@
-import 'opti';
+import "opti";
 
 describe("Basic Types", () => {
     it("should expose all basic types", () => {
@@ -29,20 +29,9 @@ describe("equals", () => {
     });
 
     it("should compare array structures", async () => {
-        expect(
-            Struct.equals(
-                Struct.array(Struct.String),
-                Struct.array(Struct.String)
-            )
-        ).toBe(true);
+        expect(Struct.equals(Struct.array(Struct.String), Struct.array(Struct.String))).toBe(true);
 
-
-        expect(
-            Struct.equals(
-                Struct.array(Struct.String),
-                Struct.array(Struct.Number)
-            )
-        ).toBe(false);
+        expect(Struct.equals(Struct.array(Struct.String), Struct.array(Struct.Number))).toBe(false);
     });
 
     it("should compare object structures", () => {
@@ -80,7 +69,7 @@ describe("matches", () => {
     const num = 1;
     const bool = true;
     const sym = Symbol("x");
-    const strArr = ['a', 'b', 'c'];
+    const strArr = ["a", "b", "c"];
     const numArr = [1, 2, 3];
     const boolArr = [true, false];
     const obj = { name: "John", age: 22 };
@@ -100,9 +89,12 @@ describe("matches", () => {
     const eachObj = [obj, complex];
     const eachArr = [strArr, numArr, boolArr];
 
-    it.each([...eachSimple, ...eachArr, ...eachObj])("should always match $1 when the Struct is Unknown", () => {
-        expect(Struct.matches(1, Struct.Unknown)).toBe(true);
-    });
+    it.each([...eachSimple, ...eachArr, ...eachObj])(
+        "should always match $1 when the Struct is Unknown",
+        () => {
+            expect(Struct.matches(1, Struct.Unknown)).toBe(true);
+        }
+    );
 
     it("should return true for basic structs who match the value", () => {
         expect(Struct.matches(str, Struct.String)).toBe(true);
