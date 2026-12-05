@@ -158,6 +158,7 @@ export const testRules: Linter.RulesRecord = {
     ...typescriptRules,
 
     "typescript/no-explicit-any": "off",
+    "typescript/no-array-delete": 'off',
 
     "vitest/expect-expect": "error",
     "vitest/max-nested-describe": ["error", { max: 2 }],

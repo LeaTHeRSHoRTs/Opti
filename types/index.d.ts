@@ -1029,10 +1029,10 @@ declare global {
          * @param to The new location to put the item
          * @returns The new location of the item
          * @example
-         * const arr =  ["one", "two", "five", "four", "three"];
+         * const arr =  ["one", "two", "four", "five", "three"];
          * const itemIndex = arr.relocateTo(4, 2);
-         * console.log(itemIndex); // 
-         * console.log(arr); ["one", "two", "three", "four", "five"]
+         * console.log(itemIndex); // 2
+         * console.log(arr); // ["one", "two", "three", "four", "five"]
          */
         relocateTo(from: number, to: number): number | null;
 

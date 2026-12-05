@@ -12,7 +12,7 @@ export function unique<T>(this: T[]): T[] {
 
 export function pluck<T>(this: T[], finderOrIndex: ((v: T) => boolean) | number): T | null {
     if (typeof finderOrIndex === 'number') {
-        if (finderOrIndex < 0 || finderOrIndex >= this.length) throw new ParameterError(RangeError, `Index ${finderOrIndex} out of bounds`);
+        if (!Number.isInteger(finderOrIndex) || finderOrIndex < 0 || finderOrIndex >= this.length) throw new ParameterError(RangeError, `Index ${finderOrIndex} out of bounds`);
         return this[finderOrIndex] ?? null;
     } else {
         // Find the index of the item
@@ -37,32 +37,29 @@ export function pluckLast<T>(this: T[], finder: (v: T) => boolean): T | null {
 
 export function relocate(this: unknown[], index: number, offset: number): number | null {
     if (index < 0 || index >= this.length) throw new ParameterError(RangeError, `Index ${index} for parameter "index" out of bounds`);
-    if (offset <= -this.length || offset >= this.length) throw new ParameterError(RangeError, `Index ${index} for parameter "offset" out of bounds`);
 
-    // Grab the value
+    const destination = index + offset;
+    if (!Number.isInteger(destination) || destination < 0 || destination >= this.length) return null;
+
+    // Check and grab the value
+    if (!(index in this)) return null;
     const value = this.splice(index, 1)[0];
 
-    // If it exists, move it by an offset, otherwise return null
-    if (value !== undefined) {
-        this.splice(index + offset, 0, value);
-        return index + offset;
-    } else {
-        return null;
-    }
+    this.splice(destination, 0, value);
+    return destination;
 }
 
 export function relocateTo(this: unknown[], index: number, location: number): number | null {
-    if (index < 0 || index >= this.length) throw new ParameterError(RangeError, `Index ${index} for parameter "index" out of bounds`);
-    if (location < 0 || location >= this.length) throw new ParameterError(RangeError, `Index ${index} for parameter "location" out of bounds`);
+    if (!Number.isInteger(index) || index < 0 || index >= this.length) throw new ParameterError(RangeError, `Index ${index} for parameter "index" out of bounds`);
+    if (!Number.isInteger(location) || location < 0 || location >= this.length) throw new ParameterError(RangeError, `Index ${index} for parameter "location" out of bounds`);
 
-    // Grab the value
+    // Check and grab the value
+    if (!(index in this)) return null;
     const value = this.splice(index, 1)[0];
 
-    // If it exists, move it to the new position in the array, otherwise return null
-    if (value !== undefined) {
-        this.splice(location, 0, value);
-        return location;
-    } else return null;
+    // Move it to the new position in the array, otherwise return null
+    this.splice(location, 0, value);
+    return location;
 }
 
 const originalSort = Array.prototype.sort;
@@ -91,45 +88,39 @@ export function sortBy<T>(this: T[], order: Arr.SortMode<T>): T[] {
 
 export function replace<T>(this: T[], index: number | ((value: T) => boolean), newVal: T): T | null {
     if (typeof index === 'number') {
-        if (index < 0 || index >= this.length) throw new ParameterError(RangeError, `Index ${index} out of bounds`);
+        if (!Number.isInteger(index) || index < 0 || index >= this.length) throw new ParameterError(RangeError, `Index ${index} out of bounds`);
 
-        const oldVal = this[index];
+        if (!(index in this)) return null;
+
+        const oldVal = this[index] as T;
         this[index] = newVal;
 
-        return oldVal ?? null;
+        return oldVal;
     } else {
         const i = this.findIndex(index);
         if (i === -1) return null;
 
-        const oldVal = this[i];
+        const oldVal = this[i] as T;
         this[i] = newVal;
 
-        return oldVal ?? null;
+        return oldVal;
     }
 }
 
 export function chunk<T>(this: T[], chunkSize: number): T[][] {
-    if (chunkSize <= 0) throw new ParameterError(RangeError, "`Chunks must be at least 1 element long");
+    if (!Number.isInteger(chunkSize) || chunkSize <= 0) throw new ParameterError(RangeError, "`Chunks must be at least 1 element long and cannot be NaN");
 
     const newArr: T[][] = [];
-    let tempArr: T[] = [];
 
-    this.forEach(val => {
-        tempArr.push(val);
-        if (tempArr.length === chunkSize) {
-            newArr.push(tempArr);
-            tempArr = []; // Reset tempArr for the next chunk
-        }
-    });
-
-    // Add the remaining elements in tempArr if any
-    if (tempArr.length) {
-        newArr.push(tempArr);
+    for (let i = 0; i < this.length; i += chunkSize) {
+        newArr.push(this.slice(i, i + chunkSize));
     }
 
     return newArr;
 };
 
 export function insert<U>(this: U[], index: number, ...values: U[]): void {
+    if (!Number.isInteger(index) || index < 0 || index > this.length) throw new ParameterError(RangeError, `Index ${index} out of bounds`);
+
     this.splice(index, 0, ...values);
 }
