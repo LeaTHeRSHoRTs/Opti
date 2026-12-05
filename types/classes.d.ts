@@ -1,4 +1,3 @@
-/* eslint-disable jsdoc/require-returns */
 /** 
  * Represents an "instance" of the enum fake object
  * @opti
@@ -9,7 +8,7 @@ type EnumInstance<T extends readonly string[]> = {
 } & {
     // eslint-disable-next-line jsdoc-js/require-example
     /**
-     * Provides iteration over each element in the enum
+     * Provides iteration over th enum's elements.
      * @opti
      * @since 1.0.0
      * @returns An IterableIterator
