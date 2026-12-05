@@ -37,7 +37,7 @@ export function pluckLast<T>(this: T[], finder: (v: T) => boolean): T | null {
 
 export function relocate(this: unknown[], index: number, offset: number): number | null {
     if (index < 0 || index >= this.length) throw new ParameterError(RangeError, `Index ${index} for parameter "index" out of bounds`);
-    if (offset < -this.length || offset >= this.length) throw new ParameterError(RangeError, `Index ${index} for parameter "offset" out of bounds`);
+    if (offset <= -this.length || offset >= this.length) throw new ParameterError(RangeError, `Index ${index} for parameter "offset" out of bounds`);
 
     // Grab the value
     const value = this.splice(index, 1)[0];
