@@ -1,35 +1,6 @@
-export function arrType<
-    T extends
-        | Class.Constructor
-        | StringConstructor
-        | NumberConstructor
-        | BooleanConstructor
-        | SymbolConstructor
->(array: unknown[], type: T): array is Unboxed<T>[] {
-    return array.every((v) =>
-        type === String
-            ? typeof v === "string"
-            : type === Number
-                ? typeof v === "number"
-                : type === Boolean
-                    ? typeof v === "boolean"
-                    : type === Symbol
-                        ? typeof v === "symbol"
-                        : v instanceof type
-    );
-}
-
 export function setGetter<T>(object: T, prop: keyof T, getter: () => unknown): void {
     Object.defineProperty(object, prop, {
         get: getter,
-        enumerable: false,
-        configurable: true
-    });
-}
-
-export function setReadOnly<T, K extends keyof T>(object: T, prop: K, val: T[K]): void {
-    Object.defineProperty(object, prop, {
-        value: val,
         enumerable: false,
         configurable: true
     });
@@ -40,37 +11,79 @@ export function placeholderFunc(): any {
     throw new Error("Not implemented");
 }
 
-export function throwPlaceholder(): never {
-    throw new NotImplementedError(
-        "The placeholder value is intended for use in development. Consider using an actual value instead."
-    );
+type SpecPropertyDescriptor<T, K extends keyof T> =
+    {
+        key: K;
+        value?: T[K];
+        writable?: boolean;
+        enumerable?: boolean;
+    } | {
+        key: K;
+        get?: (this: T) => T[K];
+        set?: (this: T, v: T[K]) => void;
+        writable?: never;
+        enumerable?: boolean;
+    };
+
+
+export function weak<T extends object, K extends keyof T>(obj: T, key: K, value: T[K]): void;
+export function weak<T extends object, K extends keyof T>(obj: T, desc: SpecPropertyDescriptor<T, K>): void;
+export function weak<T extends object, K extends keyof T>(obj: T, keyOrDesc: K | SpecPropertyDescriptor<T, K>, value?: T[K]): void {
+    if (typeof keyOrDesc === 'object') {
+        if (Object.hasOwn(obj, keyOrDesc.key)) {
+            console.warn(`[Opti] Failed to assign ${String(keyOrDesc.key)} to object ${obj.constructor.name}. Property is already defined`);
+            return;
+        }
+
+        const { key, ...descriptor } = keyOrDesc;
+
+        Object.defineProperty(obj, key, {
+            configurable: true,
+            enumerable: false,
+            ...descriptor
+        });
+        return;
+    }
+
+    if (Object.hasOwn(obj, keyOrDesc)) {
+        console.warn(`[Opti] Failed to assign ${String(keyOrDesc)} to object ${obj.constructor.name}. Property is already defined`);
+        return;
+    }
+
+    Object.defineProperty(obj, keyOrDesc, {
+        value,
+        configurable: true,
+        enumerable: false,
+        writable: false
+    });
 }
 
-export function parseUnit(unit: string): string | number {
-    if (/^0[^.]?/.test(unit)) return 0;
-    if (!isNaN(Number(unit))) return Number(unit);
-    return unit;
-}
+export function strong<T extends object, K extends keyof T>(obj: T, key: K, value: T[K]): void;
+export function strong<T extends object, K extends keyof T>(obj: T, desc: SpecPropertyDescriptor<T, K>): void;
+export function strong<T extends object, K extends keyof T>(obj: T, keyOrDesc: K | SpecPropertyDescriptor<T, K>, value?: T[K]): void {
+    if (typeof keyOrDesc === 'object') {
+        if (Object.hasOwn(obj, keyOrDesc.key))
+            throw new ReferenceError(`[Opti] Failed to assign ${String(keyOrDesc.key)} to object ${obj.constructor.name}. Property is already defined`);
 
-export function dashToCamel(str: string): string {
-    return str.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-}
+        const { key, ...descriptor } = keyOrDesc;
 
-export function camelToDash(str: string): string {
-    return str.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
-}
+        Object.defineProperty(obj, key, {
+            configurable: false,
+            enumerable: false,
+            ...descriptor
+        });
+        return;
+    }
 
-export function parseTime(value: string): Date {
-    const [h, m, s] = value.split(":");
-    const [sec, ms] = (s ?? "0").split(".");
-    const date = new Date();
-    date.setHours(+(h || 0), +(m || 0), +(sec || 0), +(ms || 0));
-    return date;
-}
+    if (Object.hasOwn(obj, keyOrDesc)) 
+        throw new ReferenceError(`[Opti] Failed to assign ${String(keyOrDesc)} to object ${obj.constructor.name}. Property is already defined`);
 
-export function initializer<T extends object>(object: T, init: () => void): T {
-    init();
-    return object;
+    Object.defineProperty(obj, keyOrDesc, {
+        value,
+        configurable: false,
+        enumerable: false,
+        writable: false
+    });
 }
 
 // Future

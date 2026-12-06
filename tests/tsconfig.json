@@ -7,5 +7,5 @@
         }
     },
     "exclude": ["**/node_modules", "**/coverage"],
-    "include": ["**/*.test.ts", "../internal/secrets.d.ts"]
+    "include": ["**/*.test.ts"]
 }

@@ -62,7 +62,7 @@ interface ParameterErrorClass {
  * @opti
  * @since 1.0.0
  */
-interface ParameterError<T extends Class<Error> | null> {
+interface ParameterError<T extends Class<Error> | null> extends Error {
     readonly error: T;
 }
 

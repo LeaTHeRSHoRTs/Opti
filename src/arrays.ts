@@ -1,4 +1,23 @@
-import { arrType } from "./helpers";
+function arrType<
+    T extends
+        | Class.Constructor
+        | StringConstructor
+        | NumberConstructor
+        | BooleanConstructor
+        | SymbolConstructor
+>(array: unknown[], type: T): array is Unboxed<T>[] {
+    return array.every((v) =>
+        type === String
+            ? typeof v === "string"
+            : type === Number
+                ? typeof v === "number"
+                : type === Boolean
+                    ? typeof v === "boolean"
+                    : type === Symbol
+                        ? typeof v === "symbol"
+                        : v instanceof type
+    );
+}
 
 export function asArr<T extends readonly _[]>(this: T): Arr.Safe<T> {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion

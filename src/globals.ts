@@ -40,11 +40,10 @@ export function Enum<T extends readonly string[]>(...values: T): EnumInstance<T>
 
     values.forEach((val) => {
         if (!/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(val)) {
-            throw new SyntaxError(
-                "Enum values must be defined and may only be the characters A-Z, a-z, 0-9, _ and $"
+            throw new ParameterError(SyntaxError, "Enum values must be defined and may only be the characters A-Z, a-z, 0-9, _ and $"
             );
         } else if (Object.prototype.hasOwnProperty.call(obj, val)) {
-            throw new SyntaxError("Enum members may only be unique");
+            throw new ParameterError(SyntaxError, "Enum members may only be unique");
         }
 
         Object.defineProperty(obj, val, {

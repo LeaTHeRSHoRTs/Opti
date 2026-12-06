@@ -5,8 +5,6 @@ const Errors: { name: string, instance: ErrorClass }[] = [
     { name: "NotImplementedError", instance: NotImplementedError },
     { name: "ZeroError", instance: ZeroError },
     { name: "MalformedError", instance: MalformedError },
-    { name: "ParameterError", instance: ParameterError },
-    { name: "ParameterMismatchError", instance: ParameterMismatchError },
     { name: "CopyError", instance: CopyError },
     { name: "ConstraintError", instance: ConstraintError },
     { name: "FloatingPointError", instance: FloatingPointError }
@@ -70,6 +68,45 @@ describe("AssertionError", () => {
 
         expect(error.stack).toBeDefined();
         expect(error.stack).toContain("AssertionError");
+    });
+});
+
+describe("ParameterError", () => {
+    const normalInstance = new ParameterError(null);
+    const instanceWithMessage = new ParameterError(null, "myMessage");
+
+    it("should be a subclass of Error", () => {
+        expect(normalInstance).toBeInstanceOf(Error);
+    });
+
+    it("should have the right name", () => {
+        expect(normalInstance.name).toBe("ParameterError");
+    });
+
+    it("should have the right message", () => {
+        expect(normalInstance.message).toBe("");
+        expect(instanceWithMessage.message).toBe("myMessage");
+    });
+
+    it("should give the right stack trace", () => {
+        const error = new ParameterError(null, "Test error");
+
+        expect(error.stack).toBeDefined();
+        expect(error.stack).toContain("ParameterError");
+    });
+
+    it("should support exception reasons", () => {
+        const error = new ParameterError(RangeError, "Test error");
+        const error2 = new ParameterError(TypeError, "Test error");
+        const error3 = new ParameterError(SyntaxError, "Test error");
+
+        expect(error.message).toContain("ParameterError(RangeError)");
+        expect(error2.message).toContain("ParameterError(TypeError)");
+        expect(error3.message).toContain("ParameterError(SyntaxError)");
+
+        expect(error.message).toContain("Test error");
+        expect(error2.message).toContain("Test error");
+        expect(error3.message).toContain("Test error");
     });
 });
 

@@ -1,4 +1,26 @@
-import { camelToDash, dashToCamel, parseUnit, parseTime } from "./helpers";
+/* Helpers */
+
+function dashToCamel(str: string): string {
+    return str.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+}
+
+function camelToDash(str: string): string {
+    return str.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
+}
+
+function parseTime(value: string): Date {
+    const [h, m, s] = value.split(":");
+    const [sec, ms] = (s ?? "0").split(".");
+    const date = new Date();
+    date.setHours(+(h || 0), +(m || 0), +(sec || 0), +(ms || 0));
+    return date;
+}
+
+function parseUnit(unit: string): string | number {
+    if (/^0[^.]?/.test(unit)) return 0;
+    if (!isNaN(Number(unit))) return Number(unit);
+    return unit;
+}
 
 /* Document */
 export function ready(callback: (this: Document, ev: Event) => unknown): void {
@@ -509,7 +531,13 @@ export function val(this: HTMLInputElement): InputValueAccessor {
 
             // Try recursively if the input type is time, because dates are important here
             if (!date && self.type === "time") {
-                date = parseTime(self.value);
+                date = (value => {
+                    const [h, m, s] = value.split(":");
+                    const [sec, ms] = (s ?? "0").split(".");
+                    const innerDate = new Date();
+                    innerDate.setHours(+(h || 0), +(m || 0), +(sec || 0), +(ms || 0));
+                    return innerDate;
+                })(self.value);
             }
             return date;
         },
