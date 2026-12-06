@@ -1,3 +1,8 @@
+import { asArr } from "./arrays";
+import { CopyError, MalformedError } from "./errors";
+import call from "./helpers";
+
+
 /* Helpers */
 
 function dashToCamel(str: string): string {
@@ -168,7 +173,7 @@ export function getAncestor(this: Node, arg: string | number): Node | null {
 }
 
 export function getChildren(this: Node): Arr<ChildNode> {
-    return Array.from(this.childNodes).asArr();
+    return call(asArr, Array.from(this.childNodes));
 }
 
 export function getSiblings(this: ChildNode, inclusive: true): Arr.Present<ChildNode>;
@@ -181,9 +186,9 @@ export function getSiblings(this: ChildNode, inclusive?: boolean): Arr<ChildNode
 
     const siblings = Array.from(this.parentNode.childNodes);
     if (inclusive) {
-        return siblings.asArr(); // Include current node as part of siblings
+        return call(asArr, siblings); // Include current node as part of siblings
     } else {
-        return siblings.filter((node) => !node.isSameNode(this)).asArr();
+        return call(asArr, siblings.filter((node) => !node.isSameNode(this)));
     }
 }
 
@@ -207,7 +212,7 @@ export function $(this: ParentNode, selector: string): Element | null {
 // oxlint-disable-next-line id-match
 export function $$(this: ParentNode, selector: string): Arr<Element> {
     try {
-        return Array.from(this.querySelectorAll(selector)).asArr();
+        return call(asArr, Array.from(this.querySelectorAll(selector)));
     } catch (e) {
         if (e instanceof SyntaxError || (e instanceof DOMException && e.name === "SyntaxError")) {
             throw new MalformedError(`Invalid query selector: ${e.message}`, { cause: e });
@@ -270,16 +275,25 @@ export function css(this: HTMLElement): CSS.Object;
 export function css(this: HTMLElement, key: CSS.PropertyName): string | number;
 export function css(this: HTMLElement, key: CSS.PropertyName, value: string | number | null): void;
 export function css(this: HTMLElement, key: CSS.Object): void;
-export function css(computed: true): CSS.Object;
 export function css(
     this: HTMLElement,
-    key?: CSS.PropertyName | CSS.Object | true,
+    key?: CSS.PropertyName | CSS.Object,
+    value?: string | number | null
+): CSS.Object | string | number | void;
+export function css(
+    this: HTMLElement,
+    key?: CSS.PropertyName | CSS.Object,
+    value?: string | number | null
+): CSS.Object | string | number | void;
+export function css(
+    this: HTMLElement,
+    key?: CSS.PropertyName | CSS.Object,
     value?: string | number | null
 ): CSS.Object | string | number | void {
     const icss = this.style;
 
     // If request for computed styles or all styles
-    if (!key || key === true) {
+    if (!key) {
         // Return all styles
         const result: CSS.Object = {};
         for (let i = 0; i < icss.length; i++) {
@@ -368,18 +382,18 @@ export function attr<T extends Element, K extends keyof T>(
 }
 
 export function show(this: HTMLElement): void {
-    this.css("visibility", "visible");
+    call(css, this, "visibility", "visible");
 }
 
 export function hide(this: HTMLElement): void {
-    this.css("visibility", "hidden");
+    call(css, this, "visibility", "hidden");
 }
 
 export function toggle(this: HTMLElement): void {
-    if (this.css("visibility") === "visible" || this.css("visibility") === "") {
-        this.hide();
+    if (call(css, this, "visibility") === "visible" || call(css, this, "visibility") === "") {
+        call(hide, this);
     } else {
-        this.show();
+        call(show, this);
     }
 }
 
@@ -471,19 +485,19 @@ export function isVisible(this: HTMLElement): boolean {
 /* Collections */
 export function addClassList<T extends Element>(this: Iterable<T>, elClass: string): void {
     for (const el of this) {
-        el.addClass(elClass);
+        call(addClass, el, elClass);
     }
 }
 
 export function removeClassList<T extends Element>(this: Iterable<T>, elClass: string): void {
     for (const el of this) {
-        el.removeClass(elClass);
+        call(removeClass, el, elClass);
     }
 }
 
 export function toggleClassList<T extends Element>(this: Iterable<T>, elClass: string): void {
     for (const el of this) {
-        el.toggleClass(elClass);
+        call(toggleClass, el, elClass);
     }
 }
 

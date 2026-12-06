@@ -1,10 +1,12 @@
+import { AssertionError, ParameterError } from "./errors";
+
 export function assert(condition: boolean, reason?: string): asserts condition {
     if (!condition) throw new AssertionError(reason);
 }
 
 export function sleep(ms: number): Future<void> {
     if (ms <= 0) throw new RangeError("Invalid timeout value (must be greater than 0)");
-    return new Future((res, _) => setTimeout(res, ms));
+    return new Promise((res, _) => setTimeout(res, ms));
 }
 
 export function isEmpty<T>(val: T): val is Empty<T> {

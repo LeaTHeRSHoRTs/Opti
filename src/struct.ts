@@ -1,3 +1,6 @@
+import { unique } from "./arrays";
+import call from "./helpers";
+
 type _StructType =
     | {
         kind: "primitive";
@@ -139,7 +142,7 @@ export class Struct<T = _> {
         return new this(
             {
                 kind: "array",
-                element: { kind: "union", elements: array.unique().map((v) => v.#type) }
+                element: { kind: "union", elements: call(unique, array).map((v) => v.#type) }
             },
             (value): value is T[] => {
                 return (

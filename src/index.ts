@@ -1,4 +1,3 @@
-import type {} from "../types/index.d.ts";
 if (typeof window === "undefined" || typeof document === "undefined")
     throw new Error("Opti requires a browser environment.");
 
@@ -63,9 +62,7 @@ weak(globalThis, 'placeholder', new Proxy(function () { }, {
 }));
 
 // f(...)
-weak(globalThis, 'f',
-    <T, P extends unknown[], R>(iife: Func<T, P, R>, args?: P, thisArg?: T): R => iife.apply(thisArg as T, (args || []) as P));
-
+weak(globalThis, 'f', <T, P extends unknown[], R>(iife: Func<T, P, R>, args?: P, thisArg?: T): R => iife.apply(thisArg as T, (args || []) as P));
 weak(globalThis, 'assert', Globals.assert);
 weak(globalThis, 'sleep', Globals.sleep);
 weak(globalThis, 'Enum', Globals.Enum);

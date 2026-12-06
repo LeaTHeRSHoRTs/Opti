@@ -1,3 +1,7 @@
+export default function call<T, A extends _[], R>(func: Func<T, A, R>, thisArg: T, ...args: A): R {
+    return func.call(thisArg, ...args);
+}
+
 export function setGetter<T>(object: T, prop: keyof T, getter: () => unknown): void {
     Object.defineProperty(object, prop, {
         get: getter,

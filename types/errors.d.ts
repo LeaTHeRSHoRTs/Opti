@@ -56,12 +56,8 @@ interface ParameterErrorClass {
     ): ParameterError<T>;
 }
 
-/**
- * Represents an instance of the `ParameterError` class
- *
- * @opti
- * @since 1.0.0
- */
+
+// oxlint-disable-next-line jsdoc-js/require-jsdoc
 interface ParameterError<T extends Class<Error> | null> extends Error {
     readonly error: T;
 }

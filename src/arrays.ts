@@ -1,3 +1,5 @@
+import { ParameterError } from "./errors";
+
 function arrType<
     T extends
         | Class.Constructor

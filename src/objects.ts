@@ -1,3 +1,5 @@
+import { CloneError, FloatingPointError } from "./errors";
+
 /* Function */
 export function throttle<T, A extends unknown[], R>(
     func: Func<T, A, R>,
@@ -52,7 +54,7 @@ export function debounce<T, A extends unknown[], R>(
             }
         }
 
-        return new Future<R>((resolve, reject) => {
+        return new Promise<R>((resolve, reject) => {
             currentReject = reject;
             timer = setTimeout(() => {
                 currentReject = null;
