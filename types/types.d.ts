@@ -186,119 +186,6 @@ type Empty<T> = T extends string
                                 ? T & Record<never, never>
                                 : T;
 
-/* Elements */
-
-/**
- * Represents a HTML tag in string form
- *
- * @opti
- * @since 1.0.0
- */
-type HTMLTag = keyof HTMLElementTagNameMap;
-
-/**
- * Represents a HTML tag that cannot contain children in string format
- *
- * @opti
- * @since 1.0.0
- */
-type VoidHTMLTag =
-    | "area"
-    | "base"
-    | "br"
-    | "col"
-    | "embed"
-    | "hr"
-    | "img"
-    | "input"
-    | "link"
-    | "meta"
-    | "source"
-    | "track"
-    | "wbr";
-
-/**
- * Represents a SVG tag in string form
- *
- * @opti
- * @since 1.0.0
- */
-type SVGTag = keyof SVGElementTagNameMap;
-
-/**
- * Represents a MathML tag in string form
- *
- * @opti
- * @since 1.0.0
- */
-type MathMLTag = keyof MathMLElementTagNameMap;
-
-/**
- * Gets the type of a `HTMLElement` from a string
- *
- * @opti
- * @since 1.0.0
- */
-type HTMLElementOf<T extends string> = T extends keyof HTMLElementTagNameMap
-    ? HTMLElementTagNameMap[T]
-    : HTMLElement;
-
-/**
- * Gets the type of a `SVGElement` from a string
- *
- * @opti
- * @since 1.0.0
- */
-type SVGElementOf<T extends keyof SVGElementTagNameMap> = SVGElementTagNameMap[T];
-
-/**
- * Gets the type of a `MathMLElement` from a string
- *
- * @opti
- * @since 1.0.0
- */
-type MathMLElementOf<T extends keyof MathMLElementTagNameMap> = MathMLElementTagNameMap[T];
-
-/**
- * Extract tag name from element type for HTMLElement
- *
- * @opti
- * @since 1.0.0
- */
-type HTMLElementTagNameOf<T extends HTMLElement> = {
-    [
-    K in keyof HTMLElementTagNameMap | keyof HTMLElementDeprecatedTagNameMap
-    ]: K extends keyof HTMLElementTagNameMap
-        ? HTMLElementTagNameMap[K] extends T
-            ? K
-            : never
-        : K extends keyof HTMLElementDeprecatedTagNameMap
-            ? HTMLElementDeprecatedTagNameMap[K] extends T
-                ? K
-                : never
-            : never;
-}[keyof HTMLElementTagNameMap | keyof HTMLElementDeprecatedTagNameMap];
-
-/**
- * Extract tag name from element type for SGVElement
- *
- * @opti
- * @since 1.0.0
- */
-type SVGElementTagNameOf<T extends SVGElement> = {
-    [K in keyof SVGElementTagNameMap]: SVGElementTagNameMap[K] extends T ? K : never;
-}[keyof SVGElementTagNameMap];
-
-/**
- * Extract tag name from element type for MathMLElement
- *
- * @opti
- * @since 1.0.0
- */
-type MathMLElementTagNameOf<T extends MathMLElement> = {
-    [K in keyof MathMLElementTagNameMap]: MathMLElementTagNameMap[K] extends T ? K : never;
-}[keyof MathMLElementTagNameMap];
-
 /* Events */
 
 /**
@@ -401,7 +288,128 @@ type EventMapOf<T> =
 
 // oxlint-enable stylistic/indent
 
-/* Namespaces and  */
+/* Namespaces and namespace companion types */
+
+/**
+ * The `El` namespace provides multiple different types related to elements
+ * 
+ * @opti
+ * @since 1.0.0
+ */
+namespace El {
+    /**
+     * Represents a HTML tag in string form
+     *
+     * @opti
+     * @since 1.0.0
+     */
+    type HTML = keyof HTMLElementTagNameMap;
+
+    /**
+     * Represents a HTML tag that cannot contain children in string format
+     *
+     * @opti
+     * @since 1.0.0
+     */
+    type VoidHTML =
+        | "area"
+        | "base"
+        | "br"
+        | "col"
+        | "embed"
+        | "hr"
+        | "img"
+        | "input"
+        | "link"
+        | "meta"
+        | "source"
+        | "track"
+        | "wbr";
+
+    /**
+     * Represents a SVG tag in string form
+     *
+     * @opti
+     * @since 1.0.0
+     */
+    type SVG = keyof SVGElementTagNameMap;
+
+    /**
+     * Represents a MathML tag in string form
+     *
+     * @opti
+     * @since 1.0.0
+     */
+    type MathML = keyof MathMLElementTagNameMap;
+
+    /**
+     * Gets the type of a `HTMLElement` from a string
+     *
+     * @opti
+     * @since 1.0.0
+     */
+    type HTMLEl<T extends string> = T extends keyof HTMLElementTagNameMap
+        ? HTMLElementTagNameMap[T]
+        : HTMLElement;
+
+    /**
+     * Gets the type of a `SVGElement` from a string
+     *
+     * @opti
+     * @since 1.0.0
+     */
+    type SVGEl<T extends string> = T extends keyof SVGElementTagNameMap ? SVGElementTagNameMap[T] : SVGElement;
+
+    /**
+     * Gets the type of a `MathMLElement` from a string
+     *
+     * @opti
+     * @since 1.0.0
+     */
+    type MathMLEl<T extends string> = T extends keyof MathMLElementTagNameMap ? MathMLElementTagNameMap[T] : MathMLElement;
+
+    /**
+     * Extract tag name from element type for HTMLElement
+     *
+     * @opti
+     * @since 1.0.0
+     */
+    type HTMLTag<T extends HTMLElement> = {
+        [
+        K in keyof HTMLElementTagNameMap | keyof HTMLElementDeprecatedTagNameMap
+        ]: K extends keyof HTMLElementTagNameMap
+            ? HTMLElementTagNameMap[K] extends T
+                ? K
+                : never
+            : K extends keyof HTMLElementDeprecatedTagNameMap
+                ? HTMLElementDeprecatedTagNameMap[K] extends T
+                    ? K
+                    : never
+                : never;
+    }[keyof HTMLElementTagNameMap | keyof HTMLElementDeprecatedTagNameMap];
+
+    /**
+     * Extract tag name from element type for SGVElement
+     *
+     * @opti
+     * @since 1.0.0
+     */
+    type SVGTag<T extends SVGElement> = {
+        [K in keyof SVGElementTagNameMap]: SVGElementTagNameMap[K] extends T ? K : never;
+    }[keyof SVGElementTagNameMap];
+
+    /**
+     * Extract tag name from element type for MathMLElement
+     *
+     * @opti
+     * @since 1.0.0
+     */
+    type MathMLTag<T extends MathMLElement> = {
+        [K in keyof MathMLElementTagNameMap]: MathMLElementTagNameMap[K] extends T ? K : never;
+    }[keyof MathMLElementTagNameMap];
+}
+
+
 /**
  * The `Func<T, A, R>` type represents a JavaScript function
  *

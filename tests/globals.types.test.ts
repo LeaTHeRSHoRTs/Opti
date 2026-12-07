@@ -334,3 +334,507 @@ describe("Empty<T>", () => {
             .toEqualTypeOf<Input & Record<never, never>>();
     });
 });
+
+describe("EventMapOf", () => {
+    it("should resolve HTMLVideoElement events", () => {
+        expectTypeOf<EventMapOf<HTMLVideoElement>>()
+            .toEqualTypeOf<HTMLVideoElementEventMap>();
+    });
+
+    it("should resolve HTMLMediaElement events", () => {
+        expectTypeOf<EventMapOf<HTMLMediaElement>>()
+            .toEqualTypeOf<HTMLMediaElementEventMap>();
+    });
+
+    it("should resolve HTMLBodyElement events", () => {
+        expectTypeOf<EventMapOf<HTMLBodyElement>>()
+            .toEqualTypeOf<HTMLBodyElementEventMap>();
+    });
+
+    it("should resolve HTMLFrameSetElement events", () => {
+        expectTypeOf<EventMapOf<HTMLFrameSetElement>>()
+            .toEqualTypeOf<HTMLFrameSetElementEventMap>();
+    });
+
+    it("should resolve HTMLElement events", () => {
+        expectTypeOf<EventMapOf<HTMLDivElement>>()
+            .toEqualTypeOf<HTMLElementEventMap>();
+    });
+
+    it("should resolve SVGSVGElement events", () => {
+        expectTypeOf<EventMapOf<SVGSVGElement>>()
+            .toEqualTypeOf<SVGSVGElementEventMap>();
+    });
+
+    it("should resolve SVGElement events", () => {
+        expectTypeOf<EventMapOf<SVGPathElement>>()
+            .toEqualTypeOf<SVGElementEventMap>();
+    });
+
+    it("should resolve ShadowRoot events", () => {
+        expectTypeOf<EventMapOf<ShadowRoot>>()
+            .toEqualTypeOf<ShadowRootEventMap>();
+    });
+
+    it("should resolve Document events", () => {
+        expectTypeOf<EventMapOf<Document>>()
+            .toEqualTypeOf<DocumentEventMap>();
+    });
+
+    it("should resolve Window events", () => {
+        expectTypeOf<EventMapOf<Window & GlobalThis>>()
+            .toEqualTypeOf<WindowEventMap>();
+    });
+
+    it("should resolve Worker events", () => {
+        expectTypeOf<EventMapOf<Worker>>()
+            .toEqualTypeOf<WorkerEventMap>();
+    });
+
+    it("should resolve ServiceWorker events", () => {
+        expectTypeOf<EventMapOf<ServiceWorker>>()
+            .toEqualTypeOf<ServiceWorkerEventMap>();
+    });
+
+    it("should resolve ServiceWorkerRegistration events", () => {
+        expectTypeOf<EventMapOf<ServiceWorkerRegistration>>()
+            .toEqualTypeOf<ServiceWorkerRegistrationEventMap>();
+    });
+
+    it("should resolve ServiceWorkerContainer events", () => {
+        expectTypeOf<EventMapOf<ServiceWorkerContainer>>()
+            .toEqualTypeOf<ServiceWorkerContainerEventMap>();
+    });
+
+    it("should resolve RTCPeerConnection events", () => {
+        expectTypeOf<EventMapOf<RTCPeerConnection>>()
+            .toEqualTypeOf<RTCPeerConnectionEventMap>();
+    });
+
+    it("should resolve RTCDataChannel events", () => {
+        expectTypeOf<EventMapOf<RTCDataChannel>>()
+            .toEqualTypeOf<RTCDataChannelEventMap>();
+    });
+
+    it("should resolve RTCDTMFSender events", () => {
+        expectTypeOf<EventMapOf<RTCDTMFSender>>()
+            .toEqualTypeOf<RTCDTMFSenderEventMap>();
+    });
+
+    it("should resolve RTCDtlsTransport events", () => {
+        expectTypeOf<EventMapOf<RTCDtlsTransport>>()
+            .toEqualTypeOf<RTCDtlsTransportEventMap>();
+    });
+
+    it("should resolve RTCIceTransport events", () => {
+        expectTypeOf<EventMapOf<RTCIceTransport>>()
+            .toEqualTypeOf<RTCIceTransportEventMap>();
+    });
+
+    it("should resolve RTCSctpTransport events", () => {
+        expectTypeOf<EventMapOf<RTCSctpTransport>>()
+            .toEqualTypeOf<RTCSctpTransportEventMap>();
+    });
+
+    it("should resolve AudioScheduledSourceNode events", () => {
+        expectTypeOf<EventMapOf<AudioScheduledSourceNode>>()
+            .toEqualTypeOf<AudioScheduledSourceNodeEventMap>();
+    });
+
+    it("should resolve AudioWorkletNode events", () => {
+        expectTypeOf<EventMapOf<AudioWorkletNode>>()
+            .toEqualTypeOf<AudioWorkletNodeEventMap>();
+    });
+
+    it("should resolve ScriptProcessorNode events", () => {
+        expectTypeOf<EventMapOf<ScriptProcessorNode>>()
+            .toEqualTypeOf<ScriptProcessorNodeEventMap>();
+    });
+
+    it("should resolve BaseAudioContext events", () => {
+        expectTypeOf<EventMapOf<BaseAudioContext>>()
+            .toEqualTypeOf<BaseAudioContextEventMap>();
+    });
+
+    it("should resolve OfflineAudioContext events", () => {
+        expectTypeOf<EventMapOf<OfflineAudioContext>>()
+            .toEqualTypeOf<OfflineAudioContextEventMap>();
+    });
+
+    it("should resolve AudioDecoder events", () => {
+        expectTypeOf<EventMapOf<AudioDecoder>>()
+            .toEqualTypeOf<AudioDecoderEventMap>();
+    });
+
+    it("should resolve AudioEncoder events", () => {
+        expectTypeOf<EventMapOf<AudioEncoder>>()
+            .toEqualTypeOf<AudioEncoderEventMap>();
+    });
+
+    it("should resolve VideoDecoder events", () => {
+        expectTypeOf<EventMapOf<VideoDecoder>>()
+            .toEqualTypeOf<VideoDecoderEventMap>();
+    });
+
+    it("should resolve VideoEncoder events", () => {
+        expectTypeOf<EventMapOf<VideoEncoder>>()
+            .toEqualTypeOf<VideoEncoderEventMap>();
+    });
+
+    it("should resolve FontFaceSet events", () => {
+        expectTypeOf<EventMapOf<FontFaceSet>>()
+            .toEqualTypeOf<FontFaceSetEventMap>();
+    });
+
+    it("should resolve PaymentRequest events", () => {
+        expectTypeOf<EventMapOf<PaymentRequest>>()
+            .toEqualTypeOf<PaymentRequestEventMap>();
+    });
+
+    it("should resolve PaymentResponse events", () => {
+        expectTypeOf<EventMapOf<PaymentResponse>>()
+            .toEqualTypeOf<PaymentResponseEventMap>();
+    });
+
+    it("should resolve MediaDevices events", () => {
+        expectTypeOf<EventMapOf<MediaDevices>>()
+            .toEqualTypeOf<MediaDevicesEventMap>();
+    });
+
+    it("should resolve MediaStream events", () => {
+        expectTypeOf<EventMapOf<MediaStream>>()
+            .toEqualTypeOf<MediaStreamEventMap>();
+    });
+
+    it("should resolve MediaStreamTrack events", () => {
+        expectTypeOf<EventMapOf<MediaStreamTrack>>()
+            .toEqualTypeOf<MediaStreamTrackEventMap>();
+    });
+
+    it("should resolve MediaRecorder events", () => {
+        expectTypeOf<EventMapOf<MediaRecorder>>()
+            .toEqualTypeOf<MediaRecorderEventMap>();
+    });
+
+    it("should resolve MediaSource events", () => {
+        expectTypeOf<EventMapOf<MediaSource>>()
+            .toEqualTypeOf<MediaSourceEventMap>();
+    });
+
+    it("should resolve MessagePort events", () => {
+        expectTypeOf<EventMapOf<MessagePort>>()
+            .toEqualTypeOf<MessagePortEventMap>();
+    });
+
+    it("should resolve MessageEventTarget events", () => {
+        expectTypeOf<EventMapOf<MessageEventTarget<unknown>>>()
+            .toEqualTypeOf<MessageEventTargetEventMap>();
+    });
+
+    it("should resolve BroadcastChannel events", () => {
+        expectTypeOf<EventMapOf<BroadcastChannel>>()
+            .toEqualTypeOf<BroadcastChannelEventMap>();
+    });
+
+    it("should resolve WebSocket events", () => {
+        expectTypeOf<EventMapOf<WebSocket>>()
+            .toEqualTypeOf<WebSocketEventMap>();
+    });
+
+    it("should resolve NavigationHistoryEntry events", () => {
+        expectTypeOf<EventMapOf<NavigationHistoryEntry>>()
+            .toEqualTypeOf<NavigationHistoryEntryEventMap>();
+    });
+
+    it("should resolve Notification events", () => {
+        expectTypeOf<EventMapOf<Notification>>()
+            .toEqualTypeOf<NotificationEventMap>();
+    });
+
+    it("should resolve Performance events", () => {
+        expectTypeOf<EventMapOf<Performance>>()
+            .toEqualTypeOf<PerformanceEventMap>();
+    });
+
+    it("should resolve VisualViewport events", () => {
+        expectTypeOf<EventMapOf<VisualViewport>>()
+            .toEqualTypeOf<VisualViewportEventMap>();
+    });
+
+    it("should resolve ScreenOrientation events", () => {
+        expectTypeOf<EventMapOf<ScreenOrientation>>()
+            .toEqualTypeOf<ScreenOrientationEventMap>();
+    });
+
+    it("should resolve RemotePlayback events", () => {
+        expectTypeOf<EventMapOf<RemotePlayback>>()
+            .toEqualTypeOf<RemotePlaybackEventMap>();
+    });
+
+    it("should resolve WakeLockSentinel events", () => {
+        expectTypeOf<EventMapOf<WakeLockSentinel>>()
+            .toEqualTypeOf<WakeLockSentinelEventMap>();
+    });
+
+    it("should resolve TextTrackCue events", () => {
+        expectTypeOf<EventMapOf<TextTrackCue>>()
+            .toEqualTypeOf<TextTrackCueEventMap>();
+    });
+
+    it("should resolve TextTrack events", () => {
+        expectTypeOf<EventMapOf<TextTrack>>()
+            .toEqualTypeOf<TextTrackEventMap>();
+    });
+
+    it("should resolve TextTrackList events", () => {
+        expectTypeOf<EventMapOf<TextTrackList>>()
+            .toEqualTypeOf<TextTrackListEventMap>();
+    });
+
+    it("should resolve SpeechSynthesisUtterance events", () => {
+        expectTypeOf<EventMapOf<SpeechSynthesisUtterance>>()
+            .toEqualTypeOf<SpeechSynthesisUtteranceEventMap>();
+    });
+
+    it("should resolve SpeechSynthesis events", () => {
+        expectTypeOf<EventMapOf<SpeechSynthesis>>()
+            .toEqualTypeOf<SpeechSynthesisEventMap>();
+    });
+
+    it("should resolve MathMLElement events", () => {
+        expectTypeOf<EventMapOf<MathMLElement>>()
+            .toEqualTypeOf<MathMLElementEventMap>();
+    });
+
+    it("should resolve IDBOpenDBRequest events", () => {
+        expectTypeOf<EventMapOf<IDBOpenDBRequest>>()
+            .toEqualTypeOf<IDBOpenDBRequestEventMap>();
+    });
+
+    it("should resolve IDBDatabase events", () => {
+        expectTypeOf<EventMapOf<IDBDatabase>>()
+            .toEqualTypeOf<IDBDatabaseEventMap>();
+    });
+
+    it("should resolve IDBTransaction events", () => {
+        expectTypeOf<EventMapOf<IDBTransaction>>()
+            .toEqualTypeOf<IDBTransactionEventMap>();
+    });
+
+    it("should resolve IDBRequest events", () => {
+        expectTypeOf<EventMapOf<IDBRequest>>()
+            .toEqualTypeOf<IDBRequestEventMap>();
+    });
+
+    it("should resolve XMLHttpRequest events", () => {
+        expectTypeOf<EventMapOf<XMLHttpRequest>>()
+            .toEqualTypeOf<XMLHttpRequestEventMap>();
+    });
+
+    it("should resolve XMLHttpRequestEventTarget events", () => {
+        expectTypeOf<EventMapOf<XMLHttpRequestEventTarget>>()
+            .toEqualTypeOf<XMLHttpRequestEventTargetEventMap>();
+    });
+
+    it("should resolve FileReader events", () => {
+        expectTypeOf<EventMapOf<FileReader>>()
+            .toEqualTypeOf<FileReaderEventMap>();
+    });
+
+    it("should resolve MediaQueryList events", () => {
+        expectTypeOf<EventMapOf<MediaQueryList>>()
+            .toEqualTypeOf<MediaQueryListEventMap>();
+    });
+
+    it("should resolve EventSource events", () => {
+        expectTypeOf<EventMapOf<EventSource>>()
+            .toEqualTypeOf<EventSourceEventMap>();
+    });
+
+    it("should resolve PermissionStatus events", () => {
+        expectTypeOf<EventMapOf<PermissionStatus>>()
+            .toEqualTypeOf<PermissionStatusEventMap>();
+    });
+
+    it("should resolve Animation events", () => {
+        expectTypeOf<EventMapOf<Animation>>()
+            .toEqualTypeOf<AnimationEventMap>();
+    });
+
+    it("should resolve MIDIAccess events", () => {
+        expectTypeOf<EventMapOf<MIDIAccess>>()
+            .toEqualTypeOf<MIDIAccessEventMap>();
+    });
+
+    it("should resolve MIDIInput events", () => {
+        expectTypeOf<EventMapOf<MIDIInput>>()
+            .toEqualTypeOf<MIDIInputEventMap>();
+    });
+
+    it("should resolve MIDIPort events", () => {
+        expectTypeOf<EventMapOf<MIDIPort>>()
+            .toEqualTypeOf<MIDIPortEventMap>();
+    });
+
+    it("should resolve SourceBufferList events", () => {
+        expectTypeOf<EventMapOf<SourceBufferList>>()
+            .toEqualTypeOf<SourceBufferListEventMap>();
+    });
+
+    it("should resolve SourceBuffer events", () => {
+        expectTypeOf<EventMapOf<SourceBuffer>>()
+            .toEqualTypeOf<SourceBufferEventMap>();
+    });
+
+    it("should resolve AbortSignal events", () => {
+        expectTypeOf<EventMapOf<AbortSignal>>()
+            .toEqualTypeOf<AbortSignalEventMap>();
+    });
+
+    it("should resolve OffscreenCanvas events", () => {
+        expectTypeOf<EventMapOf<OffscreenCanvas>>()
+            .toEqualTypeOf<OffscreenCanvasEventMap>();
+    });
+
+    it("should resolve Element events", () => {
+        expectTypeOf<EventMapOf<Element>>()
+            .toEqualTypeOf<ElementEventMap>();
+    });
+
+    it("should resolve GlobalEventHandlers events", () => {
+        expectTypeOf<EventMapOf<GlobalEventHandlers>>()
+            .toEqualTypeOf<GlobalEventHandlersEventMap>();
+    });
+
+    it("should resolve WindowEventHandlers events", () => {
+        expectTypeOf<EventMapOf<WindowEventHandlers>>()
+            .toEqualTypeOf<WindowEventHandlersEventMap>();
+    });
+
+    it("should resolve AbstractWorker events", () => {
+        expectTypeOf<EventMapOf<AbstractWorker>>()
+            .toEqualTypeOf<AbstractWorkerEventMap>();
+    });
+
+    it("should fall back to never for unsupported objects", () => {
+        expectTypeOf<EventMapOf<{}>>()
+            .toBeNever();
+    });
+});
+
+describe("EventFunc", () => {
+    it("should use the correct event type", () => {
+        expectTypeOf<EventFunc<HTMLButtonElement>>()
+            .parameter(0)
+            .toEqualTypeOf<MouseEvent | Event>();
+    });
+
+    it("should narrow events using the event key", () => {
+        expectTypeOf<EventFunc<HTMLButtonElement, "click">>()
+            .parameter(0)
+            .toEqualTypeOf<MouseEvent>();
+    });
+
+    it("should use the correct this type", () => {
+        expectTypeOf<EventFunc<HTMLButtonElement, "click">>()
+            .thisParameter
+            .toEqualTypeOf<HTMLButtonElement>();
+    });
+
+    it("should return void", () => {
+        expectTypeOf<EventFunc<HTMLButtonElement, "click">>()
+            .returns
+            .toBeVoid();
+    });
+});
+
+describe("SVGTag", () => {
+    it("should accept valid SVG tags", () => {
+        expectTypeOf<"svg">().toExtend<SVGTag>();
+        expectTypeOf<"path">().toExtend<SVGTag>();
+    });
+
+    it("should reject invalid SVG tags", () => {
+        expectTypeOf<"invalid">().not.toExtend<SVGTag>();
+    });
+});
+
+describe("MathMLTag", () => {
+    it("should accept valid MathML tags", () => {
+        expectTypeOf<"math">().toExtend<MathMLTag>();
+        expectTypeOf<"mi">().toExtend<MathMLTag>();
+    });
+
+    it("should reject invalid MathML tags", () => {
+        expectTypeOf<"invalid">().not.toExtend<MathMLTag>();
+    });
+});
+
+describe("HTMLElementOf", () => {
+    it("should resolve known HTML tags", () => {
+        expectTypeOf<El.HTMLEl<"div">>().toEqualTypeOf<HTMLDivElement>();
+        expectTypeOf<El.HTMLEl<"input">>().toEqualTypeOf<HTMLInputElement>();
+        expectTypeOf<El.HTMLEl<"button">>().toEqualTypeOf<HTMLButtonElement>();
+    });
+
+    it("should fall back to HTMLElement for unknown tags", () => {
+        expectTypeOf<El.HTMLEl<"unknown">>().toEqualTypeOf<HTMLElement>();
+    });
+
+    it("should support generic strings", () => {
+        expectTypeOf<El.HTMLEl<string>>().toEqualTypeOf<HTMLElement>();
+    });
+
+    it("should distribute over unions", () => {
+        expectTypeOf<El.HTMLEl<"div" | "input">>()
+            .toEqualTypeOf<HTMLDivElement | HTMLInputElement>();
+    });
+});
+
+describe("SVGElementOf", () => {
+    it("should resolve known SVG tags", () => {
+        expectTypeOf<El.SVGEl<"svg">>().toEqualTypeOf<SVGSVGElement>();
+        expectTypeOf<El.SVGEl<"path">>().toEqualTypeOf<SVGPathElement>();
+        expectTypeOf<El.SVGEl<"circle">>().toEqualTypeOf<SVGCircleElement>();
+    });
+});
+
+describe("MathMLElementOf", () => {
+    it("should resolve known MathML tags", () => {
+        expectTypeOf<El.MathMLEl<"math">>().toEqualTypeOf<MathMLElement>();
+        expectTypeOf<El.MathMLEl<"mi">>().toEqualTypeOf<MathMLMiElement>();
+    });
+});
+
+describe("HTMLElementTagNameOf", () => {
+    it("should extract the correct HTML tag name", () => {
+        expectTypeOf<El.HTMLTag<HTMLDivElement>>().toEqualTypeOf<"div">();
+        expectTypeOf<El.HTMLTag<HTMLInputElement>>().toEqualTypeOf<"input">();
+        expectTypeOf<El.HTMLTag<HTMLButtonElement>>().toEqualTypeOf<"button">();
+    });
+
+    it("should support inherited element types", () => {
+        expectTypeOf<El.HTMLTag<HTMLElement>>()
+            .toExtend<keyof HTMLElementTagNameMap | keyof HTMLElementDeprecatedTagNameMap>();
+    });
+});
+
+describe("SVGElementTagNameOf", () => {
+    it("should extract the correct SVG tag name", () => {
+        expectTypeOf<El.SVGTag<SVGSVGElement>>().toEqualTypeOf<"svg">();
+        expectTypeOf<El.SVGTag<SVGPathElement>>().toEqualTypeOf<"path">();
+        expectTypeOf<El.SVGTag<SVGCircleElement>>().toEqualTypeOf<"circle">();
+    });
+
+    it("should support inherited element types", () => {
+        expectTypeOf<El.SVGTag<SVGElement>>()
+            .toEqualTypeOf<keyof SVGElementTagNameMap>();
+    });
+});
+
+describe("MathMLElementTagNameOf", () => {
+    it("should extract the correct MathML tag name", () => {
+        expectTypeOf<El.MathMLTag<MathMLElement>>()
+            .toEqualTypeOf<keyof MathMLElementTagNameMap>();
+    });
+});

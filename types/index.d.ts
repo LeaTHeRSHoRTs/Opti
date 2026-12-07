@@ -547,10 +547,10 @@ declare global {
          *     el.$$(".hidden", true).removeClass("hidden");
          *
          */
-        $$<K extends keyof HTMLElementTagNameMap>(selector: K): Arr<HTMLElementOf<K>>;
+        $$<K extends keyof HTMLElementTagNameMap>(selector: K): Arr<El.HTMLEl<K>>;
         /* eslint-disable jsdoc-js/require-jsdoc, jsdoc-js/require-tags, jsdoc-js/require-param, jsdoc-js/require-example, jsdoc-js/require-returns */
-        $$<K extends keyof SVGElementTagNameMap>(selector: K): Arr<HTMLElementOf<K>>;
-        $$<K extends keyof MathMLElementTagNameMap>(selector: K): Arr<MathMLElementOf<K>>;
+        $$<K extends keyof SVGElementTagNameMap>(selector: K): Arr<El.HTMLEl<K>>;
+        $$<K extends keyof MathMLElementTagNameMap>(selector: K): Arr<El.MathMLEl<K>>;
         /** @deprecated */
         $$<K extends keyof HTMLElementDeprecatedTagNameMap>(
             selector: K

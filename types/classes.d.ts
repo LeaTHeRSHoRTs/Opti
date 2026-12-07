@@ -37,9 +37,9 @@ interface FutureConstructor extends PromiseConstructor {
  * @since 1.0.0
  */
 interface RegistryManifest {
-    readonly HTML_TAGS: { [T in HTMLTag]: Class<HTMLElementOf<T>> };
-    readonly SVG_TAGS: { [T in SVGTag]: Class<SVGElementOf<T>> };
-    readonly MATHML_TAGS: { [T in MathMLTag]: Class<MathMLElementOf<T>> };
+    readonly HTML_TAGS: { [T in El.HTML]: Class<El.HTMLEl<T>> };
+    readonly SVG_TAGS: { [T in El.SVG]: Class<El.SVGEl<T>> };
+    readonly MATHML_TAGS: { [T in MathMLTag]: Class<El.MathMLEl<T>> };
 }
 
 /**
