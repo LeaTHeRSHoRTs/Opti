@@ -1,3 +1,5 @@
+import type {} from "../types/index.d.ts";
+
 if (typeof window === "undefined" || typeof document === "undefined")
     throw new Error("Opti requires a browser environment.");
 

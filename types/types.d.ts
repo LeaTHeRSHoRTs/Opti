@@ -10,7 +10,7 @@ type _ = unknown;
 type placeholder<T = _, U = _, V = _, W = _, X = _, Y = _, Z = _> = any;
 
 /**
- * Detects if the type T matches any
+ * Detects if the type T is any (not a subtype or supertype)
  *
  * @opti
  * @since 1.0.0
@@ -51,28 +51,12 @@ type int = number | bigint;
 type StringRecord<T> = Record<string, T>;
 
 /**
- * Extract all strings from type `T`
- *
- * @opti
- * @since 1.0.0
- */
-type Stringed<T> = Extract<T, string>;
-
-/**
  * Construct a type with a set of properties K of type T, all of which are optional
  *
  * @opti
  * @since 1.0.0
  */
 type PartialRecord<K extends Key, T> = Partial<Record<K, T>>;
-
-/**
- * Gets all the writable keys of an object
- *
- * @opti
- * @since 1.0.0
- */
-type WritableOnly<T> = Pick<T, Obj.Writable<T>>;
 
 /**
  * Filters an object `U` by type `T`
@@ -104,22 +88,22 @@ type Sized = { size: number } | { length: number };
  * @opti
  * @since 1.0.0
  */
-type Unboxed<T> = T extends readonly [infer First, ...infer Rest]
-    ? [Unboxed<First>, ...Unboxed<Rest>]
-    : T extends new (...args: unknown[]) => infer R
-        ? Unboxed<R>
-        : T extends StringConstructor
-            ? string
-            : T extends NumberConstructor
-                ? number
-                : T extends BooleanConstructor
-                    ? boolean
-                    : T extends SymbolConstructor
-                        ? symbol
+type Unboxed<T> = T extends StringConstructor
+    ? string
+    : T extends NumberConstructor
+        ? number
+        : T extends BooleanConstructor
+            ? boolean
+            : T extends SymbolConstructor
+                ? symbol
+                : T extends readonly [infer First, ...infer Rest]
+                    ? readonly [Unboxed<First>, ...Unboxed<Rest>]
+                    : T extends new (...args: unknown[]) => infer R
+                        ? Unboxed<R>
                         : T;
 
 /**
- * Used for widening type literals to their respective parent types
+ * Used for widening type literals to their respective parent types (shallow)
  *
  * @opti
  * @since 1.0.0
@@ -187,19 +171,19 @@ type TypeOf<T extends string> = T extends "string"
 type Empty<T> = T extends string
     ? T & ""
     : T extends number
-        ? T
+        ? T & 0
         : T extends boolean
             ? T & false
             : T extends null | undefined
                 ? T
-                : T extends unknown[]
+                : T extends readonly unknown[]
                     ? T & { length: 0 }
                     : T extends Map<infer K, unknown>
                         ? T & Map<K, never>
                         : T extends Set<unknown>
                             ? T & Set<never>
                             : T extends Record<Key, unknown>
-                                ? T & Record<Key, never>
+                                ? T & Record<never, never>
                                 : T;
 
 /* Elements */
@@ -665,12 +649,12 @@ declare namespace Class {
 }
 
 /**
- * The type-only `Boolean` namespace holds Boolean-related utility types
+ * The type-only `Bool` namespace holds Boolean-related utility types
  *
  * @opti
  * @since 1.0.0
  */
-declare namespace Boolean {
+declare namespace Bool {
     /**
      * Extracts all the falsy values from `T`
      *
