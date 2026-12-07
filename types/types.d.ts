@@ -91,16 +91,16 @@ type Sized = { size: number } | { length: number };
 type Unboxed<T> = T extends StringConstructor
     ? string
     : T extends NumberConstructor
-        ? number
-        : T extends BooleanConstructor
-            ? boolean
-            : T extends SymbolConstructor
-                ? symbol
-                : T extends readonly [infer First, ...infer Rest]
-                    ? readonly [Unboxed<First>, ...Unboxed<Rest>]
-                    : T extends new (...args: unknown[]) => infer R
-                        ? Unboxed<R>
-                        : T;
+    ? number
+    : T extends BooleanConstructor
+    ? boolean
+    : T extends SymbolConstructor
+    ? symbol
+    : T extends readonly [infer First, ...infer Rest]
+    ? readonly [Unboxed<First>, ...Unboxed<Rest>]
+    : T extends new (...args: unknown[]) => infer R
+    ? Unboxed<R>
+    : T;
 
 /**
  * Used for widening type literals to their respective parent types (shallow)
@@ -114,12 +114,12 @@ type Unboxed<T> = T extends StringConstructor
 type Widen<T> = T extends string
     ? string
     : T extends number
-        ? number
-        : T extends boolean
-            ? boolean
-            : T extends symbol
-                ? symbol
-                : T;
+    ? number
+    : T extends boolean
+    ? boolean
+    : T extends symbol
+    ? symbol
+    : T;
 
 /**
  * A union of the primitive js types, in string form
@@ -147,20 +147,20 @@ type Primitive =
 type TypeOf<T extends string> = T extends "string"
     ? string
     : T extends "number"
-        ? number
-        : T extends "bigint"
-            ? bigint
-            : T extends "boolean"
-                ? boolean
-                : T extends "symbol"
-                    ? symbol
-                    : T extends "undefined"
-                        ? undefined
-                        : T extends "function"
-                            ? Func
-                            : T extends "object"
-                                ? object | null
-                                : never;
+    ? number
+    : T extends "bigint"
+    ? bigint
+    : T extends "boolean"
+    ? boolean
+    : T extends "symbol"
+    ? symbol
+    : T extends "undefined"
+    ? undefined
+    : T extends "function"
+    ? Func
+    : T extends "object"
+    ? object | null
+    : never;
 
 /**
  * Computes the empty version of `T`
@@ -171,20 +171,20 @@ type TypeOf<T extends string> = T extends "string"
 type Empty<T> = T extends string
     ? T & ""
     : T extends number
-        ? T & 0
-        : T extends boolean
-            ? T & false
-            : T extends null | undefined
-                ? T
-                : T extends readonly unknown[]
-                    ? T & { length: 0 }
-                    : T extends Map<infer K, unknown>
-                        ? T & Map<K, never>
-                        : T extends Set<unknown>
-                            ? T & Set<never>
-                            : T extends Record<Key, unknown>
-                                ? T & Record<never, never>
-                                : T;
+    ? T & 0
+    : T extends boolean
+    ? T & false
+    : T extends null | undefined
+    ? T
+    : T extends readonly unknown[]
+    ? T & { length: 0 }
+    : T extends Map<infer K, unknown>
+    ? T & Map<K, never>
+    : T extends Set<unknown>
+    ? T & Set<never>
+    : T extends Record<Key, unknown>
+    ? T & Record<never, never>
+    : T;
 
 /* Events */
 
@@ -375,15 +375,18 @@ namespace El {
      * @since 1.0.0
      */
     type HTMLTag<T extends HTMLElement> = {
-        [
-        K in keyof HTMLElementTagNameMap | keyof HTMLElementDeprecatedTagNameMap
-        ]: K extends keyof HTMLElementTagNameMap
-            ? HTMLElementTagNameMap[K] extends T
-                ? K
+        [K in keyof HTMLElementTagNameMap | keyof HTMLElementDeprecatedTagNameMap]:
+        K extends keyof HTMLElementTagNameMap
+            ? [T] extends [HTMLElementTagNameMap[K]]
+                ? HTMLElementTagNameMap[K] extends T
+                    ? K
+                    : never
                 : never
             : K extends keyof HTMLElementDeprecatedTagNameMap
-                ? HTMLElementDeprecatedTagNameMap[K] extends T
-                    ? K
+                ? [T] extends [HTMLElementDeprecatedTagNameMap[K]]
+                    ? HTMLElementDeprecatedTagNameMap[K] extends T
+                        ? K
+                        : never
                     : never
                 : never;
     }[keyof HTMLElementTagNameMap | keyof HTMLElementDeprecatedTagNameMap];
@@ -600,10 +603,10 @@ declare namespace Class {
      */
     type InstanceMethods<T extends Class> =
         T extends Class<infer I, _[], boolean>
-            ? {
-                [K in keyof I]: I[K] extends Func ? K : never;
-            }[keyof I]
-            : never;
+        ? {
+            [K in keyof I]: I[K] extends Func ? K : never;
+        }[keyof I]
+        : never;
 
     /**
      * Collects all the instance fields of a class
@@ -613,11 +616,11 @@ declare namespace Class {
      */
     type InstanceFields<T extends Class> =
         T extends Class<infer I, _[], boolean>
-            ? {
-                [K in keyof I]: I[K] extends Func ? never : K;
-            }[keyof I] &
-                  (string | symbol)
-            : never;
+        ? {
+            [K in keyof I]: I[K] extends Func ? never : K;
+        }[keyof I] &
+        (string | symbol)
+        : never;
 
     /**
      * Collects all the instance properties of a class
@@ -698,8 +701,8 @@ declare namespace Bool {
 type Tuple<T, L extends number, R extends unknown[] = []> = R["length"] extends L
     ? R
     : R["length"] extends 40 // Limited because TS cannot handle high type instantiation
-        ? T[]
-        : Tuple<T, L, [T, ...R]>;
+    ? T[]
+    : Tuple<T, L, [T, ...R]>;
 
 /**
  * The type-only `Num` namespace holds Number-related utility types
@@ -766,7 +769,7 @@ declare namespace Arr {
      * @since 1.0.0
      */
     type Flatten<T extends readonly unknown[]> = T extends readonly (infer U extends
-    readonly unknown[])[]
+        readonly unknown[])[]
         ? Arr.Flatten<U>
         : T;
 
@@ -797,10 +800,10 @@ declare namespace Arr {
     type SortMode<T> = T extends string
         ? "alpha" | "alpha-reverse"
         : T extends number
-            ? "increasing" | "decreasing"
-            : T extends Date
-                ? "earlier" | "later"
-                : never;
+        ? "increasing" | "decreasing"
+        : T extends Date
+        ? "earlier" | "later"
+        : never;
 
     /**
      * Converts an array to null or a non-empty array at type level
@@ -811,8 +814,8 @@ declare namespace Arr {
     type Safe<T extends readonly unknown[]> = T extends readonly []
         ? null
         : T extends readonly [unknown, ...unknown[]]
-            ? Arr.Present<T[number]>
-            : Arr<T[number]>;
+        ? Arr.Present<T[number]>
+        : Arr<T[number]>;
 }
 
 /**
@@ -840,10 +843,10 @@ declare namespace Obj {
      */
     type Getters<T> = {
         [K in keyof T]-?: T[K] extends Func
-            ? never
-            : { -readonly [P in K]: T[K] } extends { [P in K]: T[K] }
-                ? K
-                : never;
+        ? never
+        : { -readonly [P in K]: T[K] } extends { [P in K]: T[K] }
+        ? K
+        : never;
     }[keyof T];
 
     /**
@@ -854,10 +857,10 @@ declare namespace Obj {
      */
     type Setters<T> = {
         [K in keyof T]-?: T[K] extends Func
-            ? never
-            : { -readonly [P in K]: T[K] } extends { [P in K]: T[P] }
-                ? K
-                : never;
+        ? never
+        : { -readonly [P in K]: T[K] } extends { [P in K]: T[P] }
+        ? K
+        : never;
     }[keyof T];
 
     /**

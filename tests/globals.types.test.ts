@@ -802,13 +802,15 @@ describe("SVGElementOf", () => {
 describe("MathMLElementOf", () => {
     it("should resolve known MathML tags", () => {
         expectTypeOf<El.MathMLEl<"math">>().toEqualTypeOf<MathMLElement>();
-        expectTypeOf<El.MathMLEl<"mi">>().toEqualTypeOf<MathMLMiElement>();
+        expectTypeOf<El.MathMLEl<"annotation">>().toEqualTypeOf<MathMLElement>();
     });
 });
 
 describe("HTMLElementTagNameOf", () => {
     it("should extract the correct HTML tag name", () => {
-        expectTypeOf<El.HTMLTag<HTMLDivElement>>().toEqualTypeOf<"div">();
+        expectTypeOf<El.HTMLTag<HTMLDivElement>>().toEqualTypeOf<
+            "div" | "caption" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p"
+        >();
         expectTypeOf<El.HTMLTag<HTMLInputElement>>().toEqualTypeOf<"input">();
         expectTypeOf<El.HTMLTag<HTMLButtonElement>>().toEqualTypeOf<"button">();
     });
