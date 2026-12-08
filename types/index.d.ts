@@ -27,80 +27,13 @@ declare global {
      * @param thisArg The value used for the `this` context of the function
      * @returns The value returned from the `iife` function
      * @example
-     *     f(() => console.log("I run when the file loads!"));
+     *     fe(() => console.log("I run when the file loads!"));
      *
-     *     const res = f(() => "I go into the res variable!");
-     *     const otherRes = f((r) => r.insert(1, " don't"), res); // I don't go into the res variable!
-     *
-     */
-    function f<T, R, P extends unknown[]>(iife: Func<T, P, R>, args?: P, thisArg?: T): R;
-
-    // eslint-disable-next-line jsdoc/require-returns
-    /**
-     * Asserts whether `condition` is true or not and throws an {@linkcode AssertionError} if it
-     * fails
-     *
-     * @opti
-     * @since 1.0.0
-     * @param condition The condition to test
-     * @param reason The reason that this conditional failed
-     * @throws {AssertionError} Throws if the assertion fails
-     * @example
-     *     ```ts
-     *     let mayVar = 32;
-     *     if (Math.random() > 0.5) {
-     *         myVar = 33;
-     *     }
-     *
-     *     assert(myVar === 33); // From now on, intellisense thinks that myVar: 33
-     *     console.log(myVar); // Will not log if myVar is 32 before the assertion
-     *     ```
+     *     const res = fe(() => "I go into the res variable!");
+     *     const otherRes = fe((r) => r.insert(1, " don't"), res); // I don't go into the res variable!
      *
      */
-    function assert(condition: boolean, reason?: string): asserts condition;
-
-    /**
-     * Checks whether the value given is empty, `null`, or `undefined`
-     *
-     * @opti
-     * @since 1.0.0
-     * @param val The value to check
-     * @returns A boolean value that represents whether the value is empty or not
-     * @see {@linkcode notEmpty} inverse of `isEmpty`
-     * @example
-     *     ```ts
-     *     isEmpty(""); // true
-     *     isEmpty("Hello"); // false
-     *     isEmpty(NaN); // true
-     *     isEmpty(0); // false
-     *     isEmpty({}); // true
-     *     isEmpty([]); // true
-     *     isEmpty([1, 2]); // false
-     *     ```
-     *
-     */
-    function isEmpty<T>(val: T): val is Empty<T>;
-
-    /**
-     * Waits the specified number of ms before returning control to the `then` block, or the main
-     * program when using `async` blocks with `await`
-     *
-     * @opti
-     * @since 1.0.0
-     * @param ms The amount of milliseconds to wait
-     * @returns A {@linkcode Future} that resolves to `void` after the timeout specified by `ms`
-     * @throws {RangeError} When the `ms` parameter is 0 or less
-     * @example
-     *     ```ts
-     *     console.log("I log when the program runs!");
-     *
-     *     await sleep(500);
-     *
-     *     console.log("I wait 5 seconds before executing!");
-     *     ```
-     *
-     */
-    function sleep(ms: number): Future<void>;
+    function fe<T, R, P extends unknown[]>(iife: Func<T, P, R>, args?: P, thisArg?: T): R;
 
     /**
      * Creates a new type-safe enum full of `string: symbol` pairs. Values in an Enum must follow
@@ -181,15 +114,6 @@ declare global {
      * @extends Error
      */
     var NotImplementedError: ErrorClass;
-
-    /**
-     * Error for assertion related errors
-     *
-     * @opti
-     * @since 1.0.0
-     * @extends Error
-     */
-    var AssertionError: AssertionErrorClass;
 
     /**
      * Error thrown when cloning of objects is invalid

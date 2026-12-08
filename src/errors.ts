@@ -22,14 +22,6 @@ function error(Base: ErrorClass = Error): ErrorClass {
     };
 }
 
-export class AssertionError extends Error {
-    constructor(message?: string) {
-        super("Assertion failed" + (message ? `: ${message}` : ""));
-    }
-
-    name = "AssertionError";
-}
-
 export class ParameterError<T extends Class<Error> | null> extends Error {
     readonly error: T;
 

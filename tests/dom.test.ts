@@ -891,24 +891,24 @@ describe("NodeList.addClass, NodeList.removeClass, NodeList.toggleClass", () => 
 
     it("should add the class to each element", () => {
         nodeList.addClass("new-class");
-        expect(nodeList[0]?.classList.contains("new-class")).toBeTruthy();
-        expect(nodeList[1]?.classList.contains("new-class")).toBeTruthy();
+        expect(nodeList[0]?.classList.contains("new-class")).toBe(true);
+        expect(nodeList[1]?.classList.contains("new-class")).toBe(true);
     });
 
     it("should remove the class from each element", () => {
         nodeList.removeClass("item");
-        expect(nodeList[0]?.classList.contains("item")).toBeFalsy();
-        expect(nodeList[1]?.classList.contains("item")).toBeFalsy();
+        expect(nodeList[0]?.classList.contains("item")).toBe(false);
+        expect(nodeList[1]?.classList.contains("item")).toBe(false);
     });
 
     it("should toggle the class of each element", () => {
         nodeList.toggleClass("item");
-        expect(nodeList[0]?.classList.contains("item")).toBeTruthy();
-        expect(nodeList[1]?.classList.contains("item")).toBeTruthy();
+        expect(nodeList[0]?.classList.contains("item")).toBe(false);
+        expect(nodeList[1]?.classList.contains("item")).toBe(false);
 
         nodeList.toggleClass("item");
-        expect(nodeList[0]?.classList.contains("item")).toBeFalsy();
-        expect(nodeList[1]?.classList.contains("item")).toBeFalsy();
+        expect(nodeList[0]?.classList.contains("item")).toBe(true);
+        expect(nodeList[1]?.classList.contains("item")).toBe(true);
     });
 });
 

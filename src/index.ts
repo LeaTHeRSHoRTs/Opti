@@ -44,7 +44,6 @@ weak(Array.prototype, 'asArr', Arrays.asArr);
 weak(globalThis, 'RuntimeError', Errors.RuntimeError);
 weak(globalThis, 'CloneError', Errors.CloneError);
 weak(globalThis, 'NotImplementedError', Errors.NotImplementedError);
-weak(globalThis, 'AssertionError', Errors.AssertionError);
 weak(globalThis, 'ZeroError', Errors.ZeroError);
 weak(globalThis, 'MalformedError', Errors.MalformedError);
 weak(globalThis, 'ParameterError', Errors.ParameterError);
@@ -64,12 +63,9 @@ weak(globalThis, 'placeholder', new Proxy(function () { }, {
 }));
 
 // f(...)
-weak(globalThis, 'f', <T, P extends unknown[], R>(iife: Func<T, P, R>, args?: P, thisArg?: T): R => iife.apply(thisArg as T, (args || []) as P));
-weak(globalThis, 'assert', Globals.assert);
-weak(globalThis, 'sleep', Globals.sleep);
+weak(globalThis, 'fe', <T, P extends unknown[], R>(iife: Func<T, P, R>, args?: P, thisArg?: T): R => iife.apply(thisArg as T, (args || []) as P));
 weak(globalThis, 'Enum', Globals.Enum);
 weak(globalThis, 'Tuple', Globals.Tuple);
-weak(globalThis, 'isEmpty', Globals.isEmpty);
 
 [HTMLDocument, Document].forEach((el) => weak(el.prototype, 'ready', Dom.ready));
 [HTMLDocument, Document].forEach((el) => weak(el.prototype, 'leaving', Dom.leaving));

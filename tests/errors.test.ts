@@ -100,9 +100,9 @@ describe("ParameterError", () => {
         const error2 = new ParameterError(TypeError, "Test error");
         const error3 = new ParameterError(SyntaxError, "Test error");
 
-        expect(error.message).toContain("ParameterError(RangeError)");
-        expect(error2.message).toContain("ParameterError(TypeError)");
-        expect(error3.message).toContain("ParameterError(SyntaxError)");
+        expect(error.name).toBe("ParameterError(RangeError)");
+        expect(error2.name).toBe("ParameterError(TypeError)");
+        expect(error3.name).toBe("ParameterError(SyntaxError)");
 
         expect(error.message).toContain("Test error");
         expect(error2.message).toContain("Test error");

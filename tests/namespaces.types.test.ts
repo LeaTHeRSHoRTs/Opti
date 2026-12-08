@@ -11,7 +11,7 @@ abstract class TestAbstractClass {
     abstract execute(): void;
 }
 
-describe("Class", () => {
+describe("Class<I, P, A>", () => {
     it("should represent constructable classes", () => {
         expectTypeOf<Class<TestClass, []>>()
             .toMatchTypeOf<new () => TestClass>();
@@ -28,21 +28,21 @@ describe("Class", () => {
     });
 });
 
-describe("Class.Instance", () => {
+describe("Class.Instance<T>", () => {
     it("should extract the instance type", () => {
         expectTypeOf<Class.Instance<typeof TestClass>>()
             .toEqualTypeOf<TestClass>();
     });
 });
 
-describe("Class.Prototype", () => {
+describe("Class.Prototype<T>", () => {
     it("should represent a class with a prototype", () => {
         expectTypeOf<typeof TestClass>()
             .toMatchTypeOf<Class.Prototype>();
     });
 });
 
-describe("Class.Constructor", () => {
+describe("Class.Constructor<T>", () => {
     it("should extract a constructor function", () => {
         expectTypeOf<Class.Constructor<typeof TestClass>>()
             .toEqualTypeOf<() => TestClass>();
@@ -58,42 +58,42 @@ describe("Class.Constructor", () => {
     });
 });
 
-describe("Class.InstanceMethods", () => {
+describe("Class.InstanceMethods<T>", () => {
     it("should extract instance methods", () => {
         expectTypeOf<Class.InstanceMethods<typeof TestClass>>()
             .toEqualTypeOf<"method">();
     });
 });
 
-describe("Class.InstanceFields", () => {
+describe("Class.InstanceFields<T>", () => {
     it("should extract instance fields", () => {
         expectTypeOf<Class.InstanceFields<typeof TestClass>>()
             .toEqualTypeOf<"field">();
     });
 });
 
-describe("Class.InstanceProps", () => {
+describe("Class.InstanceProps<T>", () => {
     it("should extract all instance properties", () => {
         expectTypeOf<Class.InstanceProps<typeof TestClass>>()
             .toEqualTypeOf<"field" | "method">();
     });
 });
 
-describe("Class.StaticMethods", () => {
+describe("Class.StaticMethods<T>", () => {
     it("should extract static methods", () => {
         expectTypeOf<Class.StaticMethods<typeof TestClass>>()
             .toEqualTypeOf<"staticMethod">();
     });
 });
 
-describe("Class.StaticFields", () => {
+describe("Class.StaticFields<T>", () => {
     it("should extract static fields", () => {
         expectTypeOf<Class.StaticFields<typeof TestClass>>()
             .toEqualTypeOf<"staticField">();
     });
 });
 
-describe("Class.StaticProps", () => {
+describe("Class.StaticProps<T>", () => {
     it("should extract all static properties", () => {
         expectTypeOf<Class.StaticProps<typeof TestClass>>()
             .toEqualTypeOf<"prototype" | "staticField" | "staticMethod">();
@@ -101,7 +101,7 @@ describe("Class.StaticProps", () => {
 });
 
 /* Func */
-describe("Func", () => {
+describe("Func<T, A, R>", () => {
     it("should support default generic parameters", () => {
         expectTypeOf<Func>().toBeFunction();
     });
@@ -115,22 +115,22 @@ describe("Func", () => {
     });
 });
 
-describe("Func.Async", () => {
+describe("Func.Async<T, A, R>", () => {
     it("should return a Promise or PromiseLike", () => {
         expectTypeOf<Func.Async<void, [string], number>>()
             .returns.toEqualTypeOf<Promise<number> | PromiseLike<number>>();
     });
 });
 
-describe("Func.Arguments", () => {
+describe("Func.Args<T>", () => {
     it("should extract function arguments", () => {
-        type Test = Func.Arguments<(name: string, age: number) => void>;
+        type Test = Func.Args<(name: string, age: number) => void>;
 
         expectTypeOf<Test>().toEqualTypeOf<[name: string, age: number]>();
     });
 });
 
-describe("Func.Ret", () => {
+describe("Func.Ret<T>", () => {
     it("should extract the return type", () => {
         expectTypeOf<Func.Ret<() => string>>().toBeString();
         expectTypeOf<Func.Ret<() => number>>().toBeNumber();
@@ -138,7 +138,7 @@ describe("Func.Ret", () => {
     });
 });
 
-describe("Func.This", () => {
+describe("Func.This<T>", () => {
     it("should extract the this parameter", () => {
         type Test = Func.This<(this: HTMLElement, e: Event) => void>;
 
@@ -150,7 +150,7 @@ describe("Func.This", () => {
     });
 });
 
-describe("Func.Predicate", () => {
+describe("Func.Predicate<T>", () => {
     it("should accept one argument and return boolean", () => {
         expectTypeOf<Func.Predicate<string>>()
             .parameters.toEqualTypeOf<[string]>();
@@ -159,7 +159,7 @@ describe("Func.Predicate", () => {
     });
 });
 
-describe("Func.Consumer", () => {
+describe("Func.Consumer<T>", () => {
     it("should accept one argument and return void", () => {
         expectTypeOf<Func.Consumer<string>>()
             .parameters.toEqualTypeOf<[string]>();
@@ -168,7 +168,7 @@ describe("Func.Consumer", () => {
     });
 });
 
-describe("Func.Supplier", () => {
+describe("Func.Supplier<T>", () => {
     it("should accept no arguments and return its specified type", () => {
         expectTypeOf<Func.Supplier<string>>()
             .parameters.toEqualTypeOf<[]>();
@@ -177,7 +177,7 @@ describe("Func.Supplier", () => {
     });
 });
 
-describe("Func.UnaryOperator", () => {
+describe("Func.UnaryOperator<T>", () => {
     it("should accept and return the same type", () => {
         expectTypeOf<Func.UnaryOperator<number>>()
             .parameters.toEqualTypeOf<[number]>();
@@ -186,7 +186,7 @@ describe("Func.UnaryOperator", () => {
     });
 });
 
-describe("Func.BinaryOperator", () => {
+describe("Func.BinaryOperator<T>", () => {
     it("should accept two arguments of the same type", () => {
         expectTypeOf<Func.BinaryOperator<number>>()
             .parameters.toEqualTypeOf<[number, number]>();
@@ -195,35 +195,35 @@ describe("Func.BinaryOperator", () => {
     });
 });
 
-describe("Func.AsyncConsumer", () => {
+describe("Func.AsyncConsumer<T>", () => {
     it("should return a Promise or PromiseLike of void", () => {
         expectTypeOf<Func.AsyncConsumer<string>>()
             .returns.toEqualTypeOf<Promise<void> | PromiseLike<void>>();
     });
 });
 
-describe("Func.AsyncSupplier", () => {
+describe("Func.AsyncSupplier<T>", () => {
     it("should return a Promise or PromiseLike of its specified type", () => {
         expectTypeOf<Func.AsyncSupplier<number>>()
             .returns.toEqualTypeOf<Promise<number> | PromiseLike<number>>();
     });
 });
 
-describe("Func.AsyncPredicate", () => {
+describe("Func.AsyncPredicate<T>", () => {
     it("should return a Promise or PromiseLike of boolean", () => {
         expectTypeOf<Func.AsyncPredicate<string>>()
             .returns.toEqualTypeOf<Promise<boolean> | PromiseLike<boolean>>();
     });
 });
 
-describe("Func.AsyncUnaryOperator", () => {
+describe("Func.AsyncUnaryOperator<T>", () => {
     it("should return a Promise or PromiseLike of its argument type", () => {
         expectTypeOf<Func.AsyncUnaryOperator<number>>()
             .returns.toEqualTypeOf<Promise<number> | PromiseLike<number>>();
     });
 });
 
-describe("Func.AsyncBinaryOperator", () => {
+describe("Func.AsyncBinaryOperator<T>", () => {
     it("should return a Promise or PromiseLike of its argument type", () => {
         expectTypeOf<Func.AsyncBinaryOperator<number>>()
             .parameters.toEqualTypeOf<[number, number]>();
@@ -242,7 +242,7 @@ type ObjTest = {
     readonlyMethod: () => void;
 };
 
-describe("Obj.Properties", () => {
+describe("Obj.Properties<T>", () => {
     it("should extract non-function properties", () => {
         expectTypeOf<Obj.Properties<ObjTest>>()
             .toEqualTypeOf<"name" | "age" | "id">();
@@ -253,7 +253,7 @@ describe("Obj.Properties", () => {
     });
 });
 
-describe("Obj.Getters", () => {
+describe("Obj.Getters<T>", () => {<T>
     it("should extract readonly properties", () => {
         expectTypeOf<Obj.Getters<ObjTest>>()
             .toEqualTypeOf<"id">();
@@ -265,7 +265,7 @@ describe("Obj.Getters", () => {
     });
 });
 
-describe("Obj.Setters", () => {
+describe("Obj.Setters<T>", () => {
     it("should extract writable properties", () => {
         expectTypeOf<Obj.Setters<ObjTest>>()
             .toEqualTypeOf<"name" | "age">();
@@ -277,7 +277,7 @@ describe("Obj.Setters", () => {
     });
 });
 
-describe("Obj.Writable", () => {
+describe("Obj.Writable<T>", () => {
     it("should extract writable properties", () => {
         expectTypeOf<Obj.Writable<ObjTest>>()
             .toEqualTypeOf<"name" | "age">();
@@ -289,7 +289,7 @@ describe("Obj.Writable", () => {
     });
 });
 
-describe("Obj.Accessor", () => {
+describe("Obj.Accessor<T>", () => {
     it("should extract getters and setters", () => {
         expectTypeOf<Obj.Accessor<ObjTest>>()
             .toEqualTypeOf<"name" | "age" | "id">();
@@ -301,7 +301,7 @@ describe("Obj.Accessor", () => {
 });
 
 /* Bool */
-describe("Bool.Falsy", () => {
+describe("Bool.Falsy<T>", () => {
     it("should extract falsy values", () => {
         expectTypeOf<Bool.Falsy<true | false>>().toEqualTypeOf<false>();
 
@@ -323,7 +323,7 @@ describe("Bool.Falsy", () => {
     });
 });
 
-describe("Bool.Truthy", () => {
+describe("Bool.Truthy<T>", () => {
     it("should extract truthy values", () => {
         expectTypeOf<Bool.Truthy<true | false>>().toEqualTypeOf<true>();
 
@@ -349,7 +349,7 @@ describe("Bool.Truthy", () => {
 });
 
 /* Tuple */
-describe("Tuple", () => {
+describe("Tuple<T, L>", () => {
     it("should create a tuple of the specified length", () => {
         expectTypeOf<Tuple<string, 3>>()
             .toEqualTypeOf<[string, string, string]>();
@@ -377,7 +377,7 @@ describe("Tuple", () => {
 });
 
 /* Num */
-describe("Num.Increment", () => {
+describe("Num.Increment<T>", () => {
     it("should increment numeric literals", () => {
         expectTypeOf<Num.Increment<0>>().toEqualTypeOf<1>();
         expectTypeOf<Num.Increment<1>>().toEqualTypeOf<2>();
@@ -389,7 +389,7 @@ describe("Num.Increment", () => {
     });
 });
 
-describe("Num.Decrement", () => {
+describe("Num.Decrement<T>", () => {
     it("should decrement numeric literals", () => {
         expectTypeOf<Num.Decrement<1>>().toEqualTypeOf<0>();
         expectTypeOf<Num.Decrement<2>>().toEqualTypeOf<1>();
@@ -419,7 +419,7 @@ describe("Str.Case", () => {
 });
 
 /* Arr */
-describe("Arr", () => {
+describe("Arr<T>", () => {
     it("should accept non-empty arrays", () => {
         expectTypeOf<Arr<string>>()
             .toMatchTypeOf<[string, ...string[]] | null>();
@@ -434,7 +434,7 @@ describe("Arr", () => {
     });
 });
 
-describe("Arr.Flatten", () => {
+describe("Arr.Flatten<T>", () => {
     it("should flatten nested arrays", () => {
         expectTypeOf<Arr.Flatten<string[][]>>().toEqualTypeOf<string[]>();
 
@@ -456,7 +456,7 @@ describe("Arr.Flatten", () => {
     });
 });
 
-describe("Arr.Present", () => {
+describe("Arr.Present<T>", () => {
     it("should require at least one element", () => {
         expectTypeOf<Arr.Present<string>>()
             .toEqualTypeOf<[string, ...string[]]>();
@@ -477,7 +477,7 @@ describe("Arr.Present", () => {
     });
 });
 
-describe("Arr.Min", () => {
+describe("Arr.Min<T, L>", () => {
     it("should require the specified minimum length", () => {
         expectTypeOf<Arr.Min<string, 2>>()
             .toEqualTypeOf<[string, string, ...string[]]>();
@@ -497,7 +497,7 @@ describe("Arr.Min", () => {
     });
 });
 
-describe("Arr.SortMode", () => {
+describe("Arr.SortMode<T>", () => {
     it("should provide string sorting modes", () => {
         expectTypeOf<"alpha">().toExtend<Arr.SortMode<string>>();
         expectTypeOf<"alpha-reverse">().toExtend<Arr.SortMode<string>>();
@@ -524,7 +524,7 @@ describe("Arr.SortMode", () => {
     });
 });
 
-describe("Arr.Safe", () => {
+describe("Arr.Safe<T>", () => {
     it("should convert empty tuples to null", () => {
         expectTypeOf<Arr.Safe<[]>>().toBeNull();
     });

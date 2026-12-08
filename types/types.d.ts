@@ -423,7 +423,7 @@ namespace El {
 type Func<T = any, A extends _[] = any[], R = any> = (this: T, ...args: A) => R;
 
 /**
- * The type-only `Func` namespace holds Function-related utility types, such as `Func.Arguments`,
+ * The type-only `Func` namespace holds Function-related utility types, such as `Func.Args`,
  * `Func.Ret`, and `Func.This`
  *
  * @opti

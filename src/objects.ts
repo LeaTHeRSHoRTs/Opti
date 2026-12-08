@@ -75,7 +75,7 @@ export function memo<T extends Func>(func: T): T {
         memoStore.set(func, cache);
     }
 
-    return function (this: Func.This<T>, ...rest: Func.Arguments<T>): Func.Ret<T> {
+    return function (this: Func.This<T>, ...rest: Func.Args<T>): Func.Ret<T> {
         const cacheKey = JSON.stringify(rest);
         const cachedResult = cache.get(cacheKey);
         if (cachedResult !== undefined) {
