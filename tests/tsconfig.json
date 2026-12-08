@@ -6,6 +6,6 @@
             "opti": ["../types/index.d.ts"]
         }
     },
-    "include": ["**/*.test.ts"],
+    "include": ["**/*.test.ts", "./helpers.ts"],
     "exclude": ["**/node_modules", "**/coverage"]
 }

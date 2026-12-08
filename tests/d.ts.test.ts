@@ -1,4 +1,3 @@
-import type { InterfaceDeclaration } from "ts-morph";
 import { Project, SyntaxKind } from "ts-morph";
 import declarationText from "../types/index.d.ts?raw";
 

@@ -1,4 +1,5 @@
 import "opti";
+import { expectParameterError } from "./helpers";
 
 describe("fe", () => {
     it("should immediately invoke a function", () => {
@@ -74,7 +75,7 @@ describe("Enum", () => {
         }
 
         expect(error).toBeDefined();
-        expect(error).toBeInstanceOf(SyntaxError);
+        expect(error).toEqual(expectParameterError(SyntaxError));
         expect(error?.message).toBe("Enum members may only be unique");
     });
 
@@ -91,7 +92,7 @@ describe("Enum", () => {
         }
 
         expect(error).toBeDefined();
-        expect(error).toBeInstanceOf(SyntaxError);
+        expect(error).toEqual(expectParameterError(SyntaxError));
         expect(error?.message).toBe(
             "Enum values must be defined and may only be the characters A-Z, a-z, 0-9, _ and $"
         );

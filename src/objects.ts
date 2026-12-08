@@ -43,25 +43,39 @@ export function debounce<T, A extends unknown[], R>(
     ms: number
 ): Func<T, A, Future<R>> {
     let timer: ReturnType<typeof setTimeout> | null = null;
-    let currentReject: ((err: Error) => void) | null = null;
+    let pending: Promise<R> | null = null;
+    let resolve: ((value: R) => void) | null = null;
+    let reject: ((reason: unknown) => void) | null = null;
 
     return function (this: T, ...rest: A): Future<R> {
-        // Immediately cancel previous pending call
-        if (currentReject) {
-            currentReject(new Error("Function was called again before this one could resolve"));
-            if (timer) {
-                clearTimeout(timer);
-            }
+        if (timer) {
+            clearTimeout(timer);
         }
 
-        return new Promise<R>((resolve, reject) => {
-            currentReject = reject;
-            timer = setTimeout(() => {
-                currentReject = null;
-                timer = null;
-                resolve(func.apply(this, rest));
-            }, ms);
-        });
+        if (!pending) {
+            pending = new Promise<R>((res, rej) => {
+                resolve = res;
+                reject = rej;
+            });
+        }
+
+        const args = rest;
+
+        timer = setTimeout(() => {
+            timer = null;
+
+            try {
+                resolve?.(func.apply(this, args));
+            } catch (error) {
+                reject?.(error);
+            }
+
+            pending = null;
+            resolve = null;
+            reject = null;
+        }, ms);
+
+        return pending;
     };
 }
 

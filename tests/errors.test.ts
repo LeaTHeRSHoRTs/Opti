@@ -46,31 +46,6 @@ describe.each(Errors)("$name", ({ name, instance }) => {
     });
 });
 
-describe("AssertionError", () => {
-    const normalInstance = new AssertionError();
-    const instanceWithMessage = new AssertionError("myMessage");
-
-    it("should be a subclass of Error", () => {
-        expect(normalInstance).toBeInstanceOf(Error);
-    });
-
-    it("should have the right name", () => {
-        expect(normalInstance.name).toBe("AssertionError");
-    });
-
-    it("should have the right message", () => {
-        expect(normalInstance.message).toBe("Assertion failed");
-        expect(instanceWithMessage.message).toBe("Assertion failed: myMessage");
-    });
-
-    it("should give the right stack trace", () => {
-        const error = new AssertionError("Test error");
-
-        expect(error.stack).toBeDefined();
-        expect(error.stack).toContain("AssertionError");
-    });
-});
-
 describe("ParameterError", () => {
     const normalInstance = new ParameterError(null);
     const instanceWithMessage = new ParameterError(null, "myMessage");

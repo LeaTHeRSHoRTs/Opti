@@ -1,9 +1,5 @@
 import "opti";
-
-const rangeParameterError = expect.objectContaining({
-    name: "ParameterError(RangeError)",
-    error: RangeError
-});
+import { expectParameterError } from "./helpers";
 
 describe("Array.unique", () => {
     it("should filter out the non-unique values", () => {
@@ -62,13 +58,13 @@ describe("Array.chunk", () => {
         const result = arr.chunk(2);
         //@ts-expect-error
         expect(1 in result[0]).toBe(false);
-        expect(arr).toHaveLength(2);
-        expect(arr[0]).toHaveLength(2);
-        expect(arr[1]).toHaveLength(2);
+        expect(result).toHaveLength(2);
+        expect(result[0]).toHaveLength(2);
+        expect(result[1]).toHaveLength(2);
     });
 
     it.each([0, -1, -2, -Infinity])("should throw a RangeError for invalid chunk size %i", (size) =>
-        expect(() => [1, 2, 3].chunk(size)).toThrow(rangeParameterError)
+        expect(() => [1, 2, 3].chunk(size)).toThrow(expectParameterError(RangeError))
     );
 });
 
@@ -99,11 +95,11 @@ describe("Array.pluck", () => {
 
     it.each([-1, 6, 100, -Infinity, Infinity])(
         "should throw a RangeError for invalid index %i",
-        (index) => expect(() => [1, 2, 3, 4, 5].pluck(index)).toThrow(rangeParameterError)
+        (index) => expect(() => [1, 2, 3, 4, 5].pluck(index)).toThrow(expectParameterError(RangeError))
     );
 
     it("should throw a RangeError when accessing an empty array", () => {
-        expect(() => [].pluck(0)).toThrow(rangeParameterError);
+        expect(() => [].pluck(0)).toThrow(expectParameterError(RangeError));
     });
 
     it("should return null for undefined array elements", () => {
@@ -177,7 +173,7 @@ describe("Array.insert", () => {
     it.each([-1, -Infinity, Infinity])(
         "should throw a ParameterError for invalid index value %i",
         (index) => {
-            expect(() => [1, 2, 3].insert(index, 4)).toThrow(rangeParameterError);
+            expect(() => [1, 2, 3].insert(index, 4)).toThrow(expectParameterError(RangeError));
         }
     );
 });
@@ -220,7 +216,7 @@ describe("Array.relocate", () => {
     it.each([-Infinity, Infinity])("should handle the invalid index %i by throwing", (index) => {
         const arr = [1, 2, 3];
 
-        expect(() => arr.relocate(index, 1)).toThrow(rangeParameterError);
+        expect(() => arr.relocate(index, 1)).toThrow(expectParameterError(RangeError));
         expect(arr).toStrictEqual([1, 2, 3]);
     });
 });
@@ -246,7 +242,7 @@ describe("Array.relocateTo", () => {
         (index) => {
             const arr = [1, 2, 3];
 
-            expect(() => arr.relocateTo(index, 1)).toThrow(rangeParameterError);
+            expect(() => arr.relocateTo(index, 1)).toThrow(expectParameterError(RangeError));
             expect(arr).toStrictEqual([1, 2, 3]);
         }
     );
@@ -256,7 +252,7 @@ describe("Array.relocateTo", () => {
         (index) => {
             const arr = [1, 2, 3];
 
-            expect(() => arr.relocateTo(0, index)).toThrow(rangeParameterError);
+            expect(() => arr.relocateTo(0, index)).toThrow(expectParameterError(RangeError));
             expect(arr).toStrictEqual([1, 2, 3]);
         }
     );
@@ -323,7 +319,7 @@ describe("Array.replace", () => {
     it("should throw when the index is out of bounds", () => {
         const arr = [1, 2, 3];
 
-        expect(() => arr.replace(3, 4)).toThrow(rangeParameterError);
+        expect(() => arr.replace(3, 4)).toThrow(expectParameterError(RangeError));
         expect(arr).toStrictEqual([1, 2, 3]);
     });
 

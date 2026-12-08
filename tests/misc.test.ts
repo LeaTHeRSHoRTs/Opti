@@ -91,22 +91,20 @@ describe("Function.debounce", () => {
         expect(fn).toHaveBeenCalledTimes(1);
     });
 
-    it.skip("should only execute once after multiple rapid calls", async () => {
+    it("should only execute once after multiple rapid calls", async () => {
         const fn = vi.fn<() => void>();
         const debounced = Function.debounce(fn, 1000);
-
+    
         const p1 = debounced();
-        // oxlint-disable-next-line vitest/valid-expect
-        const p2 = expect(debounced()).rejects.toBeInstanceOf(Error);
-        // oxlint-disable-next-line vitest/valid-expect
-        const p3 = expect(debounced()).rejects.toBeInstanceOf(Error);
-
+        const p2 = debounced();
+        const p3 = debounced();
+    
         await vi.advanceTimersByTimeAsync(1000);
-
+    
         await expect(p1).resolves.toBeUndefined();
-        await p2;
-        await p3;
-
+        await expect(p2).resolves.toBeUndefined();
+        await expect(p3).resolves.toBeUndefined();
+    
         expect(fn).toHaveBeenCalledTimes(1);
     }, 10_000);
 
