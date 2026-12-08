@@ -23,7 +23,14 @@ export class FloatingNumberError extends NumberError {}
 //#endregion
 export class UnknownError extends Error {}
 export class AccessError extends Error {}
-export class AssertionError extends Error {}
+export class AssertionError extends Error {
+    constructor(message?: string) {
+        super("Assertion failed" + (message ? `: ${message}` : ""));
+    }
+
+    name = "AssertionError";
+}
+
 export class FetchError extends Error {}
 export class DebouncedError extends Error {}
 export class RegistryError extends Error {}
