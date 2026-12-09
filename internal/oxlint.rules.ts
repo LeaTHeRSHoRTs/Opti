@@ -1,6 +1,4 @@
-type Severity = "off" | 'warn' | 'error' | 0 | 1 | 2;
-type RulesRecord = Record<string, Severity | object | unknown[]>;
-
+import type { DummyRuleMap } from "oxlint";
 
 const jsdocPluginContexts = [
     "TSDeclareFunction",
@@ -14,7 +12,7 @@ const jsdocPluginContexts = [
 ];
 
 // Rules
-const baseRules: RulesRecord = {
+const baseRules: DummyRuleMap = {
     "no-unreachable": "error",
     "no-self-assign": "error",
     "no-constant-condition": "warn",
@@ -63,7 +61,7 @@ const baseRules: RulesRecord = {
     // "custom-rules/validated-throws": "error"
 };
 
-export const definitionRules: RulesRecord = {
+export const definitionRules: DummyRuleMap = {
     "eslint/id-match": ["error", "^[A-Z_$]\\$?[a-zA-Z0-9]*$|^[a-z_$][a-zA-Z0-9]*$|^[A-Z0-9_]+$"],
 
     "typescript/no-unnecessary-type-parameters": "off",
@@ -130,7 +128,7 @@ export const definitionRules: RulesRecord = {
     ]
 };
 
-export const typescriptRules: RulesRecord = {
+export const typescriptRules: DummyRuleMap = {
     ...baseRules,
     ...definitionRules,
 
@@ -151,7 +149,7 @@ export const typescriptRules: RulesRecord = {
     "typescript/explicit-module-boundary-types": "error"
 };
 
-export const testRules: RulesRecord = {
+export const testRules: DummyRuleMap = {
     ...typescriptRules,
 
     "typescript/no-explicit-any": "off",

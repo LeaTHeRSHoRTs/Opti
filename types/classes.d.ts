@@ -25,9 +25,7 @@ type EnumInstance<T extends readonly string[]> = {
  * @since 1.0.0
  */
 interface FutureConstructor extends PromiseConstructor {
-    new <T, R extends Error = Error>(
-        executor: (resolve: (value: T) => void, reject: (err?: R) => void) => void
-    ): Future<T, R>;
+    new <T, R extends Error = Error>(executor: (resolve: (value: T) => void, reject: (err?: R) => void) => void): Future<T, R>;
 }
 
 /**
@@ -96,9 +94,7 @@ interface Future<T, R extends Error = Error> extends Promise<T> {
      *     });
      *
      */
-    catch<TResult = never>(
-        onrejected?: ((reason: R) => TResult | PromiseLike<TResult>) | null
-    ): Future<T | TResult, R>;
+    catch<TResult = never>(onrejected?: ((reason: R) => TResult | PromiseLike<TResult>) | null): Future<T | TResult, R>;
 
     /**
      * Attaches a callback that is invoked when the {@linkcode Future} is settled (fulfilled or

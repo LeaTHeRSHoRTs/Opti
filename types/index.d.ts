@@ -450,9 +450,7 @@ declare global {
         $<K extends keyof SVGElementTagNameMap>(selector: K): SVGElementTagNameMap[K] | null;
         $<K extends keyof MathMLElementTagNameMap>(selector: K): MathMLElementTagNameMap[K] | null;
         /** @deprecated */
-        $<K extends keyof HTMLElementDeprecatedTagNameMap>(
-            selector: K
-        ): HTMLElementDeprecatedTagNameMap[K] | null;
+        $<K extends keyof HTMLElementDeprecatedTagNameMap>(selector: K): HTMLElementDeprecatedTagNameMap[K] | null;
         $<E extends Element = HTMLElement>(selector: string): E | null;
         /* eslint-enable jsdoc-js/require-jsdoc, jsdoc-js/require-tags, jsdoc-js/require-param, jsdoc-js/require-example, jsdoc-js/require-returns */
 
@@ -476,9 +474,7 @@ declare global {
         $$<K extends keyof SVGElementTagNameMap>(selector: K): Arr<El.HTMLEl<K>>;
         $$<K extends keyof MathMLElementTagNameMap>(selector: K): Arr<El.MathMLEl<K>>;
         /** @deprecated */
-        $$<K extends keyof HTMLElementDeprecatedTagNameMap>(
-            selector: K
-        ): Arr<HTMLElementDeprecatedTagNameMap[K]>;
+        $$<K extends keyof HTMLElementDeprecatedTagNameMap>(selector: K): Arr<HTMLElementDeprecatedTagNameMap[K]>;
         $$<E extends Element = HTMLElement>(selector: string): Arr<E>;
         /* eslint-enable jsdoc-js/require-jsdoc, jsdoc-js/require-tags, jsdoc-js/require-param, jsdoc-js/require-example, jsdoc-js/require-returns */
     }
@@ -1164,20 +1160,22 @@ declare global {
         replace(finder: (val: T) => boolean, newVal: T): T | null;
 
         /**
-         * Sorts an array by a specific type of sorting
+         * Sorts an array by an expected type of sorting, as listed below:
+         * 
+         * - Numerical arrays are sorted going small to large
+         * - String arrays are sorted like sort
+         * - Date arrays are sorted by earliest to latest
          *
          * @opti
          * @since 1.0.0
-         * @param mode The order to sort in. Options are `random`, `alpha`, `alpha-reverse`,
-         *   `increasing`,`decreasing`, `earlier` and `later`
-         * @returns A sorted array based on the parameter `mode`
+         * @returns A sorted array based on the input type
          * @example
          *     const arr = ["x", "y", "ab", "af", "ac", "z"];
-         *     const sortedArr = arr.sortBy("alphanumeric");
+         *     const sortedArr = arr.sorted();
          *     console.log(sortedArr); // ["ab", "ac", "af", "x", "y", "z"]
          *
          */
-        sortBy(mode: Arr.SortMode<T>): T[];
+        sorted(): T[];
 
         /**
          * Converts an array to a type-safe {@linkcode Arr}.
@@ -1423,10 +1421,7 @@ declare global {
          *     });
          *
          */
-        forEach<T extends object>(
-            object: T,
-            iterator: (key: keyof T, value: T[keyof T]) => void
-        ): void;
+        forEach<T extends object>(object: T, iterator: (key: keyof T, value: T[keyof T]) => void): void;
     }
 
     // oxlint-disable-next-line jsdoc-js/require-jsdoc
@@ -1454,15 +1449,7 @@ declare global {
          *     );
          *
          */
-        at(
-            year: number,
-            monthIndex: number,
-            date?: number,
-            hours?: number,
-            minutes?: number,
-            seconds?: number,
-            ms?: number
-        ): number;
+        at(year: number, monthIndex: number, date?: number, hours?: number, minutes?: number, seconds?: number, ms?: number): number;
 
         DefinitelyNotImplemented: any;
     }

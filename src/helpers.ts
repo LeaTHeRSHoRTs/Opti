@@ -16,7 +16,7 @@ export function placeholderFunc(): any {
 }
 
 type SpecPropertyDescriptor<T, K extends keyof T> =
-    {
+    | {
         key: K;
         value?: T[K];
         writable?: boolean;
@@ -29,11 +29,10 @@ type SpecPropertyDescriptor<T, K extends keyof T> =
         enumerable?: boolean;
     };
 
-
 export function weak<T extends object, K extends keyof T>(obj: T, key: K, value: T[K]): void;
 export function weak<T extends object, K extends keyof T>(obj: T, desc: SpecPropertyDescriptor<T, K>): void;
 export function weak<T extends object, K extends keyof T>(obj: T, keyOrDesc: K | SpecPropertyDescriptor<T, K>, value?: T[K]): void {
-    if (typeof keyOrDesc === 'object') {
+    if (typeof keyOrDesc === "object") {
         if (Object.hasOwn(obj, keyOrDesc.key)) {
             console.warn(`[Opti] Failed to assign ${String(keyOrDesc.key)} to object ${obj.constructor.name}. Property is already defined`);
             return;
@@ -65,7 +64,7 @@ export function weak<T extends object, K extends keyof T>(obj: T, keyOrDesc: K |
 export function strong<T extends object, K extends keyof T>(obj: T, key: K, value: T[K]): void;
 export function strong<T extends object, K extends keyof T>(obj: T, desc: SpecPropertyDescriptor<T, K>): void;
 export function strong<T extends object, K extends keyof T>(obj: T, keyOrDesc: K | SpecPropertyDescriptor<T, K>, value?: T[K]): void {
-    if (typeof keyOrDesc === 'object') {
+    if (typeof keyOrDesc === "object") {
         if (Object.hasOwn(obj, keyOrDesc.key))
             throw new ReferenceError(`[Opti] Failed to assign ${String(keyOrDesc.key)} to object ${obj.constructor.name}. Property is already defined`);
 
@@ -79,11 +78,11 @@ export function strong<T extends object, K extends keyof T>(obj: T, keyOrDesc: K
         return;
     }
 
-    if (Object.hasOwn(obj, keyOrDesc)) 
+    if (Object.hasOwn(obj, keyOrDesc))
         throw new ReferenceError(`[Opti] Failed to assign ${String(keyOrDesc)} to object ${obj.constructor.name}. Property is already defined`);
 
     Object.defineProperty(obj, keyOrDesc, {
-        value,
+        value: Object.freeze(value),
         configurable: false,
         enumerable: false,
         writable: false
@@ -97,11 +96,7 @@ export function mixin<T extends Func, This = ThisParameterType<T>, Ret = ReturnT
     location: "TAIL",
     mixinFn: (this: This & { mixin: { value: Ret } }, ...args: Parameters<T>) => Ret
 ): T;
-export function mixin<T extends Func, This = Func.This<T>, Ret = Func.Ret<T>>(
-    fn: T,
-    location: "HEAD" | "TAIL",
-    mixinFn: Func
-): T {
+export function mixin<T extends Func, This = Func.This<T>, Ret = Func.Ret<T>>(fn: T, location: "HEAD" | "TAIL", mixinFn: Func): T {
     switch (location) {
         case "HEAD":
             return function (this: This, ...args: Parameters<T>): Ret {

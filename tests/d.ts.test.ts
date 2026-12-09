@@ -22,17 +22,11 @@ it("should implement all declared globals", async () => {
 
     const declaration = project.createSourceFile("/types/index.d.ts", declarationText);
 
-    const globalBlock = declaration
-        .getFirstDescendantByKindOrThrow(SyntaxKind.ModuleDeclaration)
-        .getFirstDescendantByKindOrThrow(SyntaxKind.ModuleBlock);
+    const globalBlock = declaration.getFirstDescendantByKindOrThrow(SyntaxKind.ModuleDeclaration).getFirstDescendantByKindOrThrow(SyntaxKind.ModuleBlock);
 
     const globals = globalBlock
         .getStatements()
-        .filter(
-            (statement) =>
-                statement.isKind(SyntaxKind.VariableStatement) ||
-                statement.isKind(SyntaxKind.FunctionDeclaration)
-        )
+        .filter((statement) => statement.isKind(SyntaxKind.VariableStatement) || statement.isKind(SyntaxKind.FunctionDeclaration))
         .flatMap((statement) => {
             if (statement.isKind(SyntaxKind.VariableStatement)) {
                 return statement.getDeclarations().map((decl) => decl.getName());
@@ -53,13 +47,9 @@ it("should implement all declared variables and functions in the interfaces", as
     const project = new Project({ useInMemoryFileSystem: true });
     const declaration = project.createSourceFile("/types/index.d.ts", declarationText);
 
-    const globalBlock = declaration
-        .getFirstDescendantByKindOrThrow(SyntaxKind.ModuleDeclaration)
-        .getFirstDescendantByKindOrThrow(SyntaxKind.ModuleBlock);
+    const globalBlock = declaration.getFirstDescendantByKindOrThrow(SyntaxKind.ModuleDeclaration).getFirstDescendantByKindOrThrow(SyntaxKind.ModuleBlock);
 
-    const interfaces = globalBlock
-        .getStatements()
-        .filter((statement) => statement.isKind(SyntaxKind.InterfaceDeclaration));
+    const interfaces = globalBlock.getStatements().filter((statement) => statement.isKind(SyntaxKind.InterfaceDeclaration));
 
     await import("../src/index");
 
@@ -71,11 +61,7 @@ it("should implement all declared variables and functions in the interfaces", as
 
         return statement
             .getMembers()
-            .filter(
-                (member) =>
-                    member.isKind(SyntaxKind.MethodSignature) ||
-                    member.isKind(SyntaxKind.PropertySignature)
-            )
+            .filter((member) => member.isKind(SyntaxKind.MethodSignature) || member.isKind(SyntaxKind.PropertySignature))
             .filter((member) => !(member.getName() in target))
             .map((member) => `${name}.${member.getName()}`);
     });

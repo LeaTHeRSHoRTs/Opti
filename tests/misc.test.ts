@@ -94,17 +94,17 @@ describe("Function.debounce", () => {
     it("should only execute once after multiple rapid calls", async () => {
         const fn = vi.fn<() => void>();
         const debounced = Function.debounce(fn, 1000);
-    
+
         const p1 = debounced();
         const p2 = debounced();
         const p3 = debounced();
-    
+
         await vi.advanceTimersByTimeAsync(1000);
-    
+
         await expect(p1).resolves.toBeUndefined();
         await expect(p2).resolves.toBeUndefined();
         await expect(p3).resolves.toBeUndefined();
-    
+
         expect(fn).toHaveBeenCalledTimes(1);
     }, 10_000);
 

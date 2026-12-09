@@ -1,10 +1,21 @@
 declare global {
     /**
-     *
+     * Represents an instance of the Struct class
+     * @opti
+     * @since 1.0.0
      */
     interface Struct<T = _> {
         // oxlint-disable-next-line id-match
         readonly __brand: T;
+
+        // oxlint-disable-next-line jsdoc-js/require-example
+        /**
+         * Returns a string representation of the type for the struct
+         * @opti
+         * @since 1.0.0
+         * @returns A string representation of the type
+         */
+        toString(): string;
     }
 
     namespace Struct {
@@ -18,10 +29,10 @@ declare global {
             T extends Struct<infer U>
                 ? Unwrap<U>
                 : T extends readonly unknown[]
+                  ? { [K in keyof T]: Unwrap<T[K]> }
+                  : T extends object
                     ? { [K in keyof T]: Unwrap<T[K]> }
-                    : T extends object
-                        ? { [K in keyof T]: Unwrap<T[K]> }
-                        : T;
+                    : T;
 
         /**
          * Represents a Struct object parsed from a object full of structs
@@ -41,7 +52,9 @@ declare global {
     }
 
     /**
-     *
+     * Represents the static properties of the global Struct object
+     * @opti
+     * @since 1.0.0
      */
     interface StructStatic {
         // Simple Data types
@@ -51,98 +64,102 @@ declare global {
          * @opti
          * @since 1.0.0
          */
-        String: Struct<string>;
+        readonly String: Struct<string>;
         /**
          * Represents the number data type.
          *
          * @opti
          * @since 1.0.0
          */
-        Number: Struct<number>;
+        readonly Number: Struct<number>;
         /**
          * Represents the bigint data type.
          *
          * @opti
          * @since 1.0.0
          */
-        BigInt: Struct<bigint>;
+        readonly BigInt: Struct<bigint>;
         /**
          * Represents the boolean data type.
          *
          * @opti
          * @since 1.0.0
          */
-        Boolean: Struct<boolean>;
+        readonly Boolean: Struct<boolean>;
         /**
          * Represents the symbol data type.
          *
          * @opti
          * @since 1.0.0
          */
-        Symbol: Struct<symbol>;
+        readonly Symbol: Struct<symbol>;
         /**
          * Represents any non-null object.
          *
          * @opti
          * @since 1.0.0type Object<T extends object> = Struct<Unwrap<T>>;
          */
-        Object: Struct<object>;
+        readonly Object: Struct<object>;
         /**
          * Represents the function data type.
          *
          * @opti
          * @since 1.0.0
          */
-        Function: Struct<Func>;
+        readonly Function: Struct<Func>;
         /**
          * Represents any array containing values of any type.
          *
          * @opti
          * @since 1.0.0
          */
-        Array: Struct<_[]>;
+        readonly Array: Struct<_[]>;
         /**
          * Represents the null value.
          *
          * @opti
          * @since 1.0.0
          */
-        Null: Struct<null>;
+        readonly Null: Struct<null>;
         /**
          * Represents the undefined value.
          *
          * @opti
          * @since 1.0.0
          */
-        Undefined: Struct<undefined>;
+        readonly Undefined: Struct<undefined>;
         /**
          * Represents any value without type constraints.
          *
          * @opti
          * @since 1.0.0
          */
-        Unknown: Struct;
+        readonly Unknown: Struct;
 
         // Complex data type construction
         /**
          *
+         * @opti
+         * @since 1.0.0
          * @example
          */
         object<T extends Record<Key, Struct>>(obj: T): Struct.Object<T>;
 
         /**
          *
+         * @opti
+         * @since 1.0.0
          * @example
          */
-        array<T extends readonly Struct[]>(
-            ...types: Arr.Present<T[number]>
-        ): Struct.Array<T[number]>;
+        array<T extends readonly Struct[]>(...types: Arr.Present<T[number]>): Struct.Array<T[number]>;
 
         /**
          *
+         * @opti
+         * @since 1.0.0
          * @example
          */
-        union<T extends Arr.Min<Struct<T>, 2>>(...types: T): Struct<T[number]>;
+        union<const T extends readonly [Struct, Struct, ...Struct[]]>(...types: T): Struct<T[number]>;
 
         // Static comparison functions
         /**
@@ -196,7 +213,7 @@ declare global {
          *     }
          *
          */
-        matches<U>(value: unknown, struct: Struct<U>): value is U;
+        matches<U>(value: unknown, struct: Struct<U>): value is Struct.Unwrap<U>;
     }
 }
 

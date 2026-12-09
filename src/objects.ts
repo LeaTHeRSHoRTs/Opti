@@ -1,10 +1,7 @@
 import { CloneError, FloatingPointError } from "./errors";
 
 /* Function */
-export function throttle<T, A extends unknown[], R>(
-    func: Func<T, A, R>,
-    ms: number
-): Func<T, A, R | null> {
+export function throttle<T, A extends unknown[], R>(func: Func<T, A, R>, ms: number): Func<T, A, R | null> {
     let timer: ReturnType<typeof setTimeout> | null = null;
     let storedArgs: A | null = null;
     let context: T | null = null;
@@ -38,10 +35,7 @@ export function throttle<T, A extends unknown[], R>(
     };
 }
 
-export function debounce<T, A extends unknown[], R>(
-    func: Func<T, A, R>,
-    ms: number
-): Func<T, A, Future<R>> {
+export function debounce<T, A extends unknown[], R>(func: Func<T, A, R>, ms: number): Func<T, A, Future<R>> {
     let timer: ReturnType<typeof setTimeout> | null = null;
     let pending: Promise<R> | null = null;
     let resolve: ((value: R) => void) | null = null;
@@ -104,15 +98,7 @@ export function memo<T extends Func>(func: T): T {
 }
 
 /* Date */
-export function atDate(
-    year: number,
-    monthIndex: number,
-    date?: number,
-    hours?: number,
-    minutes?: number,
-    seconds?: number,
-    ms?: number
-): number {
+export function atDate(year: number, monthIndex: number, date?: number, hours?: number, minutes?: number, seconds?: number, ms?: number): number {
     return new Date(year, monthIndex, date, hours, minutes, seconds, ms).getTime();
 }
 
@@ -167,10 +153,7 @@ export function clone<T>(object: T, deep: boolean = true): T {
     return result;
 }
 
-export function forEach<T>(
-    object: T,
-    iterator: (key: keyof T, value: T[keyof T]) => unknown
-): void {
+export function forEach<T>(object: T, iterator: (key: keyof T, value: T[keyof T]) => unknown): void {
     for (const key in object) {
         if (Object.prototype.hasOwnProperty.call(object, key)) {
             iterator(key, object[key]);
@@ -188,9 +171,7 @@ export function randomRange(minOrMax: number, max?: number): number {
 
 export function randomIntRange(minOrMax: number, max?: number): number {
     if (!Number.isInteger(minOrMax) || (max !== undefined && !Number.isInteger(max))) {
-        throw new FloatingPointError(
-            "Cannot set the limit to a floating point number. Limits must be whole numbers (integers) on the function randomIntRange"
-        );
+        throw new FloatingPointError("Cannot set the limit to a floating point number. Limits must be whole numbers (integers) on the function randomIntRange");
     }
 
     const min = max === undefined ? Math.min(0, minOrMax) : Math.min(minOrMax, max);

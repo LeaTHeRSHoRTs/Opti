@@ -22,25 +22,13 @@ declare interface ParentNode extends Node {
 
 interface Document {
     /** @deprecated Use {@link document.ready} instead. */
-    addEventListener(
-        type: "DOMContentLoaded",
-        listener: (this: Document, ev: Event) => unknown,
-        options?: boolean | AddEventListenerOptions
-    ): void;
+    addEventListener(type: "DOMContentLoaded", listener: (this: Document, ev: Event) => unknown, options?: boolean | AddEventListenerOptions): void;
 
     /** @deprecated Use {@link document.ready} instead. */
-    addEventListener(
-        type: "load",
-        listener: (this: Document, ev: Event) => unknown,
-        options?: boolean | AddEventListenerOptions
-    ): void;
+    addEventListener(type: "load", listener: (this: Document, ev: Event) => unknown, options?: boolean | AddEventListenerOptions): void;
 
     /** @deprecated Use {@link document.leaving} instead. */
-    addEventListener(
-        type: "unload",
-        listener: (this: Window, ev: Event) => unknown,
-        options?: boolean | AddEventListenerOptions
-    ): void;
+    addEventListener(type: "unload", listener: (this: Window, ev: Event) => unknown, options?: boolean | AddEventListenerOptions): void;
 }
 
 interface Window {
@@ -51,25 +39,13 @@ interface Window {
     readonly innerWidth: number;
 
     /** @deprecated Use {@link document.ready} instead. */
-    addEventListener(
-        type: "DOMContentLoaded",
-        listener: (this: Document, ev: Event) => unknown,
-        options?: boolean | AddEventListenerOptions
-    ): void;
+    addEventListener(type: "DOMContentLoaded", listener: (this: Document, ev: Event) => unknown, options?: boolean | AddEventListenerOptions): void;
 
     /** @deprecated Use {@link document.leaving} instead. */
-    addEventListener(
-        type: "beforeunload",
-        listener: (this: Window, ev: BeforeUnloadEvent) => unknown,
-        options?: boolean | AddEventListenerOptions
-    ): void;
+    addEventListener(type: "beforeunload", listener: (this: Window, ev: BeforeUnloadEvent) => unknown, options?: boolean | AddEventListenerOptions): void;
 
     /** @deprecated Use {@link document.leaving} instead. */
-    addEventListener(
-        type: "unload",
-        listener: (this: Window, ev: Event) => unknown,
-        options?: boolean | AddEventListenerOptions
-    ): void;
+    addEventListener(type: "unload", listener: (this: Window, ev: Event) => unknown, options?: boolean | AddEventListenerOptions): void;
 }
 
 interface Element {

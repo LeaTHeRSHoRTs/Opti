@@ -72,9 +72,7 @@ describe("Document.css", () => {
 
         expect(sheet).toBeDefined();
 
-        const rule = Array.from(sheet?.cssRules ?? []).find(
-            (r) => r instanceof CSSStyleRule && r.selectorText === "div.target"
-        ) as CSSStyleRule | null;
+        const rule = Array.from(sheet?.cssRules ?? []).find((r) => r instanceof CSSStyleRule && r.selectorText === "div.target") as CSSStyleRule | null;
 
         expect(rule).toBeDefined();
         expect(rule?.style.color).toBe("red");
@@ -285,9 +283,7 @@ describe("Node.$", () => {
 
     it("should error out and tell users that commas are not allowed", () => {
         expect(() => document.$("div, p")).toThrow(
-            new MalformedError(
-                "Invalid query selector: commas are not allowed in query selectors that can only select 1 element"
-            )
+            new MalformedError("Invalid query selector: commas are not allowed in query selectors that can only select 1 element")
         );
     });
 });
@@ -333,9 +329,7 @@ describe("Node.$$", () => {
         root.appendChild(em2);
         document.body.appendChild(root);
 
-        const found = root.$$(
-            ".target#child1[data-test=testing], .target#child2[data-test=testing]"
-        );
+        const found = root.$$(".target#child1[data-test=testing], .target#child2[data-test=testing]");
 
         expect(found).toBeDefined();
         expect(found).toContain(em1);

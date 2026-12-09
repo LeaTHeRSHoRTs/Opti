@@ -91,16 +91,16 @@ type Sized = { size: number } | { length: number };
 type Unboxed<T> = T extends StringConstructor
     ? string
     : T extends NumberConstructor
-    ? number
-    : T extends BooleanConstructor
-    ? boolean
-    : T extends SymbolConstructor
-    ? symbol
-    : T extends readonly [infer First, ...infer Rest]
-    ? readonly [Unboxed<First>, ...Unboxed<Rest>]
-    : T extends new (...args: unknown[]) => infer R
-    ? Unboxed<R>
-    : T;
+      ? number
+      : T extends BooleanConstructor
+        ? boolean
+        : T extends SymbolConstructor
+          ? symbol
+          : T extends readonly [infer First, ...infer Rest]
+            ? readonly [Unboxed<First>, ...Unboxed<Rest>]
+            : T extends new (...args: unknown[]) => infer R
+              ? Unboxed<R>
+              : T;
 
 /**
  * Used for widening type literals to their respective parent types (shallow)
@@ -111,15 +111,7 @@ type Unboxed<T> = T extends StringConstructor
  *     type WidenedString = Widen<"myStringLiteral">; // WidenedString is of type string, not of type 'myStringLiteral'
  *
  */
-type Widen<T> = T extends string
-    ? string
-    : T extends number
-    ? number
-    : T extends boolean
-    ? boolean
-    : T extends symbol
-    ? symbol
-    : T;
+type Widen<T> = T extends string ? string : T extends number ? number : T extends boolean ? boolean : T extends symbol ? symbol : T;
 
 /**
  * A union of the primitive js types, in string form
@@ -127,15 +119,7 @@ type Widen<T> = T extends string
  * @opti
  * @since 1.0.0
  */
-type Primitive =
-    | "undefined"
-    | "object"
-    | "boolean"
-    | "number"
-    | "string"
-    | "function"
-    | "symbol"
-    | "bigint";
+type Primitive = "undefined" | "object" | "boolean" | "number" | "string" | "function" | "symbol" | "bigint";
 
 /**
  * Parses a string to one of the primitive js types, or never if the string does not correspond to a
@@ -147,20 +131,20 @@ type Primitive =
 type TypeOf<T extends string> = T extends "string"
     ? string
     : T extends "number"
-    ? number
-    : T extends "bigint"
-    ? bigint
-    : T extends "boolean"
-    ? boolean
-    : T extends "symbol"
-    ? symbol
-    : T extends "undefined"
-    ? undefined
-    : T extends "function"
-    ? Func
-    : T extends "object"
-    ? object | null
-    : never;
+      ? number
+      : T extends "bigint"
+        ? bigint
+        : T extends "boolean"
+          ? boolean
+          : T extends "symbol"
+            ? symbol
+            : T extends "undefined"
+              ? undefined
+              : T extends "function"
+                ? Func
+                : T extends "object"
+                  ? object | null
+                  : never;
 
 /**
  * Computes the empty version of `T`
@@ -171,20 +155,20 @@ type TypeOf<T extends string> = T extends "string"
 type Empty<T> = T extends string
     ? T & ""
     : T extends number
-    ? T & 0
-    : T extends boolean
-    ? T & false
-    : T extends null | undefined
-    ? T
-    : T extends readonly unknown[]
-    ? T & { length: 0 }
-    : T extends Map<infer K, unknown>
-    ? T & Map<K, never>
-    : T extends Set<unknown>
-    ? T & Set<never>
-    : T extends Record<Key, unknown>
-    ? T & Record<never, never>
-    : T;
+      ? T & 0
+      : T extends boolean
+        ? T & false
+        : T extends null | undefined
+          ? T
+          : T extends readonly unknown[]
+            ? T & { length: 0 }
+            : T extends Map<infer K, unknown>
+              ? T & Map<K, never>
+              : T extends Set<unknown>
+                ? T & Set<never>
+                : T extends Record<Key, unknown>
+                  ? T & Record<never, never>
+                  : T;
 
 /* Events */
 
@@ -194,13 +178,9 @@ type Empty<T> = T extends string
  * @opti
  * @since 1.0.0
  */
-type EventFunc<T, K extends keyof EventMapOf<T> = keyof EventMapOf<T>> = (
-    this: T,
-    e: EventMapOf<T>[K]
-) => void;
+type EventFunc<T, K extends keyof EventMapOf<T> = keyof EventMapOf<T>> = (this: T, e: EventMapOf<T>[K]) => void;
 
 // oxfmt-ignore
-// oxlint-disable stylistic/indent
 /**
  * Gets the event map for the specified object
  *
@@ -231,8 +211,8 @@ type EventMapOf<T> =
     T extends AudioScheduledSourceNode ? AudioScheduledSourceNodeEventMap :
     T extends AudioWorkletNode ? AudioWorkletNodeEventMap :
     T extends ScriptProcessorNode ? ScriptProcessorNodeEventMap :
-    T extends BaseAudioContext ? BaseAudioContextEventMap :
     T extends OfflineAudioContext ? OfflineAudioContextEventMap :
+    T extends BaseAudioContext ? BaseAudioContextEventMap :
     T extends AudioDecoder ? AudioDecoderEventMap :
     T extends AudioEncoder ? AudioEncoderEventMap :
     T extends VideoDecoder ? VideoDecoderEventMap :
@@ -286,13 +266,11 @@ type EventMapOf<T> =
     T extends AbstractWorker ? AbstractWorkerEventMap :
     never; // fallback
 
-// oxlint-enable stylistic/indent
-
 /* Namespaces and namespace companion types */
 
 /**
  * The `El` namespace provides multiple different types related to elements
- * 
+ *
  * @opti
  * @since 1.0.0
  */
@@ -311,20 +289,7 @@ namespace El {
      * @opti
      * @since 1.0.0
      */
-    type VoidHTML =
-        | "area"
-        | "base"
-        | "br"
-        | "col"
-        | "embed"
-        | "hr"
-        | "img"
-        | "input"
-        | "link"
-        | "meta"
-        | "source"
-        | "track"
-        | "wbr";
+    type VoidHTML = "area" | "base" | "br" | "col" | "embed" | "hr" | "img" | "input" | "link" | "meta" | "source" | "track" | "wbr";
 
     /**
      * Represents a SVG tag in string form
@@ -348,9 +313,7 @@ namespace El {
      * @opti
      * @since 1.0.0
      */
-    type HTMLEl<T extends string> = T extends keyof HTMLElementTagNameMap
-        ? HTMLElementTagNameMap[T]
-        : HTMLElement;
+    type HTMLEl<T extends string> = T extends keyof HTMLElementTagNameMap ? HTMLElementTagNameMap[T] : HTMLElement;
 
     /**
      * Gets the type of a `SVGElement` from a string
@@ -374,22 +337,23 @@ namespace El {
      * @opti
      * @since 1.0.0
      */
-    type HTMLTag<T extends HTMLElement> = {
-        [K in keyof HTMLElementTagNameMap | keyof HTMLElementDeprecatedTagNameMap]:
-        K extends keyof HTMLElementTagNameMap
-            ? [T] extends [HTMLElementTagNameMap[K]]
-                ? HTMLElementTagNameMap[K] extends T
-                    ? K
-                    : never
-                : never
-            : K extends keyof HTMLElementDeprecatedTagNameMap
-                ? [T] extends [HTMLElementDeprecatedTagNameMap[K]]
-                    ? HTMLElementDeprecatedTagNameMap[K] extends T
-                        ? K
+    type HTMLTag<T extends HTMLElement> = [HTMLElement] extends [T]
+        ? keyof HTMLElementTagNameMap
+        : {
+              [K in keyof HTMLElementTagNameMap | keyof HTMLElementDeprecatedTagNameMap]: K extends keyof HTMLElementTagNameMap
+                  ? [T] extends [HTMLElementTagNameMap[K]]
+                      ? HTMLElementTagNameMap[K] extends T
+                          ? K
+                          : never
+                      : never
+                  : K extends keyof HTMLElementDeprecatedTagNameMap
+                    ? [T] extends [HTMLElementDeprecatedTagNameMap[K]]
+                        ? HTMLElementDeprecatedTagNameMap[K] extends T
+                            ? K
+                            : never
                         : never
-                    : never
-                : never;
-    }[keyof HTMLElementTagNameMap | keyof HTMLElementDeprecatedTagNameMap];
+                    : never;
+          }[keyof HTMLElementTagNameMap | keyof HTMLElementDeprecatedTagNameMap];
 
     /**
      * Extract tag name from element type for SGVElement
@@ -397,9 +361,13 @@ namespace El {
      * @opti
      * @since 1.0.0
      */
-    type SVGTag<T extends SVGElement> = {
-        [K in keyof SVGElementTagNameMap]: SVGElementTagNameMap[K] extends T ? K : never;
-    }[keyof SVGElementTagNameMap];
+    type SVGTag<T extends SVGElement> = T extends SVGElement
+        ? SVGElement extends T
+            ? keyof SVGElementTagNameMap
+            : {
+                  [K in keyof SVGElementTagNameMap]: SVGElementTagNameMap[K] extends T ? (T extends SVGElementTagNameMap[K] ? K : never) : never;
+              }[keyof SVGElementTagNameMap]
+        : never;
 
     /**
      * Extract tag name from element type for MathMLElement
@@ -407,11 +375,14 @@ namespace El {
      * @opti
      * @since 1.0.0
      */
-    type MathMLTag<T extends MathMLElement> = {
-        [K in keyof MathMLElementTagNameMap]: MathMLElementTagNameMap[K] extends T ? K : never;
-    }[keyof MathMLElementTagNameMap];
+    type MathMLTag<T extends MathMLElement> = T extends MathMLElement
+        ? MathMLElement extends T
+            ? keyof MathMLElementTagNameMap
+            : {
+                  [K in keyof MathMLElementTagNameMap]: MathMLElementTagNameMap[K] extends T ? (T extends MathMLElementTagNameMap[K] ? K : never) : never;
+              }[keyof MathMLElementTagNameMap]
+        : never;
 }
-
 
 /**
  * The `Func<T, A, R>` type represents a JavaScript function
@@ -556,9 +527,7 @@ declare namespace Func {
  * @since 1.0.0
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type Class<I = any, A extends _[] = any[], Abs extends boolean = false> = Abs extends true
-    ? abstract new (...args: A) => I
-    : new (...args: A) => I;
+type Class<I = any, A extends _[] = any[], Abs extends boolean = false> = Abs extends true ? abstract new (...args: A) => I : new (...args: A) => I;
 
 /**
  * The type-only `Class` namespace holds class-related utilities such as `Class.Constructor`,
@@ -590,8 +559,7 @@ declare namespace Class {
      * @opti
      * @since 1.0.0
      */
-    type Constructor<T extends Class = Class> =
-        T extends Class<infer I, infer A, boolean> ? (this: void, ...args: A) => I : never;
+    type Constructor<T extends Class = Class> = T extends Class<infer I, infer A, boolean> ? (this: void, ...args: A) => I : never;
 
     // Instance helpers
 
@@ -603,10 +571,10 @@ declare namespace Class {
      */
     type InstanceMethods<T extends Class> =
         T extends Class<infer I, _[], boolean>
-        ? {
-            [K in keyof I]: I[K] extends Func ? K : never;
-        }[keyof I]
-        : never;
+            ? {
+                  [K in keyof I]: I[K] extends Func ? K : never;
+              }[keyof I]
+            : never;
 
     /**
      * Collects all the instance fields of a class
@@ -616,11 +584,11 @@ declare namespace Class {
      */
     type InstanceFields<T extends Class> =
         T extends Class<infer I, _[], boolean>
-        ? {
-            [K in keyof I]: I[K] extends Func ? never : K;
-        }[keyof I] &
-        (string | symbol)
-        : never;
+            ? {
+                  [K in keyof I]: I[K] extends Func ? never : K;
+              }[keyof I] &
+                  (string | symbol)
+            : never;
 
     /**
      * Collects all the instance properties of a class
@@ -684,10 +652,7 @@ declare namespace Bool {
      * @opti
      * @since 1.0.0
      */
-    type Truthy<T = string | number | boolean | object | symbol | null | undefined> = Exclude<
-        T,
-        Falsy<T>
-    >;
+    type Truthy<T = string | number | boolean | object | symbol | null | undefined> = Exclude<T, Falsy<T>>;
 }
 
 /**
@@ -701,8 +666,8 @@ declare namespace Bool {
 type Tuple<T, L extends number, R extends unknown[] = []> = R["length"] extends L
     ? R
     : R["length"] extends 40 // Limited because TS cannot handle high type instantiation
-    ? T[]
-    : Tuple<T, L, [T, ...R]>;
+      ? T[]
+      : Tuple<T, L, [T, ...R]>;
 
 /**
  * The type-only `Num` namespace holds Number-related utility types
@@ -727,8 +692,7 @@ declare namespace Num {
      * @opti
      * @since 1.0.0
      */
-    type Decrement<N extends number> =
-        Tuple<unknown, N> extends [infer _, ...infer Rest] ? Rest["length"] : never;
+    type Decrement<N extends number> = Tuple<unknown, N> extends [infer _, ...infer Rest] ? Rest["length"] : never;
 }
 
 /**
@@ -768,10 +732,7 @@ declare namespace Arr {
      * @opti
      * @since 1.0.0
      */
-    type Flatten<T extends readonly unknown[]> = T extends readonly (infer U extends
-        readonly unknown[])[]
-        ? Arr.Flatten<U>
-        : T;
+    type Flatten<T extends readonly unknown[]> = T extends readonly (infer U extends readonly unknown[])[] ? Arr.Flatten<U> : T;
 
     /**
      * Represents an array that has at least 1 value
@@ -787,9 +748,7 @@ declare namespace Arr {
      * @opti
      * @since 1.0.0
      */
-    type Min<T, U extends number, A extends T[] = []> = A["length"] extends U
-        ? [...A, ...T[]]
-        : Min<T, U, [...A, T]>;
+    type Min<T, U extends number, A extends T[] = []> = A["length"] extends U ? [...A, ...T[]] : Min<T, U, [...A, T]>;
 
     /**
      * The sort mode for arrays
@@ -800,10 +759,10 @@ declare namespace Arr {
     type SortMode<T> = T extends string
         ? "alpha" | "alpha-reverse"
         : T extends number
-        ? "increasing" | "decreasing"
-        : T extends Date
-        ? "earlier" | "later"
-        : never;
+          ? "increasing" | "decreasing"
+          : T extends Date
+            ? "earlier" | "later"
+            : never;
 
     /**
      * Converts an array to null or a non-empty array at type level
@@ -814,8 +773,8 @@ declare namespace Arr {
     type Safe<T extends readonly unknown[]> = T extends readonly []
         ? null
         : T extends readonly [unknown, ...unknown[]]
-        ? Arr.Present<T[number]>
-        : Arr<T[number]>;
+          ? Arr.Present<T[number]>
+          : Arr<T[number]>;
 }
 
 /**
@@ -842,11 +801,7 @@ declare namespace Obj {
      * @since 1.0.0
      */
     type Getters<T> = {
-        [K in keyof T]-?: T[K] extends Func
-        ? never
-        : { -readonly [P in K]: T[K] } extends { [P in K]: T[K] }
-        ? K
-        : never;
+        [K in keyof T]-?: T[K] extends Func ? never : { -readonly [P in K]: T[K] } extends { [P in K]: T[K] } ? K : never;
     }[keyof T];
 
     /**
@@ -856,11 +811,7 @@ declare namespace Obj {
      * @since 1.0.0
      */
     type Setters<T> = {
-        [K in keyof T]-?: T[K] extends Func
-        ? never
-        : { -readonly [P in K]: T[K] } extends { [P in K]: T[P] }
-        ? K
-        : never;
+        [K in keyof T]-?: T[K] extends Func ? never : { -readonly [P in K]: T[K] } extends { [P in K]: T[P] } ? K : never;
     }[keyof T];
 
     /**

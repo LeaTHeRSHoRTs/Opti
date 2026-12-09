@@ -5,16 +5,13 @@ type _StructType =
     | {
         kind: "primitive";
         type: Primitive | "null" | "any";
-    }
-    | {
+    } | {
         kind: "array";
         element: _StructType;
-    }
-    | {
+    } | {
         kind: "object";
         element: Map<PropertyKey, _StructType>;
-    }
-    | {
+    } | {
         kind: "union";
         elements: _StructType[];
     };
@@ -38,61 +35,35 @@ export class Struct<T = _> {
             case "primitive":
                 return rep.type;
             case "union":
-                return rep.elements.map((e) => Struct.stringify(e)).reduce((a, b) => a + b);
+                return `(${rep.elements
+                    .map((e) => Struct.stringify(e))
+                    .sort()
+                    .join(" | ")})`;
             case "array":
                 return Struct.stringify(rep.element);
             case "object":
-                return `{ ${Object.entries(rep.element)
-                    .map(([key, value]) => `${key}: ${Struct.stringify(value)}`)
+                return `{ ${[...rep.element.entries()]
+                    .map(([key, value]) => `${JSON.stringify(key)}: ${Struct.stringify(value)}`)
+                    .sort()
                     .join(", ")} }`;
         }
     }
 
     // All the simple types
-    public static String: Struct<string> = new this(
-        { kind: "primitive", type: "string" },
-        (v) => typeof v === "string"
-    );
-    public static Number: Struct<number> = new this(
-        { kind: "primitive", type: "number" },
-        (v) => typeof v === "number"
-    );
-    public static BigInt: Struct<bigint> = new this(
-        { kind: "primitive", type: "bigint" },
-        (v) => typeof v === "bigint"
-    );
-    public static Boolean: Struct<boolean> = new this(
-        { kind: "primitive", type: "boolean" },
-        (v) => typeof v === "boolean"
-    );
-    public static Symbol: Struct<symbol> = new this(
-        { kind: "primitive", type: "symbol" },
-        (v) => typeof v === "symbol"
-    );
+    public static String: Struct<string> = new this({ kind: "primitive", type: "string" }, (v) => typeof v === "string");
+    public static Number: Struct<number> = new this({ kind: "primitive", type: "number" }, (v) => typeof v === "number");
+    public static BigInt: Struct<bigint> = new this({ kind: "primitive", type: "bigint" }, (v) => typeof v === "bigint");
+    public static Boolean: Struct<boolean> = new this({ kind: "primitive", type: "boolean" }, (v) => typeof v === "boolean");
+    public static Symbol: Struct<symbol> = new this({ kind: "primitive", type: "symbol" }, (v) => typeof v === "symbol");
     public static Object: Struct<object> = new this(
         { kind: "primitive", type: "object" },
         (v): v is object => typeof v === "object" && v !== null && !Array.isArray(v)
     );
-    public static Function: Struct<Func> = new this(
-        { kind: "primitive", type: "function" },
-        (v): v is Func => typeof v === "function"
-    );
-    public static Array: Struct<_[]> = new this(
-        { kind: "array", element: { kind: "primitive", type: "any" } },
-        (v) => Array.isArray(v)
-    );
-    public static Null: Struct<null> = new this(
-        { kind: "primitive", type: "null" },
-        (v) => v === null
-    );
-    public static Undefined: Struct<undefined> = new this(
-        { kind: "primitive", type: "undefined" },
-        (v) => v === undefined
-    );
-    public static Unknown: Struct = new this(
-        { kind: "primitive", type: "any" },
-        (v): v is unknown => true
-    );
+    public static Function: Struct<Func> = new this({ kind: "primitive", type: "function" }, (v): v is Func => typeof v === "function");
+    public static Array: Struct<_[]> = new this({ kind: "array", element: { kind: "primitive", type: "any" } }, (v) => Array.isArray(v));
+    public static Null: Struct<null> = new this({ kind: "primitive", type: "null" }, (v) => v === null);
+    public static Undefined: Struct<undefined> = new this({ kind: "primitive", type: "undefined" }, (v) => v === undefined);
+    public static Unknown: Struct = new this({ kind: "primitive", type: "any" }, (v): v is unknown => true);
 
     // Instance methods
     public toString(): string {
@@ -101,7 +72,7 @@ export class Struct<T = _> {
 
     // Static methods
     public static equals<U extends Struct>(value: Struct, other: U): value is U {
-        return value.#type === other.#type;
+        return value.#rep === other.#rep;
     }
 
     public static matches<U>(value: unknown, struct: Struct<U>): value is U {
@@ -145,16 +116,21 @@ export class Struct<T = _> {
                 element: { kind: "union", elements: call(unique, array).map((v) => v.#type) }
             },
             (value): value is T[] => {
-                return (
-                    Array.isArray(value) && value.every((w) => array.some((x) => x.#validator(w)))
-                );
+                return Array.isArray(value) && value.every((w) => array.some((x) => x.#validator(w)));
             }
         );
     }
 
-    public static union<U>(...structs: Arr.Min<Struct<U>, 2>): Struct<U> {
-        return new this({ kind: "union", elements: structs.map((v) => v.#type) }, (v): v is U =>
-            structs.some((e) => e.#validator(v))
+    public static union<const U extends readonly [Struct, Struct, ...Struct[]]>(
+        ...types: U
+    ): Struct<Struct.Unwrap<U[number]>> {
+        return new this(
+            {
+                kind: "union",
+                elements: types.map((v) => v.#type)
+            },
+            (v): v is Struct.Unwrap<U[number]> =>
+                types.some((e) => e.#validator(v))
         );
     }
 

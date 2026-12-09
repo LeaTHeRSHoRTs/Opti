@@ -2,7 +2,6 @@ import { asArr } from "./arrays";
 import { CopyError, MalformedError } from "./errors";
 import call from "./helpers";
 
-
 /* Helpers */
 
 function dashToCamel(str: string): string {
@@ -11,14 +10,6 @@ function dashToCamel(str: string): string {
 
 function camelToDash(str: string): string {
     return str.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
-}
-
-function parseTime(value: string): Date {
-    const [h, m, s] = value.split(":");
-    const [sec, ms] = (s ?? "0").split(".");
-    const date = new Date();
-    date.setHours(+(h || 0), +(m || 0), +(sec || 0), +(ms || 0));
-    return date;
 }
 
 function parseUnit(unit: string): string | number {
@@ -64,18 +55,10 @@ export function leaving(callback: (this: Document, ev: Event) => unknown): void 
     );
 }
 
-export function documentCss(
-    element: keyof HTMLElementTagNameMap
-): Partial<Record<keyof CSSStyleDeclaration, string>>;
-export function documentCss(
-    element: keyof HTMLElementTagNameMap,
-    object: Partial<Record<keyof CSSStyleDeclaration, string | number>>
-): void;
+export function documentCss(element: keyof HTMLElementTagNameMap): Partial<Record<keyof CSSStyleDeclaration, string>>;
+export function documentCss(element: keyof HTMLElementTagNameMap, object: Partial<Record<keyof CSSStyleDeclaration, string | number>>): void;
 export function documentCss(element: string): Partial<Record<keyof CSSStyleDeclaration, string>>;
-export function documentCss(
-    element: string,
-    object: Partial<Record<keyof CSSStyleDeclaration, string | number>>
-): void;
+export function documentCss(element: string, object: Partial<Record<keyof CSSStyleDeclaration, string | number>>): void;
 export function documentCss(
     element: string,
     object?: Partial<Record<keyof CSSStyleDeclaration, string | number>>
@@ -85,8 +68,7 @@ export function documentCss(
         throw new SyntaxError("Selector cannot be empty.");
     }
 
-    let styleTag: HTMLStyleElement | null =
-        document.querySelector<HTMLStyleElement>("style[js-styles]");
+    let styleTag: HTMLStyleElement | null = document.querySelector<HTMLStyleElement>("style[js-styles]");
 
     if (!styleTag) {
         styleTag = document.createElement<"style">("style");
@@ -188,17 +170,17 @@ export function getSiblings(this: ChildNode, inclusive?: boolean): Arr<ChildNode
     if (inclusive) {
         return call(asArr, siblings); // Include current node as part of siblings
     } else {
-        return call(asArr, siblings.filter((node) => !node.isSameNode(this)));
+        return call(
+            asArr,
+            siblings.filter((node) => !node.isSameNode(this))
+        );
     }
 }
 
 // oxlint-disable-next-line id-match
 export function $(this: ParentNode, selector: string): Element | null {
     try {
-        if (selector.includes(","))
-            throw new SyntaxError(
-                "commas are not allowed in query selectors that can only select 1 element"
-            );
+        if (selector.includes(",")) throw new SyntaxError("commas are not allowed in query selectors that can only select 1 element");
         return this.querySelector(selector);
     } catch (e) {
         if (e instanceof SyntaxError || (e instanceof DOMException && e.name === "SyntaxError")) {
@@ -275,21 +257,9 @@ export function css(this: HTMLElement): CSS.Object;
 export function css(this: HTMLElement, key: CSS.PropertyName): string | number;
 export function css(this: HTMLElement, key: CSS.PropertyName, value: string | number | null): void;
 export function css(this: HTMLElement, key: CSS.Object): void;
-export function css(
-    this: HTMLElement,
-    key?: CSS.PropertyName | CSS.Object,
-    value?: string | number | null
-): CSS.Object | string | number | void;
-export function css(
-    this: HTMLElement,
-    key?: CSS.PropertyName | CSS.Object,
-    value?: string | number | null
-): CSS.Object | string | number | void;
-export function css(
-    this: HTMLElement,
-    key?: CSS.PropertyName | CSS.Object,
-    value?: string | number | null
-): CSS.Object | string | number | void {
+export function css(this: HTMLElement, key?: CSS.PropertyName | CSS.Object, value?: string | number | null): CSS.Object | string | number | void;
+export function css(this: HTMLElement, key?: CSS.PropertyName | CSS.Object, value?: string | number | null): CSS.Object | string | number | void;
+export function css(this: HTMLElement, key?: CSS.PropertyName | CSS.Object, value?: string | number | null): CSS.Object | string | number | void {
     const icss = this.style;
 
     // If request for computed styles or all styles
@@ -354,11 +324,7 @@ export function html(this: Element, input?: string): string | void {
     } else return this.innerHTML;
 }
 
-export function text(
-    this: Element,
-    internalText?: string | ((oldText: string) => string),
-    ...input: string[]
-): string {
+export function text(this: Element, internalText?: string | ((oldText: string) => string), ...input: string[]): string {
     // If text is provided, update the textContent
     if (internalText !== undefined) {
         if (typeof internalText === "string") {
@@ -371,11 +337,7 @@ export function text(
     return this.textContent;
 }
 
-export function attr<T extends Element, K extends keyof T>(
-    this: T,
-    key: K,
-    value?: T[K]
-): T[K] | void {
+export function attr<T extends Element, K extends keyof T>(this: T, key: K, value?: T[K]): T[K] | void {
     if (value) {
         this[key] = value;
     } else return this[key];
@@ -406,14 +368,8 @@ const defaultCopy: Required<Omit<ElementCopyOptions, "fallbackId">> = {
 
 export function copy<T extends Element>(this: T, object: ElementCopyOptions): T;
 export function copy<T extends Element>(this: T, children?: boolean): T;
-export function copy<T extends Element>(
-    this: T,
-    childrenOrObject?: boolean | ElementCopyOptions
-): T;
-export function copy<T extends Element>(
-    this: T,
-    childrenOrObject: boolean | ElementCopyOptions = true
-): T {
+export function copy<T extends Element>(this: T, childrenOrObject?: boolean | ElementCopyOptions): T;
+export function copy<T extends Element>(this: T, childrenOrObject: boolean | ElementCopyOptions = true): T {
     let options: ElementCopyOptions;
     if (typeof childrenOrObject === "boolean") {
         options = {
@@ -428,9 +384,7 @@ export function copy<T extends Element>(
     }
 
     if (this.id !== "" && !options.fallbackId) {
-        throw new CopyError(
-            "The duplicate element would have the same ID as the source element. Set a fallbackId to prevent ID duplication"
-        );
+        throw new CopyError("The duplicate element would have the same ID as the source element. Set a fallbackId to prevent ID duplication");
     }
 
     const clone = document.createElementNS(this.namespaceURI, this.tagName) as T;
@@ -453,9 +407,7 @@ export function copy<T extends Element>(
     if (options.copyChildren || options.copyAll) {
         for (const child of Array.from(this.childNodes)) {
             if ("id" in child && child.id !== "") {
-                console.warn(
-                    "Child node has ID. Duplicate node IDs possible, skipping copy of IDs..."
-                );
+                console.warn("Child node has ID. Duplicate node IDs possible, skipping copy of IDs...");
                 child.id = "";
             }
 
@@ -477,9 +429,7 @@ export function isVisible(this: HTMLElement): boolean {
 
     const elCss = window.getComputedStyle(this);
 
-    return (
-        elCss.display !== "none" && elCss.visibility !== "hidden" && parseFloat(elCss.opacity) > 0
-    );
+    return elCss.display !== "none" && elCss.visibility !== "hidden" && parseFloat(elCss.opacity) > 0;
 }
 
 /* Collections */
@@ -545,7 +495,7 @@ export function val(this: HTMLInputElement): InputValueAccessor {
 
             // Try recursively if the input type is time, because dates are important here
             if (!date && self.type === "time") {
-                date = (value => {
+                date = ((value) => {
                     const [h, m, s] = value.split(":");
                     const [sec, ms] = (s ?? "0").split(".");
                     const innerDate = new Date();
@@ -576,12 +526,7 @@ export function val(this: HTMLInputElement): InputValueAccessor {
                 return "date";
             } else if (!isNaN(self.valueAsNumber)) {
                 return "number";
-            } else if (
-                self.value === "true" ||
-                self.value === "false" ||
-                self.value === "1" ||
-                self.value === "0"
-            ) {
+            } else if (self.value === "true" || self.value === "false" || self.value === "1" || self.value === "0") {
                 return "boolean";
             } else {
                 return "string";

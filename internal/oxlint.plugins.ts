@@ -30,15 +30,13 @@ const validatedThrows = defineRule({
                 .getJSDocTags(declaration)
                 .filter((tag) => tag.tagName.text === "throws" || tag.tagName.text === "exception")
                 .map((tag) => {
-                    const typeExpression = tag
-                        .getChildren()
-                        .find((child) => ts.isJSDocTypeExpression(child));
+                    const typeExpression = tag.getChildren().find((child) => ts.isJSDocTypeExpression(child));
 
                     return typeExpression
                         ? typeExpression
-                            .getText()
-                            .replace(/^\{|}$/g, "")
-                            .trim()
+                              .getText()
+                              .replace(/^\{|}$/g, "")
+                              .trim()
                         : "unknown";
                 })
                 .sort();
@@ -49,10 +47,7 @@ const validatedThrows = defineRule({
             const types = new Set<string>();
 
             function visit(node: ts.Node): void {
-                if (
-                    node !== declaration &&
-                    (ts.isFunctionDeclaration(node) || ts.isClassDeclaration(node))
-                ) {
+                if (node !== declaration && (ts.isFunctionDeclaration(node) || ts.isClassDeclaration(node))) {
                     return;
                 }
 
@@ -108,13 +103,9 @@ const validatedThrows = defineRule({
                 if (!targetSymbol || !implementationSymbol) return;
 
                 // The .d.ts declaration is the source of truth.
-                const declarations = getDeclarations(targetSymbol).filter(
-                    (declaration) => declaration.getSourceFile().isDeclarationFile
-                );
+                const declarations = getDeclarations(targetSymbol).filter((declaration) => declaration.getSourceFile().isDeclarationFile);
 
-                const implementations = getDeclarations(implementationSymbol).filter(
-                    (declaration) => !declaration.getSourceFile().isDeclarationFile
-                );
+                const implementations = getDeclarations(implementationSymbol).filter((declaration) => !declaration.getSourceFile().isDeclarationFile);
 
                 if (!declarations.length || !implementations.length) return;
 

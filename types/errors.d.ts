@@ -49,13 +49,8 @@ interface ErrorClass {
  * @since 1.0.0
  */
 interface ParameterErrorClass {
-    new <T extends Class<Error> | null>(
-        error: T,
-        message?: string,
-        options?: ErrorOptions
-    ): ParameterError<T>;
+    new <T extends Class<Error> | null>(error: T, message?: string, options?: ErrorOptions): ParameterError<T>;
 }
-
 
 // oxlint-disable-next-line jsdoc-js/require-jsdoc
 interface ParameterError<T extends Class<Error> | null> extends Error {

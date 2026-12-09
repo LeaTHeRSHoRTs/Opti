@@ -55,12 +55,7 @@ describe("equals", () => {
     });
 
     it("should compare union structures regardless of order", () => {
-        expect(
-            Struct.equals(
-                Struct.array(Struct.String, Struct.Number),
-                Struct.array(Struct.Number, Struct.String)
-            )
-        ).toBe(true);
+        expect(Struct.equals(Struct.array(Struct.String, Struct.Number), Struct.array(Struct.Number, Struct.String))).toBe(true);
     });
 });
 
@@ -89,12 +84,9 @@ describe("matches", () => {
     const eachObj = [obj, complex];
     const eachArr = [strArr, numArr, boolArr];
 
-    it.each([...eachSimple, ...eachArr, ...eachObj])(
-        "should always match $1 when the Struct is Unknown",
-        () => {
-            expect(Struct.matches(1, Struct.Unknown)).toBe(true);
-        }
-    );
+    it.each([...eachSimple, ...eachArr, ...eachObj])("should always match $1 when the Struct is Unknown", () => {
+        expect(Struct.matches(1, Struct.Unknown)).toBe(true);
+    });
 
     it("should return true for basic structs who match the value", () => {
         expect(Struct.matches(str, Struct.String)).toBe(true);
@@ -173,5 +165,58 @@ describe("matches", () => {
         });
 
         expect(Struct.matches(complex, Complex)).toBe(true);
+    });
+});
+
+describe("union", () => {
+    it("should make unions that are assignable to two or more different types", () => {
+        const union1 = Struct.union(Struct.String, Struct.Number);
+        const union2 = Struct.union(Struct.Array, Struct.Null, Struct.Boolean);
+        const union3 = Struct.union(Struct.BigInt, Struct.Number, Struct.Undefined);
+
+        expect(Struct.matches("hello", union1)).toBe(true);
+        expect(Struct.matches(42, union1)).toBe(true);
+        expect(Struct.matches(true, union1)).toBe(false);
+
+        expect(Struct.matches([], union2)).toBe(true);
+        expect(Struct.matches(null, union2)).toBe(true);
+        expect(Struct.matches(false, union2)).toBe(true);
+        expect(Struct.matches({}, union2)).toBe(false);
+
+        expect(Struct.matches(42n, union3)).toBe(true);
+        expect(Struct.matches(42, union3)).toBe(true);
+        expect(Struct.matches(undefined, union3)).toBe(true);
+        expect(Struct.matches("hello", union3)).toBe(false);
+    });
+
+    it("should be able to make unions of complex types", () => {
+        const person = Struct.object({
+            name: Struct.String,
+            age: Struct.Number
+        });
+
+        const values = Struct.array(Struct.Number);
+
+        const union1 = Struct.union(person, values);
+        const union2 = Struct.union(
+            Struct.object({ enabled: Struct.Boolean }),
+            Struct.array(Struct.String),
+            Struct.Null
+        );
+
+        // Object | Array
+        expect(Struct.matches({ name: "Alex", age: 20 }, union1)).toBe(true);
+        expect(Struct.matches([1, 2, 3], union1)).toBe(true);
+        expect(Struct.matches({ name: "Alex", age: "20" }, union1)).toBe(false);
+        expect(Struct.matches("hello", union1)).toBe(false);
+
+        // Object | Array | Null
+        expect(Struct.matches({ enabled: true }, union2)).toBe(true);
+        expect(Struct.matches(["hello", "world"], union2)).toBe(true);
+        expect(Struct.matches(null, union2)).toBe(true);
+        expect(Struct.matches({ enabled: "yes" }, union2)).toBe(false);
+        expect(Struct.matches([1, 2, 3], union2)).toBe(false);
+        expect(Struct.matches(undefined, union2)).toBe(false);
+
     });
 });

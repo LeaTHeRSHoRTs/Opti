@@ -33,7 +33,8 @@ export default defineConfig({
                 ...definitionRules,
                 // var is used in this scope to expose globals
                 "no-var": "off",
-                "no-undef": "off"
+                "no-undef": "off",
+                "stylistic/indent": "off"
             }
         },
         {

@@ -1,7 +1,7 @@
 import "opti";
 import { expectParameterError } from "./helpers";
 
-describe("Array.unique", () => {
+describe("Array.unique()", () => {
     it("should filter out the non-unique values", () => {
         const arr = [1, 2, 2, 3];
         expect(arr.unique()).toStrictEqual([1, 2, 3]);
@@ -22,7 +22,7 @@ describe("Array.unique", () => {
     });
 });
 
-describe("Array.chunk", () => {
+describe("Array.chunk(size)", () => {
     it("should turn a normal array into a multidimensional array", () => {
         const arr = [1, 2, 3, 4, 5];
         const newArr = arr.chunk(2);
@@ -68,7 +68,7 @@ describe("Array.chunk", () => {
     );
 });
 
-describe("Array.pluck", () => {
+describe("Array.pluck[(index) | (func)]", () => {
     let arr: (number | string | boolean)[] = [1, true, 3, 4, false, 5];
 
     beforeEach(() => {
@@ -93,9 +93,8 @@ describe("Array.pluck", () => {
         expect(arr).toContain(true);
     });
 
-    it.each([-1, 6, 100, -Infinity, Infinity])(
-        "should throw a RangeError for invalid index %i",
-        (index) => expect(() => [1, 2, 3, 4, 5].pluck(index)).toThrow(expectParameterError(RangeError))
+    it.each([-1, 6, 100, -Infinity, Infinity])("should throw a RangeError for invalid index %i", (index) =>
+        expect(() => [1, 2, 3, 4, 5].pluck(index)).toThrow(expectParameterError(RangeError))
     );
 
     it("should throw a RangeError when accessing an empty array", () => {
@@ -110,7 +109,7 @@ describe("Array.pluck", () => {
     });
 });
 
-describe("Array.pluckLast", () => {
+describe("Array.pluckLast(func)", () => {
     let arr: (number | string | boolean)[];
 
     beforeEach(() => {
@@ -145,7 +144,7 @@ describe("Array.pluckLast", () => {
     });
 });
 
-describe("Array.insert", () => {
+describe("Array.insert(index, ...values)", () => {
     it("should be able to insert elements into an array at index", () => {
         const arr = [1, 2, 3, 5];
         arr.insert(3, 4);
@@ -170,15 +169,12 @@ describe("Array.insert", () => {
         expect(arr).toEqual([1, 4, undefined, 3]);
     });
 
-    it.each([-1, -Infinity, Infinity])(
-        "should throw a ParameterError for invalid index value %i",
-        (index) => {
-            expect(() => [1, 2, 3].insert(index, 4)).toThrow(expectParameterError(RangeError));
-        }
-    );
+    it.each([-1, -Infinity, Infinity])("should throw a ParameterError for invalid index value %i", (index) => {
+        expect(() => [1, 2, 3].insert(index, 4)).toThrow(expectParameterError(RangeError));
+    });
 });
 
-describe("Array.relocate", () => {
+describe("Array.relocate(index, offset)", () => {
     it("should relocate a value backwards by an offset", () => {
         const arr = ["A", "B", "D", "C"];
         const location = arr.relocate(3, -1);
@@ -203,15 +199,12 @@ describe("Array.relocate", () => {
         expect(arr).toHaveLength(3);
     });
 
-    it.each([-Infinity, Infinity])(
-        "should handle the invalid offset %i by returning null",
-        (offset) => {
-            const arr = [1, 2, 3];
+    it.each([-Infinity, Infinity])("should handle the invalid offset %i by returning null", (offset) => {
+        const arr = [1, 2, 3];
 
-            expect(arr.relocate(0, offset)).toBe(null);
-            expect(arr).toStrictEqual([1, 2, 3]);
-        }
-    );
+        expect(arr.relocate(0, offset)).toBe(null);
+        expect(arr).toStrictEqual([1, 2, 3]);
+    });
 
     it.each([-Infinity, Infinity])("should handle the invalid index %i by throwing", (index) => {
         const arr = [1, 2, 3];
@@ -221,7 +214,7 @@ describe("Array.relocate", () => {
     });
 });
 
-describe("Array.relocateTo", () => {
+describe("Array.relocateTo(index, location)", () => {
     it("should be able to relocate a value to an index", () => {
         const arr = ["A", "B", "D", "C"];
         arr.relocateTo(3, 2);
@@ -237,28 +230,22 @@ describe("Array.relocateTo", () => {
         expect(arr).toHaveLength(3);
     });
 
-    it.each([-1, 4, 100, -Infinity, Infinity])(
-        "should throw for invalid source index %i",
-        (index) => {
-            const arr = [1, 2, 3];
+    it.each([-1, 4, 100, -Infinity, Infinity])("should throw for invalid source index %i", (index) => {
+        const arr = [1, 2, 3];
 
-            expect(() => arr.relocateTo(index, 1)).toThrow(expectParameterError(RangeError));
-            expect(arr).toStrictEqual([1, 2, 3]);
-        }
-    );
+        expect(() => arr.relocateTo(index, 1)).toThrow(expectParameterError(RangeError));
+        expect(arr).toStrictEqual([1, 2, 3]);
+    });
 
-    it.each([-1, 3, 4, -Infinity, Infinity])(
-        "should handle invalid destination index %i",
-        (index) => {
-            const arr = [1, 2, 3];
+    it.each([-1, 3, 4, -Infinity, Infinity])("should handle invalid destination index %i", (index) => {
+        const arr = [1, 2, 3];
 
-            expect(() => arr.relocateTo(0, index)).toThrow(expectParameterError(RangeError));
-            expect(arr).toStrictEqual([1, 2, 3]);
-        }
-    );
+        expect(() => arr.relocateTo(0, index)).toThrow(expectParameterError(RangeError));
+        expect(arr).toStrictEqual([1, 2, 3]);
+    });
 });
 
-describe("Array.replace", () => {
+describe("Array.replace[(index, val) | (func)]", () => {
     let arr1 = [1, 2, 3, 100, 5];
     let arr2 = ["A", "B", "C", "Y", "E"];
     let arr3: object[] = [
@@ -345,39 +332,25 @@ describe("Array.replace", () => {
     });
 });
 
-describe("Array.sortBy", () => {
+describe("Array.sorted()", () => {
     it("should fallback for mixed type arrays", () => {
         const arr = [1, "2", 3];
-        const result = [...arr].sortBy("increasing");
+        const result = [...arr].sorted();
         expect(result).toEqual([1, "2", 3]);
     });
 
     it("should be able to sort numbers my numerical order", () => {
-        expect([1, 7, 2, 3, 5, 4, 6].sortBy("increasing")).toStrictEqual([1, 2, 3, 4, 5, 6, 7]);
-        expect([1, 7, 2, 3, 5, 4, 6].sortBy("decreasing")).toStrictEqual([7, 6, 5, 4, 3, 2, 1]);
+        expect([1, 7, 2, 3, 5, 4, 6].sorted()).toStrictEqual([1, 2, 3, 4, 5, 6, 7]);
     });
 
     it("should be able to sort alphabetically", () => {
-        expect(["E", "B", "A", "C", "D"].sortBy("alpha")).toStrictEqual(["A", "B", "C", "D", "E"]);
-        expect(["E", "B", "A", "C", "D"].sortBy("alpha-reverse")).toStrictEqual([
-            "E",
-            "D",
-            "C",
-            "B",
-            "A"
-        ]);
+        expect(["E", "B", "A", "C", "D"].sorted()).toStrictEqual(["A", "B", "C", "D", "E"]);
     });
 
     it("should be able to sort dates", () => {
         const now = new Date();
         const earlier = new Date(0);
         const later = new Date(Date.now() + 100);
-        expect([now, earlier, later].sortBy("earlier")).toStrictEqual([earlier, now, later]);
-        expect([now, earlier, later].sortBy("later")).toStrictEqual([later, now, earlier]);
-    });
-
-    it("should be able to sort normally still", () => {
-        expect(["A", "C", "B", "D", "E"].sort()).toStrictEqual(["A", "B", "C", "D", "E"]);
-        expect([1, 4, 5, 3, 2].sort((a, b) => a - b)).toStrictEqual([1, 2, 3, 4, 5]);
+        expect([now, earlier, later].sorted()).toStrictEqual([earlier, now, later]);
     });
 });

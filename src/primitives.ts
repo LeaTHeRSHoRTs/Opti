@@ -53,14 +53,8 @@ export function toCase(this: string, format: Str.Case): string {
         case "camel":
             return this.replace(regex, (_, _s, next) => next.toUpperCase());
         case "pascal":
-            return this.replace(regex, (_, _s, next) => next.toUpperCase()).replace(
-                /^\s*(\S)/,
-                (_, first) => first.toUpperCase()
-            );
+            return this.replace(regex, (_, _s, next) => next.toUpperCase()).replace(/^\s*(\S)/, (_, first) => first.toUpperCase());
         case "train":
-            return this.replace(regex, (_, _s, next) => next.toUpperCase()).replace(
-                /^\s*(\S)/,
-                (_, first) => first.toUpperCase()
-            );
+            return this.replace(regex, (_, _s, next) => next.toUpperCase()).replace(/^\s*(\S)/, (_, first) => first.toUpperCase());
     }
 }

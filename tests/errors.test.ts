@@ -1,6 +1,6 @@
 import "opti";
 
-const Errors: { name: string, instance: ErrorClass }[] = [
+const Errors: { name: string; instance: ErrorClass }[] = [
     { name: "CloneError", instance: CloneError },
     { name: "NotImplementedError", instance: NotImplementedError },
     { name: "ZeroError", instance: ZeroError },

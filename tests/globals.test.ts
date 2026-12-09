@@ -93,9 +93,7 @@ describe("Enum", () => {
 
         expect(error).toBeDefined();
         expect(error).toEqual(expectParameterError(SyntaxError));
-        expect(error?.message).toBe(
-            "Enum values must be defined and may only be the characters A-Z, a-z, 0-9, _ and $"
-        );
+        expect(error?.message).toBe("Enum values must be defined and may only be the characters A-Z, a-z, 0-9, _ and $");
     });
 
     it("should be iterable", () => {
