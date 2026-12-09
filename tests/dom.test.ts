@@ -12,7 +12,7 @@ afterAll(() => {
 describe("Document.ready", () => {
     it("should run on DOMContentLoaded", async () => {
         const promise = new Promise<void>((resolve) => {
-            document.ready(() => {
+            document.$ready(() => {
                 expect(true).toBeTruthy();
                 resolve();
             });
@@ -28,7 +28,7 @@ describe("Document.leaving", () => {
     it("should run when the user attempts to leave using beforeunload", () => {
         const callback = vi.fn<() => void>();
 
-        document.leaving(callback);
+        document.$leaving(callback);
         window.dispatchEvent(new Event("beforeunload"));
 
         expect(callback).toHaveBeenCalledOnce();
@@ -37,7 +37,7 @@ describe("Document.leaving", () => {
     it("should run when the user attempts to leave using pagehide", () => {
         const callback = vi.fn<() => void>();
 
-        document.leaving(callback);
+        document.$leaving(callback);
         window.dispatchEvent(new Event("pagehide"));
 
         expect(callback).toHaveBeenCalledOnce();
@@ -51,7 +51,7 @@ describe("Document.leaving", () => {
             value: "hidden"
         });
 
-        document.leaving(callback);
+        document.$leaving(callback);
         document.dispatchEvent(new Event("visibilitychange"));
 
         expect(callback).toHaveBeenCalledOnce();
@@ -64,7 +64,7 @@ describe("Document.css", () => {
         div.className = "target";
         document.body.appendChild(div);
 
-        document.css("div.target", {
+        document.$css("div.target", {
             color: "red"
         });
 
@@ -91,13 +91,13 @@ describe("Document.css", () => {
         // oxlint-disable-next-line typescript/no-non-null-assertion
         styleSheet.sheet!.insertRule("div.target { color: red; font-size: 20px }");
 
-        expect(document.css("div.target")).toHaveProperty("color");
-        expect(document.css("div.target").color).toBe("red");
+        expect(document.$css("div.target")).toHaveProperty("color");
+        expect(document.$css("div.target").color).toBe("red");
     });
 
     it("should throw if no selector is specified", () => {
         expect(() => {
-            document.css("");
+            document.$css("");
         }).toThrow(SyntaxError);
     });
 });
@@ -111,7 +111,7 @@ describe("Node.getParent", () => {
         parent.appendChild(child);
         document.body.appendChild(parent);
 
-        expect(child.getParent()).toBe(parent);
+        expect(child.$parent()).toBe(parent);
     });
 });
 
@@ -126,7 +126,7 @@ describe("Node.getAncestor", () => {
         parent.appendChild(child);
         document.body.appendChild(ancestor);
 
-        expect(child.getAncestor(".target")).toBe(ancestor);
+        expect(child.$ancestor(".target")).toBe(ancestor);
     });
 
     it("should return null if no matching ancestor", () => {
@@ -136,7 +136,7 @@ describe("Node.getAncestor", () => {
         parent.appendChild(child);
         document.body.appendChild(parent);
 
-        expect(child.getAncestor("footer")).toBeNull();
+        expect(child.$ancestor("footer")).toBeNull();
     });
 
     it("should return the direct parent when level is 1", () => {
@@ -149,7 +149,7 @@ describe("Node.getAncestor", () => {
         document.body.appendChild(grandparent);
 
         // level 1 → direct parent
-        expect(child.getAncestor(1)).toBe(parent);
+        expect(child.$ancestor(1)).toBe(parent);
     });
 
     it("should return the grandparent when level is 2", () => {
@@ -164,7 +164,7 @@ describe("Node.getAncestor", () => {
         document.body.appendChild(great);
 
         // level 2 → grandparent
-        expect(child.getAncestor(2)).toBe(grandparent);
+        expect(child.$ancestor(2)).toBe(grandparent);
     });
 
     it("should return null if the requested level exceeds tree depth", () => {
@@ -175,7 +175,7 @@ describe("Node.getAncestor", () => {
         document.body.appendChild(parent);
 
         // Only one ancestor exists; level 2 should be null
-        expect(child.getAncestor(100)).toBeNull();
+        expect(child.$ancestor(100)).toBeNull();
     });
 
     it("should return the node itself when level is 0", () => {
@@ -183,7 +183,7 @@ describe("Node.getAncestor", () => {
         document.body.appendChild(node);
 
         // level 0 → the node itself
-        expect(node.getAncestor(0)).toBe(node);
+        expect(node.$ancestor(0)).toBe(node);
     });
 
     it("should return the closest ancestor of a text node", () => {
@@ -196,7 +196,7 @@ describe("Node.getAncestor", () => {
         parent.appendChild(child);
         document.body.appendChild(ancestor);
 
-        expect(child.getAncestor(1)).toBe(parent);
+        expect(child.$ancestor(1)).toBe(parent);
     });
 });
 
@@ -210,7 +210,7 @@ describe("Node.getChildren", () => {
         parent.appendChild(child2);
         document.body.appendChild(parent);
 
-        const children = parent.getChildren();
+        const children = parent.$children();
         expect(children).toBeDefined();
         expect(children).toContain(child1);
         expect(children).toContain(child2);
@@ -228,7 +228,7 @@ describe("Node.getSiblings", () => {
         parent.appendChild(child2);
         document.body.appendChild(parent);
 
-        const siblings = child1.getSiblings();
+        const siblings = child1.$siblings();
         expect(siblings).toContain(child2);
         expect(siblings).not.toContain(child1);
     });
@@ -242,7 +242,7 @@ describe("Node.getSiblings", () => {
         parent.appendChild(child2);
         document.body.appendChild(parent);
 
-        const siblings = child1.getSiblings(true);
+        const siblings = child1.$siblings(true);
         expect(siblings).toContain(child2);
         expect(siblings).toContain(child1);
     });
@@ -348,18 +348,18 @@ describe("Element.txt", () => {
     });
 
     it("should set text content", () => {
-        element.txt("Test");
+        element.$txt("Test");
         expect(element.textContent).toBe("Test");
     });
 
     it("should get text content", () => {
         element.textContent = "Hello";
-        expect(element.txt()).toBe("Hello");
+        expect(element.$txt()).toBe("Hello");
     });
 
     it("should be able to set the content based on a function", () => {
         element.textContent = "Hello";
-        element.txt((original) => original + "_World");
+        element.$txt((original) => original + "_World");
         expect(element.textContent).toBe("Hello_World");
     });
 });
@@ -372,13 +372,13 @@ describe("Element.html", () => {
     });
 
     it("should set inner HTML content", () => {
-        element.html("<p>Hello</p>");
+        element.$html("<p>Hello</p>");
         expect(element.innerHTML).toBe("<p>Hello</p>");
     });
 
     it("should be able to get html content", () => {
         element.innerHTML = "<p>Hello</p>";
-        expect(element.html()).toBe("<p>Hello</p>");
+        expect(element.$html()).toBe("<p>Hello</p>");
     });
 });
 
@@ -390,7 +390,7 @@ describe("Element.addClass", () => {
     });
 
     it("should add a class to the element", () => {
-        element.addClass("test-class");
+        element.$addClass("test-class");
         expect(element.classList.contains("test-class")).toBeTruthy();
     });
 });
@@ -404,7 +404,7 @@ describe("Element.removeClass", () => {
     });
 
     it("should remove a class from the element", () => {
-        element.removeClass("test-class");
+        element.$removeClass("test-class");
         expect(element.classList.contains("test-class")).toBeFalsy();
     });
 });
@@ -417,9 +417,9 @@ describe("Element.toggleClass", () => {
     });
 
     it("should toggle a class on the element", () => {
-        element.toggleClass("test-class");
+        element.$toggleClass("test-class");
         expect(element.classList.contains("test-class")).toBeTruthy();
-        element.toggleClass("test-class");
+        element.$toggleClass("test-class");
         expect(element.classList.contains("test-class")).toBeFalsy();
     });
 });
@@ -433,11 +433,11 @@ describe("Element.hasClass", () => {
 
     it("should return true if the element has the specified class", () => {
         element.classList.add("test-class");
-        expect(element.hasClass("test-class")).toBeTruthy();
+        expect(element.$hasClass("test-class")).toBeTruthy();
     });
 
     it("should return false if the element does not have the specified class", () => {
-        expect(element.hasClass("test-class")).toBeFalsy();
+        expect(element.$hasClass("test-class")).toBeFalsy();
     });
 });
 
@@ -464,7 +464,7 @@ describe("Element.copy", () => {
     });
 
     it("should be able to copy an element's basic properties", () => {
-        const copy = el.copy();
+        const copy = el.$copy();
 
         expect(copy).toMatchObject<Partial<HTMLElement>>({
             tagName: "DIV",
@@ -532,7 +532,7 @@ describe("Element.copy", () => {
     });
 
     it("should be able to copy over children", () => {
-        const copy = el.copy(true);
+        const copy = el.$copy(true);
 
         el.click();
         copy.click();
@@ -542,7 +542,7 @@ describe("Element.copy", () => {
     });
 
     it("should support the object options", () => {
-        const copy = el.copy({
+        const copy = el.$copy({
             fallbackId: "fallback",
             copyAttributes: true,
             copyChildren: true
@@ -561,7 +561,7 @@ describe("Element.copy", () => {
         el.id = "id";
 
         try {
-            const copy = el.copy(true);
+            const copy = el.$copy(true);
         } catch (e) {
             error = e;
         }
@@ -589,10 +589,10 @@ describe("HTMLElement.css", () => {
     });
 
     it("should be able to apply CSS styles to the element", () => {
-        element.css({ color: "red" });
+        element.$css({ color: "red" });
         expect(element.style.color).toBe("red");
 
-        element.css("color", "green");
+        element.$css("color", "green");
         expect(element.style.color).toBe("green");
     });
 
@@ -601,7 +601,7 @@ describe("HTMLElement.css", () => {
         element.style.backgroundColor = "green";
         element.style.fontWeight = "300";
 
-        expect(element.css()).toStrictEqual<CSS.Object>({
+        expect(element.$css()).toStrictEqual<CSS.Object>({
             color: "red",
             backgroundColor: "green",
             fontWeight: 300
@@ -613,23 +613,23 @@ describe("HTMLElement.css", () => {
         element.style.backgroundColor = "green";
         element.style.fontWeight = "300";
 
-        expect(element.css("color")).toBe("red");
-        expect(element.css("backgroundColor")).toBe("green");
-        expect(element.css("fontWeight")).toBe(300);
+        expect(element.$css("color")).toBe("red");
+        expect(element.$css("backgroundColor")).toBe("green");
+        expect(element.$css("fontWeight")).toBe(300);
     });
 
     it("should be able to handle values that could be 0 accordingly", () => {
         element.style.opacity = "0";
         element.style.width = "0px";
 
-        expect(element.css("opacity")).toBe(0);
-        expect(element.css("width")).toBe(0);
+        expect(element.$css("opacity")).toBe(0);
+        expect(element.$css("width")).toBe(0);
     });
 
     it("should be able to handle invalid cases", () => {
         const original = window.getComputedStyle(element);
-        element.css("accentColor", "nothing");
-        element.css("color", 12);
+        element.$css("accentColor", "nothing");
+        element.$css("color", 12);
         const computed = window.getComputedStyle(element);
         expect(computed.accentColor).toBeOneOf([original.accentColor, "rgba(0, 0, 0, 0)"]);
         expect(computed.color).toBeOneOf([original.color, "rgba(0, 0, 0, 0)"]);
@@ -642,8 +642,8 @@ describe("HTMLElement.css", () => {
         expect(element.style.color).toBe("red");
         expect(element.style.width).toBe("100px");
 
-        element.css("color", null);
-        element.css("width", null);
+        element.$css("color", null);
+        element.$css("width", null);
 
         expect(element.style.color).toBe("");
         expect(element.style.width).toBe("");
@@ -658,8 +658,8 @@ describe("HTMLElement.show", () => {
     });
 
     it("should show the element", () => {
-        element.hide();
-        element.show();
+        element.$hide();
+        element.$show();
         expect(element.style.visibility).toBe("visible");
     });
 });
@@ -672,8 +672,8 @@ describe("HTMLElement.hide", () => {
     });
 
     it("should hide the element", () => {
-        element.show(); // first show
-        element.hide();
+        element.$show(); // first show
+        element.$hide();
         expect(element.style.visibility).toBe("hidden");
     });
 });
@@ -687,9 +687,9 @@ describe("HTMLElement.toggle", () => {
     });
 
     it("should toggle the visibility of the element", () => {
-        element.toggle();
+        element.$toggle();
         expect(element.style.visibility).toBe("hidden");
-        element.toggle();
+        element.$toggle();
         expect(element.style.visibility).toBe("visible");
     });
 });
@@ -707,7 +707,7 @@ describe("HTMLFormElement.serialize", () => {
     });
 
     it("should return empty string for empty form", () => {
-        expect(el.serialize()).toBe("");
+        expect(el.$serialize()).toBe("");
     });
 
     it("should serialize single input", () => {
@@ -715,7 +715,7 @@ describe("HTMLFormElement.serialize", () => {
         input.name = "username";
         input.value = "broski";
         el.append(input);
-        expect(el.serialize()).toBe("username=broski");
+        expect(el.$serialize()).toBe("username=broski");
     });
 
     it("should serialize multiple inputs", () => {
@@ -730,7 +730,7 @@ describe("HTMLFormElement.serialize", () => {
         age.value = "15";
 
         el.append(user, age);
-        expect(el.serialize()).toBe("user=broski&age=15");
+        expect(el.$serialize()).toBe("user=broski&age=15");
     });
 
     it("should skip inputs without name", () => {
@@ -742,7 +742,7 @@ describe("HTMLFormElement.serialize", () => {
         keep.value = "W";
 
         el.append(skip, keep);
-        expect(el.serialize()).toBe("real=W");
+        expect(el.$serialize()).toBe("real=W");
     });
 
     it("should only serialize checked checkboxes", () => {
@@ -759,7 +759,7 @@ describe("HTMLFormElement.serialize", () => {
         cb2.checked = false;
 
         el.append(cb1, cb2);
-        expect(el.serialize()).toBe("sub=yes");
+        expect(el.$serialize()).toBe("sub=yes");
     });
 
     it("should only include selected radio", () => {
@@ -775,7 +775,7 @@ describe("HTMLFormElement.serialize", () => {
         r2.checked = true;
 
         el.append(r1, r2);
-        expect(el.serialize()).toBe("plan=premium");
+        expect(el.$serialize()).toBe("plan=premium");
     });
 
     it("should URL-encode keys and values", () => {
@@ -784,7 +784,7 @@ describe("HTMLFormElement.serialize", () => {
         input.value = "bro ski";
 
         el.append(input);
-        expect(el.serialize()).toBe("user%20name=bro%20ski");
+        expect(el.$serialize()).toBe("user%20name=bro%20ski");
     });
 });
 
@@ -792,16 +792,16 @@ describe("HTMLInputElement.val", () => {
     const el: HTMLInputElement = document.createElement("input");
 
     it("should return an empty value for empty input elements", () => {
-        expect(el.val.asString()).toBe("");
+        expect(el.$val.asString()).toBe("");
     });
 
     it("should return a value when the input element has content", () => {
         el.value = "Hello";
 
-        expect(el.val.asString()).toBe("Hello");
-        expect(el.val.asNumber()).toBeNull();
-        expect(el.val.asBoolean()).toBeNull();
-        expect(el.val.asDate()).toBeNull();
+        expect(el.$val.asString()).toBe("Hello");
+        expect(el.$val.asNumber()).toBeNull();
+        expect(el.$val.asBoolean()).toBeNull();
+        expect(el.$val.asDate()).toBeNull();
     });
 });
 
@@ -831,8 +831,8 @@ describe("HTMLElement.isVisible", () => {
 
         document.body.append(el1, el2);
 
-        expect(el1.isVisible).toBe(true);
-        expect(el2.isVisible).toBe(true);
+        expect(el1.$isVisible).toBe(true);
+        expect(el2.$isVisible).toBe(true);
     });
 
     it("should return false when visibility is set to hidden or display is set to none", () => {
@@ -844,16 +844,16 @@ describe("HTMLElement.isVisible", () => {
         el1.style.visibility = "hidden";
         el2.style.display = "none";
 
-        expect(el1.isVisible).toBe(false);
-        expect(el2.isVisible).toBe(false);
+        expect(el1.$isVisible).toBe(false);
+        expect(el2.$isVisible).toBe(false);
     });
 
     it("should return false when the element isn't in the DOM", () => {
         const el1 = document.createElement("footer");
         const el2 = document.createElement("div");
 
-        expect(el1.isVisible).toBe(false);
-        expect(el2.isVisible).toBe(false);
+        expect(el1.$isVisible).toBe(false);
+        expect(el2.$isVisible).toBe(false);
     });
 
     it("should return false when the opacity of elements is set to 0", () => {
@@ -863,8 +863,8 @@ describe("HTMLElement.isVisible", () => {
         el1.style.opacity = "0";
         el2.style.opacity = "0";
 
-        expect(el1.isVisible).toBe(false);
-        expect(el2.isVisible).toBe(false);
+        expect(el1.$isVisible).toBe(false);
+        expect(el2.$isVisible).toBe(false);
     });
 });
 
@@ -884,23 +884,23 @@ describe("NodeList.addClass, NodeList.removeClass, NodeList.toggleClass", () => 
     });
 
     it("should add the class to each element", () => {
-        nodeList.addClass("new-class");
+        nodeList.$addClass("new-class");
         expect(nodeList[0]?.classList.contains("new-class")).toBe(true);
         expect(nodeList[1]?.classList.contains("new-class")).toBe(true);
     });
 
     it("should remove the class from each element", () => {
-        nodeList.removeClass("item");
+        nodeList.$removeClass("item");
         expect(nodeList[0]?.classList.contains("item")).toBe(false);
         expect(nodeList[1]?.classList.contains("item")).toBe(false);
     });
 
     it("should toggle the class of each element", () => {
-        nodeList.toggleClass("item");
+        nodeList.$toggleClass("item");
         expect(nodeList[0]?.classList.contains("item")).toBe(false);
         expect(nodeList[1]?.classList.contains("item")).toBe(false);
 
-        nodeList.toggleClass("item");
+        nodeList.$toggleClass("item");
         expect(nodeList[0]?.classList.contains("item")).toBe(true);
         expect(nodeList[1]?.classList.contains("item")).toBe(true);
     });

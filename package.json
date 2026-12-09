@@ -36,7 +36,7 @@
         }
     },
     "scripts": {
-        "lint": "oxlint .",
+        "lint": "oxlint src tests types",
         "format": "oxfmt",
         "test": "vitest",
         "typecheck": "npm run typecheck:src && npm run typecheck:types && npm run typecheck:tests",

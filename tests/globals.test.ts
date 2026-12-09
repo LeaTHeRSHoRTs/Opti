@@ -4,7 +4,7 @@ import { expectParameterError } from "./helpers";
 describe("fe", () => {
     it("should immediately invoke a function", () => {
         let called = false;
-        fe(() => {
+        $f(() => {
             called = true;
         });
         (() => {})();
@@ -13,7 +13,7 @@ describe("fe", () => {
     });
 
     it("should be able to return a value", () => {
-        expect(fe(() => "Returned")).toBe("Returned");
+        expect($f(() => "Returned")).toBe("Returned");
     });
 });
 

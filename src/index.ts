@@ -35,7 +35,6 @@ strong(globalThis, "Opti", {
 weak(globalThis, "Struct", Struct.Struct);
 weak(globalThis, "Registries", Registry.Registries);
 weak(globalThis, "Future", Promise);
-weak(Array.prototype, "asArr", Arrays.asArr);
 
 // Errors
 weak(globalThis, "RuntimeError", Errors.RuntimeError);
@@ -51,7 +50,7 @@ weak(globalThis, "FloatingPointError", Errors.FloatingPointError);
 // eslint-disable-next-line prefer-arrow-callback
 weak(
     globalThis,
-    "placeholder",
+    "$placeholder",
     new Proxy(() => {}, {
         get: throwPlaceholder,
         set: throwPlaceholder,
@@ -64,76 +63,77 @@ weak(
 );
 
 // f(...)
-weak(globalThis, "fe", <T, P extends unknown[], R>(iife: Func<T, P, R>, args?: P, thisArg?: T): R => iife.apply(thisArg as T, (args || []) as P));
+weak(globalThis, "$f", <T, P extends unknown[], R>(iife: Func<T, P, R>, args?: P, thisArg?: T): R => iife.apply(thisArg as T, (args || []) as P));
 weak(globalThis, "Enum", Globals.Enum);
 weak(globalThis, "Tuple", Globals.Tuple);
 
-[HTMLDocument, Document].forEach((el) => weak(el.prototype, "ready", Dom.ready));
-[HTMLDocument, Document].forEach((el) => weak(el.prototype, "leaving", Dom.leaving));
-[HTMLDocument, Document].forEach((el) => weak(el.prototype, "css", Dom.documentCss));
+[HTMLDocument, Document].forEach((el) => weak(el.prototype, "$ready", Dom.ready));
+[HTMLDocument, Document].forEach((el) => weak(el.prototype, "$leaving", Dom.leaving));
+[HTMLDocument, Document].forEach((el) => weak(el.prototype, "$css", Dom.documentCss));
 
 weak(Node.prototype, "$", Dom.$);
 weak(Node.prototype, "$$", Dom.$$);
-weak(Node.prototype, "getParent", Dom.getParent);
-weak(Node.prototype, "getAncestor", Dom.getAncestor);
-weak(Node.prototype, "getSiblings", Dom.getSiblings);
-weak(Node.prototype, "getChildren", Dom.getChildren);
+weak(Node.prototype, "$parent", Dom.getParent);
+weak(Node.prototype, "$ancestor", Dom.getAncestor);
+weak(Node.prototype, "$siblings", Dom.getSiblings);
+weak(Node.prototype, "$children", Dom.getChildren);
 
-weak(Element.prototype, "copy", Dom.copy);
-weak(Element.prototype, "txt", Dom.text);
-weak(Element.prototype, "html", Dom.html);
-weak(Element.prototype, "addClass", Dom.addClass);
-weak(Element.prototype, "removeClass", Dom.removeClass);
-weak(Element.prototype, "toggleClass", Dom.toggleClass);
-weak(Element.prototype, "hasClass", Dom.hasClass);
-weak(Element.prototype, "attr", Dom.attr);
+weak(Element.prototype, "$copy", Dom.copy);
+weak(Element.prototype, "$txt", Dom.text);
+weak(Element.prototype, "$html", Dom.html);
+weak(Element.prototype, "$addClass", Dom.addClass);
+weak(Element.prototype, "$removeClass", Dom.removeClass);
+weak(Element.prototype, "$toggleClass", Dom.toggleClass);
+weak(Element.prototype, "$hasClass", Dom.hasClass);
+weak(Element.prototype, "$attr", Dom.attr);
 
-weak(HTMLElement.prototype, "css", Dom.css);
-weak(HTMLElement.prototype, "show", Dom.show);
-weak(HTMLElement.prototype, "hide", Dom.hide);
-weak(HTMLElement.prototype, "toggle", Dom.toggle);
-weak(HTMLElement.prototype, { key: "isVisible", get: Dom.isVisible });
+weak(HTMLElement.prototype, "$css", Dom.css);
+weak(HTMLElement.prototype, "$show", Dom.show);
+weak(HTMLElement.prototype, "$hide", Dom.hide);
+weak(HTMLElement.prototype, "$toggle", Dom.toggle);
+weak(HTMLElement.prototype, { key: "$isVisible", get: Dom.isVisible });
 
-weak(HTMLInputElement.prototype, { key: "val", get: Dom.val });
+weak(HTMLInputElement.prototype, { key: "$val", get: Dom.val });
 weak(HTMLFormElement.prototype, "serialize", Dom.serialize);
 
-weak(NodeList.prototype, "addClass", Dom.addClassList);
-weak(NodeList.prototype, "removeClass", Dom.removeClassList);
-weak(NodeList.prototype, "toggleClass", Dom.toggleClassList);
+weak(NodeList.prototype, "$addClass", Dom.addClassList);
+weak(NodeList.prototype, "$removeClass", Dom.removeClassList);
+weak(NodeList.prototype, "$toggleClass", Dom.toggleClassList);
 
-weak(HTMLCollection.prototype, "addClass", Dom.addClassList);
-weak(HTMLCollection.prototype, "removeClass", Dom.removeClassList);
-weak(HTMLCollection.prototype, "toggleClass", Dom.toggleClassList);
+weak(HTMLCollection.prototype, "$addClass", Dom.addClassList);
+weak(HTMLCollection.prototype, "$removeClass", Dom.removeClassList);
+weak(HTMLCollection.prototype, "$toggleClass", Dom.toggleClassList);
 
-weak(String.prototype, "remove", Primitives.remove);
-weak(String.prototype, "removeCaptured", Primitives.removeCaptured);
-weak(String.prototype, "contains", Primitives.contains);
-weak(String.prototype, "capitalize", Primitives.capitalize);
-weak(String.prototype, "toCase", Primitives.toCase);
+weak(String.prototype, "$remove", Primitives.remove);
+weak(String.prototype, "$removeCaptured", Primitives.removeCaptured);
+weak(String.prototype, "$contains", Primitives.contains);
+weak(String.prototype, "$capitalize", Primitives.capitalize);
+weak(String.prototype, "$toCase", Primitives.toCase);
 
-weak(Number.prototype, "repeat", Primitives.repeat);
+weak(Number.prototype, "$repeat", Primitives.repeat);
 
-weak(Function, "debounce", Objects.debounce);
-weak(Function, "throttle", Objects.throttle);
-weak(Function, "memo", Objects.memo);
+weak(Function, "$debounce", Objects.debounce);
+weak(Function, "$throttle", Objects.throttle);
+weak(Function, "$memo", Objects.memo);
 
-weak(Array.prototype, "unique", Arrays.unique);
-weak(Array.prototype, "chunk", Arrays.chunk);
-weak(Array.prototype, "pluck", Arrays.pluck);
-weak(Array.prototype, "pluckLast", Arrays.pluckLast);
-weak(Array.prototype, "relocate", Arrays.relocate);
-weak(Array.prototype, "relocateTo", Arrays.relocateTo);
-weak(Array.prototype, "replace", Arrays.replace);
-weak(Array.prototype, "sorted", Arrays.sorted);
-weak(Array.prototype, "insert", Arrays.insert);
+weak(Array.prototype, "$unique", Arrays.unique);
+weak(Array.prototype, "$chunk", Arrays.chunk);
+weak(Array.prototype, "$pluck", Arrays.pluck);
+weak(Array.prototype, "$pluckLast", Arrays.pluckLast);
+weak(Array.prototype, "$relocate", Arrays.relocate);
+weak(Array.prototype, "$relocateTo", Arrays.relocateTo);
+weak(Array.prototype, "$replace", Arrays.replace);
+weak(Array.prototype, "$sorted", Arrays.sorted);
+weak(Array.prototype, "$insert", Arrays.insert);
+weak(Array.prototype, "$asArr", Arrays.asArr);
 
-weak(Math, "randomRange", Objects.randomRange);
-weak(Math, "randomIntRange", Objects.randomIntRange);
+weak(Math, "$randomRange", Objects.randomRange);
+weak(Math, "$randomIntRange", Objects.randomIntRange);
 
-weak(Object, "clone", Objects.clone);
-weak(Object, "forEach", Objects.forEach);
+weak(Object, "$clone", Objects.clone);
+weak(Object, "$forEach", Objects.forEach);
 
-weak(Date, "at", Objects.atDate);
+weak(Date, "$at", Objects.atDate);
 
 // oxlint-disable-next-line typescript/no-useless-empty-export
 export {};

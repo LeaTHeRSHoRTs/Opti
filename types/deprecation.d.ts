@@ -2,10 +2,10 @@
 // oxlint-disable jsdoc-js/require-tags, jsdoc-js/require-jsdoc jsdoc-js/require-example
 
 declare interface Node extends EventTarget {
-    /** @deprecated Use {@link Node.getParent} instead. */
+    /** @deprecated Use {@link Node.$parent} instead. */
     readonly parentElement: HTMLElement | null;
 
-    /** @deprecated Use {@link Node.getParent} instead. */
+    /** @deprecated Use {@link Node.$parent} instead. */
     readonly parentNode: ParentNode | null;
 }
 
@@ -16,18 +16,18 @@ declare interface ParentNode extends Node {
     /** @deprecated Use {@link Node.$$} instead. */
     querySelectorAll: ParentNode["querySelectorAll"];
 
-    /** @deprecated Use {@link Element.txt} instead. */
+    /** @deprecated Use {@link Element.$txt} instead. */
     textContent: string | null;
 }
 
 interface Document {
-    /** @deprecated Use {@link document.ready} instead. */
+    /** @deprecated Use {@link document.$ready} instead. */
     addEventListener(type: "DOMContentLoaded", listener: (this: Document, ev: Event) => unknown, options?: boolean | AddEventListenerOptions): void;
 
-    /** @deprecated Use {@link document.ready} instead. */
+    /** @deprecated Use {@link document.$ready} instead. */
     addEventListener(type: "load", listener: (this: Document, ev: Event) => unknown, options?: boolean | AddEventListenerOptions): void;
 
-    /** @deprecated Use {@link document.leaving} instead. */
+    /** @deprecated Use {@link document.$leaving} instead. */
     addEventListener(type: "unload", listener: (this: Window, ev: Event) => unknown, options?: boolean | AddEventListenerOptions): void;
 }
 
@@ -38,19 +38,19 @@ interface Window {
      */
     readonly innerWidth: number;
 
-    /** @deprecated Use {@link document.ready} instead. */
+    /** @deprecated Use {@link document.$ready} instead. */
     addEventListener(type: "DOMContentLoaded", listener: (this: Document, ev: Event) => unknown, options?: boolean | AddEventListenerOptions): void;
 
-    /** @deprecated Use {@link document.leaving} instead. */
+    /** @deprecated Use {@link document.$leaving} instead. */
     addEventListener(type: "beforeunload", listener: (this: Window, ev: BeforeUnloadEvent) => unknown, options?: boolean | AddEventListenerOptions): void;
 
-    /** @deprecated Use {@link document.leaving} instead. */
+    /** @deprecated Use {@link document.$leaving} instead. */
     addEventListener(type: "unload", listener: (this: Window, ev: Event) => unknown, options?: boolean | AddEventListenerOptions): void;
 }
 
 interface Element {
     /**
-     * @deprecated Use {@link HTMLElement.html} instead. See
+     * @deprecated Use {@link HTMLElement.$html} instead. See
      *   https://developer.mozilla.org/docs/Web/API/Element/innerHTML
      */
     innerHTML: string;
@@ -58,7 +58,7 @@ interface Element {
 
 interface HTMLElement {
     /**
-     * @deprecated Use {@link Element.txt} instead. See
+     * @deprecated Use {@link Element.$txt} instead. See
      *   https://developer.mozilla.org/docs/Web/API/HTMLElement/innerText
      */
     innerText: string;

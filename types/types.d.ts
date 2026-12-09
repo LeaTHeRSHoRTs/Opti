@@ -417,7 +417,7 @@ declare namespace Func {
      * @opti
      * @since 1.0.0
      */
-    type Arguments<T extends Func> = Parameters<T>;
+    type Args<T extends Func> = Parameters<T>;
 
     /**
      * Gets a function's return type
@@ -616,7 +616,7 @@ declare namespace Class {
      * @opti
      * @since 1.0.0
      */
-    type StaticFields<T extends Class> = { [K in keyof T]: T[K] extends Func ? never : K }[keyof T];
+    type StaticFields<T extends Class> = Exclude<{ [K in keyof T]: T[K] extends Func ? never : K }[keyof T], 'prototype'>;
 
     /**
      * Collects all the static properties of a class
@@ -635,6 +635,13 @@ declare namespace Class {
  */
 declare namespace Bool {
     /**
+     * All of the false values in typescript, as types
+     * @opti
+     * @since 1.0.0
+     */
+    type FalseTypes = false | "" | 0 | 0n | null | undefined;
+
+    /**
      * Extracts all the falsy values from `T`
      *
      * Broad types such as `string` and `number` are not narrowed
@@ -642,7 +649,7 @@ declare namespace Bool {
      * @opti
      * @since 1.0.0
      */
-    type Falsy<T> = T extends false | "" | 0 | 0n | null | undefined ? T : never;
+    type Falsy<T> = T extends FalseTypes ? T : never;
 
     /**
      * Extracts all the truthy values from `T`
@@ -652,7 +659,7 @@ declare namespace Bool {
      * @opti
      * @since 1.0.0
      */
-    type Truthy<T = string | number | boolean | object | symbol | null | undefined> = Exclude<T, Falsy<T>>;
+    type Truthy<T = string | number | boolean | object | symbol> = T extends FalseTypes ? never : T;
 }
 
 /**
@@ -785,14 +792,21 @@ declare namespace Arr {
  */
 declare namespace Obj {
     /**
+     * Gets all the methods in object `T`
+     * @opti
+     * @since 1.0.0
+     */
+    type Methods<T> = {
+        [K in keyof T]: T[K] extends (...args: _[]) => unknown ? K : never
+    }[keyof T];
+
+    /**
      * Gets all the properties in the object `T`
      *
      * @opti
      * @since 1.0.0
      */
-    type Properties<T> = {
-        [K in keyof T]: T[K] extends Func ? never : K;
-    }[keyof T];
+    type Properties<T> = Exclude<keyof T, Methods<T>>;
 
     /**
      * Gets all the getters in the object `T`
@@ -800,9 +814,7 @@ declare namespace Obj {
      * @opti
      * @since 1.0.0
      */
-    type Getters<T> = {
-        [K in keyof T]-?: T[K] extends Func ? never : { -readonly [P in K]: T[K] } extends { [P in K]: T[K] } ? K : never;
-    }[keyof T];
+    type Getters<T> = Exclude<Properties<T>, Writable<T>>;
 
     /**
      * Gets all the setters in the object `T`
@@ -810,9 +822,7 @@ declare namespace Obj {
      * @opti
      * @since 1.0.0
      */
-    type Setters<T> = {
-        [K in keyof T]-?: T[K] extends Func ? never : { -readonly [P in K]: T[K] } extends { [P in K]: T[P] } ? K : never;
-    }[keyof T];
+    type Setters<T> = Extract<Properties<T>, Writable<T>>;
 
     /**
      * Gets all the writable properties in the object `T`\
@@ -821,7 +831,13 @@ declare namespace Obj {
      * @since 1.0.0
      */
     type Writable<T> = {
-        [K in keyof T]-?: { -readonly [P in K]: T[K] } extends { [P in K]: T[K] } ? K : never;
+        [K in keyof T]-?:
+            T[K] extends Func
+                ? never
+                : (<U>() => U extends { -readonly [P in K]: T[K] } ? 1 : 2) extends
+                  (<U>() => U extends Pick<T, K> ? 1 : 2)
+                    ? K
+                    : never;
     }[keyof T];
 
     /**

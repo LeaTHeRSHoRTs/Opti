@@ -33,7 +33,7 @@ declare global {
      *     const otherRes = fe((r) => r.insert(1, " don't"), res); // I don't go into the res variable!
      *
      */
-    function fe<T, R, P extends unknown[]>(iife: Func<T, P, R>, args?: P, thisArg?: T): R;
+    function $f<T, R, P extends unknown[]>(iife: Func<T, P, R>, args?: P, thisArg?: T): R;
 
     /**
      * Creates a new type-safe enum full of `string: symbol` pairs. Values in an Enum must follow
@@ -230,7 +230,7 @@ declare global {
      * @throws {NotImplementedError} When used to signify that it has no application
      */
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    var placeholder: any;
+    var $placeholder: any;
 
     //-------------------------------------   Augmentations   -------------------------------------
 
@@ -252,7 +252,7 @@ declare global {
          *     });
          *
          */
-        css(selector: keyof HTMLElementTagNameMap): CSS.Object;
+        $css(selector: keyof HTMLElementTagNameMap): CSS.Object;
 
         /**
          * Assigns a css object to a specified css selector for all elements matching it
@@ -268,7 +268,7 @@ declare global {
          *     });
          *
          */
-        css(selector: keyof HTMLElementTagNameMap, styles: CSS.Object): void;
+        $css(selector: keyof HTMLElementTagNameMap, styles: CSS.Object): void;
 
         /**
          * Assigns a css object to a specified css selector for all elements matching it
@@ -284,7 +284,7 @@ declare global {
          *     });
          *
          */
-        css(selector: string): CSS.Object;
+        $css(selector: string): CSS.Object;
 
         /**
          * Assigns a css object to a specified css selector for all elements matching it
@@ -300,7 +300,7 @@ declare global {
          *     });
          *
          */
-        css(selector: string, styles: CSS.Object): void;
+        $css(selector: string, styles: CSS.Object): void;
 
         /**
          * Calls the callback when the document is ready and all of the content is loaded
@@ -317,7 +317,7 @@ declare global {
          *     });
          *
          */
-        ready(callback: (this: Document, ev: Event) => void): void;
+        $ready(callback: (this: Document, ev: Event) => void): void;
 
         /**
          * Calls the callback when the user leaves the page or website
@@ -335,7 +335,7 @@ declare global {
          *     });
          *
          */
-        leaving(callback: (this: Document, ev: Event) => void): void;
+        $leaving(callback: (this: Document, ev: Event) => void): void;
     }
 
     // oxlint-disable-next-line jsdoc-js/require-jsdoc
@@ -353,7 +353,7 @@ declare global {
          *     console.log("Target: " + target);
          *
          */
-        getParent(this: ChildNode): ParentNode | null;
+        $parent(this: ChildNode): ParentNode | null;
 
         /**
          * Gets the ancestor of the node by the amount of levels specified
@@ -368,7 +368,7 @@ declare global {
          *     const text = el.getAncestor(1);
          *
          */
-        getAncestor<T extends Node = Node>(level: number): T | null;
+        $ancestor<T extends Node = Node>(level: number): T | null;
 
         /**
          * Gets the element's ancestor based on a css selector
@@ -382,7 +382,7 @@ declare global {
          *     const target = el.getAncestor("#parent");
          *
          */
-        getAncestor<T extends Element>(selector: string): T | null;
+        $ancestor<T extends Element>(selector: string): T | null;
 
         /**
          * Gets the siblings of the node, including
@@ -398,7 +398,7 @@ declare global {
          *     el.forEach((sibling, i) => console.log("Sibling " + i + ": " + sibling));
          *
          */
-        getSiblings(this: Node, inclusive: true): Arr.Present<Node>;
+        $siblings(this: Node, inclusive: true): Arr.Present<Node>;
 
         /**
          * Gets the siblings of the node, excluding itself
@@ -414,7 +414,7 @@ declare global {
          *     el.forEach((sibling, i) => console.log("Sibling " + i + ": " + sibling));
          *
          */
-        getSiblings(this: Node, inclusive?: false): Arr<Node>;
+        $siblings(this: Node, inclusive?: false): Arr<Node>;
 
         /**
          * Gets all the children of the node
@@ -428,7 +428,7 @@ declare global {
          *     el.forEach((child, i) => console.log("Child " + i + ": " + child));
          *
          */
-        getChildren(): Arr<ChildNode>;
+        $children(): Arr<ChildNode>;
 
         /**
          * Finds children based on the selector specified
@@ -492,7 +492,7 @@ declare global {
          *     el.addClass("classy");
          *
          */
-        addClass(...classes: Arr.Present<string>): void;
+        $addClass(...classes: Arr.Present<string>): void;
 
         /**
          * Removes a class from the element
@@ -505,7 +505,7 @@ declare global {
          *     el.removeClass("classy");
          *
          */
-        removeClass(...classes: Arr.Present<string>): void;
+        $removeClass(...classes: Arr.Present<string>): void;
 
         /**
          * Toggles the class on the element
@@ -519,7 +519,7 @@ declare global {
          *     el.toggleClass("classy");
          *
          */
-        toggleClass(...classes: Arr.Present<string>): boolean;
+        $toggleClass(...classes: Arr.Present<string>): boolean;
 
         /**
          * Detects whether the element has the class specified
@@ -535,7 +535,7 @@ declare global {
          *     }
          *
          */
-        hasClass(elClass: string): boolean;
+        $hasClass(elClass: string): boolean;
 
         /**
          * Modifies the text in the element using a function that gives the original text content
@@ -548,7 +548,7 @@ declare global {
          *     el.txt((origin) => origin + " Bar");
          *
          */
-        txt(modifier: (text: string) => string): void;
+        $txt(modifier: (text: string) => string): void;
 
         /**
          * Modifies the text in the element
@@ -561,7 +561,7 @@ declare global {
          *     el.txt("Foo", "Bar");
          *
          */
-        txt(...newText: Arr.Present<string>): void;
+        $txt(...newText: Arr.Present<string>): void;
 
         /**
          * Returns the text of the element
@@ -574,7 +574,7 @@ declare global {
          *     console.log(el.txt());
          *
          */
-        txt(): string;
+        $txt(): string;
 
         /**
          * Gets and sets the elements html. Use HTMLElement.{@link text} instead if you are not
@@ -590,7 +590,7 @@ declare global {
          *     el.html(html + "<a href='example.com'>Link</a>");
          *
          */
-        html(input: string): void;
+        $html(input: string): void;
 
         /**
          * Gets and sets the elements html. Use HTMLElement.{@link text} instead if you just want
@@ -607,7 +607,7 @@ declare global {
          *
          * @notice use HTMLElement.{@link text} instead if you are not inserting raw html
          */
-        html(): string;
+        $html(): string;
 
         /**
          * Copies an element, with optional children and event copying
@@ -623,7 +623,7 @@ declare global {
          *     document.body.append(copy);
          *
          */
-        copy<T extends Element>(this: T, children?: boolean): T;
+        $copy<T extends Element>(this: T, children?: boolean): T;
 
         /**
          * Copies an element, with optional children and event copying
@@ -641,7 +641,7 @@ declare global {
          *     document.body.append(copy);
          *
          */
-        copy<T extends Element>(this: T, options: ElementCopyOptions): T;
+        $copy<T extends Element>(this: T, options: ElementCopyOptions): T;
 
         /**
          * Gets the specified attribute from an element
@@ -656,7 +656,7 @@ declare global {
          *     console.log(id);
          *
          */
-        attr<K extends keyof this>(key: K): this[K];
+        $attr<K extends keyof this>(key: K): this[K];
 
         /**
          * Gets the specified attribute from an element
@@ -670,7 +670,7 @@ declare global {
          *     element.attr("href", "https://example.org");
          *
          */
-        attr<K extends keyof this>(key: K, value: this[K] | null): void;
+        $attr<K extends keyof this>(key: K, value: this[K] | null): void;
     }
 
     // oxlint-disable-next-line jsdoc-js/require-jsdoc
@@ -694,7 +694,7 @@ declare global {
          *     console.log(el.css());
          *
          */
-        css(key: CSS.PropertyName, value: string | number | null): void;
+        $css(key: CSS.PropertyName, value: string | number | null): void;
 
         /**
          * Returns a CSS property from the element as specified by `key`
@@ -708,7 +708,7 @@ declare global {
          *     console.log(el.css("backgroundColor"));
          *
          */
-        css(key: CSS.PropertyName): string | number | null;
+        $css(key: CSS.PropertyName): string | number | null;
 
         /**
          * Returns a CSS property from the element as specified by `key`
@@ -722,7 +722,7 @@ declare global {
          *     console.log(el.css("backgroundColor"));
          *
          */
-        css(key: string): string | number | null;
+        $css(key: string): string | number | null;
 
         /**
          * Sets the CSS of the element using an object
@@ -738,7 +738,7 @@ declare global {
          *     });
          *
          */
-        css(object: CSS.Object): void;
+        $css(object: CSS.Object): void;
 
         /**
          * Returns all the CSS on the element in a `CSS.Object`
@@ -751,7 +751,7 @@ declare global {
          *     console.log(el.css());
          *
          */
-        css(): CSS.Object;
+        $css(): CSS.Object;
 
         /**
          * Shows an element on the page, using CSS styles
@@ -763,7 +763,7 @@ declare global {
          *     el.show();
          *
          */
-        show(): void;
+        $show(): void;
 
         /**
          * Hides an element on the page, using CSS styles
@@ -775,7 +775,7 @@ declare global {
          *     el.hide(true);
          *
          */
-        hide(): void;
+        $hide(): void;
 
         /**
          * Toggles the visibility of a element on the page, using CSS styles
@@ -787,7 +787,7 @@ declare global {
          *     el.toggle();
          *
          */
-        toggle(): void;
+        $toggle(): void;
 
         /**
          * Returns a boolean that is true if the element is visible on the page
@@ -795,7 +795,7 @@ declare global {
          * @opti
          * @since 1.0.0
          */
-        readonly isVisible: boolean;
+        readonly $isVisible: boolean;
     }
 
     // oxlint-disable-next-line jsdoc-js/require-jsdoc
@@ -812,7 +812,7 @@ declare global {
          *     console.log(serialized);
          *
          */
-        serialize(): string;
+        $serialize(): string;
     }
 
     // oxlint-disable-next-line jsdoc-js/require-jsdoc
@@ -823,7 +823,7 @@ declare global {
          * @opti
          * @since 1.0.0
          */
-        val: InputValueAccessor;
+        $val: InputValueAccessor;
     }
 
     // oxlint-disable-next-line jsdoc-js/require-jsdoc
@@ -839,7 +839,7 @@ declare global {
          *     el.addClass("classy");
          *
          */
-        addClass(elClass: string): void;
+        $addClass(elClass: string): void;
 
         /**
          * Removes a class from all the elements in the list
@@ -852,7 +852,7 @@ declare global {
          *     el.removeClass("classy");
          *
          */
-        removeClass(elClass: string): void;
+        $removeClass(elClass: string): void;
 
         /**
          * Toggles the specified class on all the elements in the list
@@ -865,7 +865,7 @@ declare global {
          *     el.toggleClass("classy");
          *
          */
-        toggleClass(elClass: string): void;
+        $toggleClass(elClass: string): void;
     }
 
     // oxlint-disable-next-line jsdoc-js/require-jsdoc
@@ -881,7 +881,7 @@ declare global {
          *     el.addClass("classy");
          *
          */
-        addClass(elClass: string): void;
+        $addClass(elClass: string): void;
 
         /**
          * Removes a class from all the elements in the list
@@ -894,7 +894,7 @@ declare global {
          *     el.removeClass("classy");
          *
          */
-        removeClass(elClass: string): void;
+        $removeClass(elClass: string): void;
 
         /**
          * Toggles the specified class on all the elements in the list
@@ -907,7 +907,7 @@ declare global {
          *     el.toggleClass("classy");
          *
          */
-        toggleClass(elClass: string): void;
+        $toggleClass(elClass: string): void;
     }
 
     // oxlint-disable-next-line jsdoc-js/require-jsdoc
@@ -924,7 +924,7 @@ declare global {
          *     console.log(rand);
          *
          */
-        randomRange(max: number): number;
+        $randomRange(max: number): number;
 
         /**
          * Returns a pseudorandom number between `min` and `max`, inclusively.
@@ -939,7 +939,7 @@ declare global {
          *     console.log(rand);
          *
          */
-        randomRange(min: number, max: number): number;
+        $randomRange(min: number, max: number): number;
 
         /**
          * Returns a pseudorandom whole number between 0 and `max`, inclusively.
@@ -954,7 +954,7 @@ declare global {
          *     console.log(rand);
          *
          */
-        randomIntRange(max: number): number;
+        $randomIntRange(max: number): number;
 
         /**
          * Returns a pseudorandom whole number between 0 and `max`, inclusively.
@@ -970,7 +970,7 @@ declare global {
          *     console.log(rand);
          *
          */
-        randomIntRange(min: number, max: number): number;
+        $randomIntRange(min: number, max: number): number;
     }
 
     // oxlint-disable-next-line jsdoc-js/require-jsdoc
@@ -988,7 +988,7 @@ declare global {
          *     // Logs "Iteration 1" to "Iteration 5
          *
          */
-        repeat(iterator: (i: number) => void): void;
+        $repeat(iterator: (i: number) => void): void;
     }
 
     // oxlint-disable-next-line jsdoc-js/require-jsdoc
@@ -1004,7 +1004,7 @@ declare global {
          *     console.log(newArr); // [1, 2, 3, 4]
          *
          */
-        unique(): T[];
+        $unique(): T[];
 
         /**
          * Separates an array into an array of arrays, with each subarray of a defined size
@@ -1020,7 +1020,7 @@ declare global {
          *     console.log(newArr); // [[1, 2], [3, 3], [4]]
          *
          */
-        chunk(size: number): T[][];
+        $chunk(size: number): T[][];
 
         /**
          * Finds an item in an array and takes it out of the array by index
@@ -1038,7 +1038,7 @@ declare global {
          *     console.log(arr); // [1, 2, 3, 5, 6, 7, 8]
          *
          */
-        pluck(index: number): T | null;
+        $pluck(index: number): T | null;
 
         /**
          * Finds an item in an array and takes it out of the array using a finder function
@@ -1054,7 +1054,7 @@ declare global {
          *     console.log(arr); // ["one", "two", "four", "five"]
          *
          */
-        pluck(finder: (v: T) => boolean): T | null;
+        $pluck(finder: (v: T) => boolean): T | null;
 
         /**
          * Finds the last item in an array that matches the finder function and takes it out and
@@ -1071,7 +1071,7 @@ declare global {
          *     console.log(arr); // ["one", "two", "three", "five"]
          *
          */
-        pluckLast(finder: (v: T) => boolean): T | null;
+        $pluckLast(finder: (v: T) => boolean): T | null;
 
         /**
          * Relocates an item in an array to an offset position as specified by `offset`
@@ -1089,7 +1089,7 @@ declare global {
          *     ["one", "two", "three", "four", "five"];
          *
          */
-        relocate(from: number, offset: number): number | null;
+        $relocate(from: number, offset: number): number | null;
 
         /**
          * Relocates an item in an array to a new position in the array
@@ -1106,7 +1106,7 @@ declare global {
          *     console.log(arr); // ["one", "two", "three", "four", "five"]
          *
          */
-        relocateTo(from: number, to: number): number | null;
+        $relocateTo(from: number, to: number): number | null;
 
         /**
          * An array-altering method that inserts item(s) as the specified index
@@ -1121,7 +1121,7 @@ declare global {
          *     console.log(arr); // [1, 2, 3, 4, 5]
          *
          */
-        insert(this: T[], index: number, ...values: T[]): void;
+        $insert(this: T[], index: number, ...values: T[]): void;
 
         /**
          * Replaces a value in an array and returns the new value
@@ -1139,7 +1139,7 @@ declare global {
          *     ["one", "two", "three", "four", "five"];
          *
          */
-        replace(this: T[], replaceIndex: number, newVal: T): T | null;
+        $replace(this: T[], replaceIndex: number, newVal: T): T | null;
 
         /**
          * Replaces a value in an array and returns the new value
@@ -1157,7 +1157,7 @@ declare global {
          *     [1, 2, 3, 4, 5, 6, 7];
          *
          */
-        replace(finder: (val: T) => boolean, newVal: T): T | null;
+        $replace(finder: (val: T) => boolean, newVal: T): T | null;
 
         /**
          * Sorts an array by an expected type of sorting, as listed below:
@@ -1175,7 +1175,7 @@ declare global {
          *     console.log(sortedArr); // ["ab", "ac", "af", "x", "y", "z"]
          *
          */
-        sorted(): T[];
+        $sorted(): T[];
 
         /**
          * Converts an array to a type-safe {@linkcode Arr}.
@@ -1188,7 +1188,7 @@ declare global {
          *     const numberArr = numberArray.asArr();
          *
          */
-        asArr(): Arr.Safe<this>;
+        $asArr(): Arr.Safe<this>;
     }
 
     // oxlint-disable-next-line jsdoc-js/require-jsdoc
@@ -1206,7 +1206,7 @@ declare global {
          *     const evenNewerString = newString.remove(/\s\w+/); // Hello!
          *
          */
-        remove(finder: string | RegExp): string;
+        $remove(finder: string | RegExp): string;
 
         /**
          * Removes the captured text in a string, using a regular expression or search string.
@@ -1221,7 +1221,7 @@ declare global {
          *     const evenNewerString = newString.remove(/(\s)\w+/); // HelloWorld
          *
          */
-        removeCaptured(regex: RegExp): string;
+        $removeCaptured(regex: RegExp): string;
 
         /**
          * Capitalizes the first character in a string
@@ -1238,7 +1238,7 @@ declare global {
          *     console.log(mySecondString.capitalize(true)); // Goodbye World
          *
          */
-        capitalize(allCapitalized?: boolean): string;
+        $capitalize(allCapitalized?: boolean): string;
 
         /**
          * Finds the first substring match in a regular expression search.
@@ -1257,7 +1257,7 @@ declare global {
          *     }
          *
          */
-        contains(regexpOrString: string | RegExp): boolean;
+        $contains(regexpOrString: string | RegExp): boolean;
 
         /**
          * Converts a string to a certain casing. The supported casings are specified in the
@@ -1280,7 +1280,7 @@ declare global {
          *     console.log(dotString); // my.string
          *
          */
-        toCase(format: Str.Case): string;
+        $toCase(format: Str.Case): string;
     }
 
     // Constructors
@@ -1307,7 +1307,7 @@ declare global {
          *     console.log(formulaMemo(14)); // Output: 105
          *
          */
-        memo<T extends Func>(func: T): T;
+        $memo<T extends Func>(func: T): T;
 
         /**
          * Returns a debounced version of the provided function
@@ -1333,7 +1333,7 @@ declare global {
          *     call2.then((res) => console.log(res)); // Output: "Saved: banana" (after 300ms)
          *
          */
-        debounce<T, A extends unknown[], R>(func: Func<T, A, R>, ms: number): Func<T, A, Future<R>>;
+        $debounce<T, A extends unknown[], R>(func: Func<T, A, R>, ms: number): Func<T, A, Future<R>>;
 
         /**
          * Returns a throttled version of the provided function
@@ -1355,7 +1355,7 @@ declare global {
          *     console.log(throttledClick(1)); // "Clicked 1" (Executed after 1000ms delay)
          *
          */
-        throttle<T, A extends unknown[], R>(func: Func<T, A, R>, ms: number): Func<T, A, R | null>;
+        $throttle<T, A extends unknown[], R>(func: Func<T, A, R>, ms: number): Func<T, A, R | null>;
     }
 
     // oxlint-disable-next-line jsdoc-js/require-jsdoc
@@ -1387,7 +1387,7 @@ declare global {
          *     console.log(oldObj.exampleVal); // 2
          *
          */
-        clone<T>(object: T, deep?: boolean): T;
+        $clone<T>(object: T, deep?: boolean): T;
 
         /**
          * Clones an object
@@ -1402,7 +1402,7 @@ declare global {
          *     const newSymbol = Object.clone(symbol); // Throws a CloneError
          *
          */
-        clone(object: symbol, deep?: boolean): never;
+        $clone(object: symbol, deep?: boolean): never;
 
         /**
          * Performs the specified action for each element in an array.
@@ -1421,7 +1421,7 @@ declare global {
          *     });
          *
          */
-        forEach<T extends object>(object: T, iterator: (key: keyof T, value: T[keyof T]) => void): void;
+        $forEach<T extends object>(object: T, iterator: (key: keyof T, value: T[keyof T]) => void): void;
     }
 
     // oxlint-disable-next-line jsdoc-js/require-jsdoc
@@ -1449,8 +1449,8 @@ declare global {
          *     );
          *
          */
-        at(year: number, monthIndex: number, date?: number, hours?: number, minutes?: number, seconds?: number, ms?: number): number;
+        $at(year: number, monthIndex: number, date?: number, hours?: number, minutes?: number, seconds?: number, ms?: number): number;
 
-        DefinitelyNotImplemented: any;
+        DefinitelyNotImplemented: _;
     }
 }

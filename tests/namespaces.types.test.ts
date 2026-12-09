@@ -80,6 +80,7 @@ describe("Class.StaticMethods<T>", () => {
 
 describe("Class.StaticFields<T>", () => {
     it("should extract static fields", () => {
+        type t = Class.StaticFields<typeof TestClass>;
         expectTypeOf<Class.StaticFields<typeof TestClass>>().toEqualTypeOf<"staticField">();
     });
 });
@@ -217,7 +218,7 @@ type ObjTest = {
     age: number;
     readonly id: number;
     method(): void;
-    readonlyMethod: () => void;
+    readonly readonlyMethod: () => void;
 };
 
 describe("Obj.Properties<T>", () => {
@@ -231,7 +232,7 @@ describe("Obj.Properties<T>", () => {
 });
 
 describe("Obj.Getters<T>", () => {
-    <T>it("should extract readonly properties", () => {
+    it("should extract readonly properties", () => {
         expectTypeOf<Obj.Getters<ObjTest>>().toEqualTypeOf<"id">();
     });
 
@@ -303,6 +304,7 @@ describe("Bool.Truthy<T>", () => {
     });
 
     it("should use its default type", () => {
+        expectTypeOf<Bool.Truthy<boolean>>().toEqualTypeOf<boolean>();
         expectTypeOf<Bool.Truthy>().toEqualTypeOf<string | number | boolean | object | symbol>();
     });
 

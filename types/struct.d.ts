@@ -138,26 +138,51 @@ declare global {
 
         // Complex data type construction
         /**
+         * Creates a struct object
          *
          * @opti
          * @since 1.0.0
+         * @param obj The struct object
+         * @returns A struct representing the object created
          * @example
+         * const person = Struct.object({
+         *   name: Struct.String,
+         *   age: Struct.Number
+         * });
+         *
+         * Struct.matches({ name: "John", age: 25 }, person); // true
+         * Struct.matches({ name: "John", age: "25" }, person); // false
          */
         object<T extends Record<Key, Struct>>(obj: T): Struct.Object<T>;
 
         /**
+         * Creates a struct array that can contain `types`
          *
          * @opti
          * @since 1.0.0
+         * @param types The types that can be included in the array
+         * @returns A struct representing an array that can contain the specified types
          * @example
+         * const values = Struct.array(Struct.String, Struct.Number);
+         *
+         * Struct.matches(["hello", 123], values); // true
+         * Struct.matches(["hello", true], values); // false
          */
         array<T extends readonly Struct[]>(...types: Arr.Present<T[number]>): Struct.Array<T[number]>;
-
+        
         /**
+         * Creates a struct representing a union of multiple types
          *
          * @opti
          * @since 1.0.0
+         * @param types The structs that make up the union
+         * @returns A struct representing any of the specified types
          * @example
+         * const value = Struct.union(Struct.String, Struct.Number);
+         *
+         * Struct.matches("hello", value); // true
+         * Struct.matches(123, value); // true
+         * Struct.matches(true, value); // false
          */
         union<const T extends readonly [Struct, Struct, ...Struct[]]>(...types: T): Struct<T[number]>;
 
