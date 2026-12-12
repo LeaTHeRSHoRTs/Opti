@@ -9,7 +9,7 @@ afterAll(() => {
 
 /* Document */
 
-describe("Document.ready", () => {
+describe("Document.$ready(listener)", () => {
     it("should run on DOMContentLoaded", async () => {
         const promise = new Promise<void>((resolve) => {
             document.$ready(() => {
@@ -24,7 +24,7 @@ describe("Document.ready", () => {
     });
 });
 
-describe("Document.leaving", () => {
+describe("Document.$leaving(listener)", () => {
     it("should run when the user attempts to leave using beforeunload", () => {
         const callback = vi.fn<() => void>();
 
@@ -58,7 +58,7 @@ describe("Document.leaving", () => {
     });
 });
 
-describe("Document.css", () => {
+describe("Document.$css[(selector), (selector, styles)]", () => {
     it("should set the css for an element", () => {
         const div = document.createElement("div");
         div.className = "target";
@@ -104,7 +104,7 @@ describe("Document.css", () => {
 
 /* Nodes */
 
-describe("Node.getParent", () => {
+describe("Node.$parent()", () => {
     it("should return the direct parent element", () => {
         const parent = document.createElement("div");
         const child = document.createElement("span");
@@ -115,7 +115,7 @@ describe("Node.getParent", () => {
     });
 });
 
-describe("Node.getAncestor", () => {
+describe("Node.$ancestor[(target), (levels)]", () => {
     it("should return the closest matching ancestor", () => {
         const ancestor = document.createElement("section");
         const parent = document.createElement("div");
@@ -200,7 +200,7 @@ describe("Node.getAncestor", () => {
     });
 });
 
-describe("Node.getChildren", () => {
+describe("Node.$children()", () => {
     it("should return all element children", () => {
         const parent = document.createElement("div");
         const child1 = document.createElement("p");
@@ -218,7 +218,7 @@ describe("Node.getChildren", () => {
     });
 });
 
-describe("Node.getSiblings", () => {
+describe("Node.$siblings[('true'), (inclusive)]", () => {
     it("should return all siblings excluding self", () => {
         const parent = document.createElement("div");
         const child1 = document.createElement("span");
@@ -248,7 +248,7 @@ describe("Node.getSiblings", () => {
     });
 });
 
-describe("Node.$", () => {
+describe("Node.$(selector)", () => {
     it("should return the first matching descendant", () => {
         const root = document.createElement("div");
         const match = document.createElement("b");
@@ -288,7 +288,7 @@ describe("Node.$", () => {
     });
 });
 
-describe("Node.$$", () => {
+describe("Node.$$(selector)", () => {
     it("should return all matching descendants", () => {
         const root = document.createElement("div");
         const em1 = document.createElement("em");
@@ -340,7 +340,7 @@ describe("Node.$$", () => {
 
 /* Elements */
 
-describe("Element.txt", () => {
+describe("Element.$txt[(), (text), (function)]", () => {
     let element: Element;
 
     beforeEach(() => {
@@ -364,7 +364,7 @@ describe("Element.txt", () => {
     });
 });
 
-describe("Element.html", () => {
+describe("Element.$html[(), (html)]", () => {
     let element: Element;
 
     beforeEach(() => {
@@ -382,7 +382,7 @@ describe("Element.html", () => {
     });
 });
 
-describe("Element.addClass", () => {
+describe("Element.$addClass(...classes)", () => {
     let element: Element;
 
     beforeEach(() => {
@@ -395,7 +395,7 @@ describe("Element.addClass", () => {
     });
 });
 
-describe("Element.removeClass", () => {
+describe("Element.$removeClass(...classes)", () => {
     let element: Element;
 
     beforeEach(() => {
@@ -409,7 +409,7 @@ describe("Element.removeClass", () => {
     });
 });
 
-describe("Element.toggleClass", () => {
+describe("Element.$toggleClass(...classes)", () => {
     let element: Element;
 
     beforeEach(() => {
@@ -424,7 +424,7 @@ describe("Element.toggleClass", () => {
     });
 });
 
-describe("Element.hasClass", () => {
+describe("Element.$hasClass(class)", () => {
     let element: Element;
 
     beforeEach(() => {
@@ -441,7 +441,7 @@ describe("Element.hasClass", () => {
     });
 });
 
-describe("Element.copy", () => {
+describe("Element.$copy[(), (children), (object)]", () => {
     const el = document.createElement("div");
     const child1 = document.createElement("p");
     const child2 = document.createElement("p");
@@ -561,7 +561,7 @@ describe("Element.copy", () => {
         el.id = "id";
 
         try {
-            const copy = el.$copy(true);
+            el.$copy(true);
         } catch (e) {
             error = e;
         }
@@ -576,7 +576,7 @@ describe("Element.copy", () => {
 
 /* HTMLElements */
 
-describe("HTMLElement.css", () => {
+describe("HTMLElement.$css[(), (key), (key, value), (object)]", () => {
     let element: HTMLElement;
 
     beforeAll(() => {
@@ -650,7 +650,7 @@ describe("HTMLElement.css", () => {
     });
 });
 
-describe("HTMLElement.show", () => {
+describe("HTMLElement.$show()", () => {
     let element: HTMLElement;
 
     beforeEach(() => {
@@ -664,7 +664,7 @@ describe("HTMLElement.show", () => {
     });
 });
 
-describe("HTMLElement.hide", () => {
+describe("HTMLElement.$hide()", () => {
     let element: HTMLElement;
 
     beforeEach(() => {
@@ -678,7 +678,7 @@ describe("HTMLElement.hide", () => {
     });
 });
 
-describe("HTMLElement.toggle", () => {
+describe("HTMLElement.$toggle()", () => {
     let element: HTMLElement;
 
     beforeEach(() => {
@@ -694,7 +694,7 @@ describe("HTMLElement.toggle", () => {
     });
 });
 
-describe("HTMLFormElement.serialize", () => {
+describe("HTMLFormElement.$serialize()", () => {
     let el: HTMLFormElement;
 
     beforeEach(() => {
@@ -713,9 +713,9 @@ describe("HTMLFormElement.serialize", () => {
     it("should serialize single input", () => {
         const input = document.createElement("input");
         input.name = "username";
-        input.value = "broski";
+        input.value = "john";
         el.append(input);
-        expect(el.$serialize()).toBe("username=broski");
+        expect(el.$serialize()).toBe("username=john");
     });
 
     it("should serialize multiple inputs", () => {
@@ -723,14 +723,14 @@ describe("HTMLFormElement.serialize", () => {
 
         const user = document.createElement("input");
         user.name = "user";
-        user.value = "broski";
+        user.value = "john";
 
         const age = document.createElement("input");
         age.name = "age";
         age.value = "15";
 
         el.append(user, age);
-        expect(el.$serialize()).toBe("user=broski&age=15");
+        expect(el.$serialize()).toBe("user=john&age=15");
     });
 
     it("should skip inputs without name", () => {
@@ -788,7 +788,7 @@ describe("HTMLFormElement.serialize", () => {
     });
 });
 
-describe("HTMLInputElement.val", () => {
+describe("HTMLInputElement.$val", () => {
     const el: HTMLInputElement = document.createElement("input");
 
     it("should return an empty value for empty input elements", () => {
@@ -805,7 +805,7 @@ describe("HTMLInputElement.val", () => {
     });
 });
 
-describe("HTMLElement.isVisible", () => {
+describe("HTMLElement.$isVisible", () => {
     beforeAll(() => {
         const styles = document.createElement("style");
         styles.innerHTML = `
@@ -870,7 +870,7 @@ describe("HTMLElement.isVisible", () => {
 
 /* NodeList and HTMLCollection */
 
-describe("NodeList.addClass, NodeList.removeClass, NodeList.toggleClass", () => {
+describe("NodeList.$addClass(class), NodeList.$removeClass(class), NodeList.$toggleClass(class)", () => {
     let nodeList: NodeListOf<Element>;
 
     beforeEach(() => {
@@ -906,7 +906,7 @@ describe("NodeList.addClass, NodeList.removeClass, NodeList.toggleClass", () => 
     });
 });
 
-describe("HTMLCollection.addClass, HTMLCollection.removeClass, HTMLCollection.toggleClass", () => {
+describe("HTMLCollection.$addClass(class), HTMLCollection.$removeClass(class), HTMLCollection.$toggleClass(class)", () => {
     let htmlCollection: HTMLCollectionOf<HTMLDivElement>;
 
     beforeEach(() => {

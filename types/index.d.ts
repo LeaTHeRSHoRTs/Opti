@@ -492,7 +492,7 @@ declare global {
          *     el.addClass("classy");
          *
          */
-        $addClass(...classes: Arr.Present<string>): void;
+        $addClass(...classes: string[]): void;
 
         /**
          * Removes a class from the element
@@ -505,7 +505,7 @@ declare global {
          *     el.removeClass("classy");
          *
          */
-        $removeClass(...classes: Arr.Present<string>): void;
+        $removeClass(...classes: string[]): void;
 
         /**
          * Toggles the class on the element
@@ -519,7 +519,7 @@ declare global {
          *     el.toggleClass("classy");
          *
          */
-        $toggleClass(...classes: Arr.Present<string>): boolean;
+        $toggleClass(...classes: string[]): boolean;
 
         /**
          * Detects whether the element has the class specified
@@ -1199,7 +1199,7 @@ declare global {
          * @opti
          * @since 1.0.0
          * @param finder The searching string or regular expression
-         * @returns A new string without the removed substring
+         * @returns A new string without the substring specified in `finder`
          * @example
          *     const oldString = "Hello! World!";
          *     const newString = oldString.remove("!"); // Hello World!
@@ -1213,8 +1213,8 @@ declare global {
          *
          * @opti
          * @since 1.0.0
-         * @param regex The searching string or regular expression
-         * @returns A new string without the removed substring that was captured using the regex
+         * @param regex The searching string or regular expression (with at least 1 capturing group)
+         * @returns A new string without the captured substring specified in `finder`
          * @example
          *     const oldString = "Hello! World!";
          *     const newString = oldString.remove(/(!)/); // Hello World

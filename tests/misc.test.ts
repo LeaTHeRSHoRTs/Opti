@@ -2,7 +2,7 @@ import "opti";
 
 /* Date */
 
-describe("Date.at", () => {
+describe("Date.$at(yr, mth, day, h, m, s, ms)", () => {
     it("should return a number that is the same as the milliseconds since `DateOrigin`", () => {
         const dayAt = Date.$at(1972, 8, 19, 7, 6, 27, 0);
         const dayAtOrigin = new Date(1972, 8, 19, 7, 6, 27, 0).getTime();
@@ -13,7 +13,7 @@ describe("Date.at", () => {
 
 /* Math */
 
-describe("Math.randomRange", () => {
+describe("Math.$randomRange[(max), (min, max)]", () => {
     it("should return a random number from 5 to 10", () => {
         for (let i = 0; i < 100; i++) {
             const result = Math.$randomRange(5, 15);
@@ -33,7 +33,7 @@ describe("Math.randomRange", () => {
 
 /* Function */
 
-describe("Function.memo", () => {
+describe("Function.$memo(function)", () => {
     it("should call the original function again if arguments change", () => {
         let callTimes = 0;
         const func = (a: number, b: number) => a + b + callTimes++;
@@ -49,7 +49,7 @@ describe("Function.memo", () => {
     });
 });
 
-describe("Function.throttle", () => {
+describe("Function.$throttle(function, ms)", () => {
     beforeEach(() => {
         vi.useFakeTimers();
     });
@@ -70,7 +70,7 @@ describe("Function.throttle", () => {
     });
 });
 
-describe("Function.debounce", () => {
+describe("Function.$debounce(function, ms)", () => {
     beforeEach(() => {
         vi.useFakeTimers();
     });

@@ -2,7 +2,7 @@ import "opti";
 
 /* String */
 
-describe("String.capitalize", () => {
+describe("String.#.$capitalize()", () => {
     it("should capitalize the first letter in the string", () => {
         expect("helloworld".$capitalize()).toBe("Helloworld");
     });
@@ -17,10 +17,10 @@ describe("String.capitalize", () => {
     });
 });
 
-describe("String.remove", () => {
+describe("String.#.$remove(finder)", () => {
     it("should remove a substring by a regular expression", () => {
         expect("Hello_ World_".$remove(/_/)).toBe("Hello World_");
-        expect("Hello_ World _@Advanced".$remove(/_@/)).toBe("Hello_ World Advanced");
+        expect("Hello World _@Advanced".$remove(/_@/)).toBe("Hello World Advanced");
         expect("(hello) (Hello) World".$remove(/\(h\w+\)\s/)).toBe("(Hello) World");
     });
 
@@ -36,7 +36,27 @@ describe("String.remove", () => {
     });
 });
 
-describe("String.toCase", () => {
+describe("String.#.removeCaptured(regex)", () => {
+    it("should remove a captured substring by a regular expression", () => {
+        expect("Hello_ World_".$removeCaptured(/(_)/)).toBe("Hello World_");
+        expect("Hello World _@Advanced".$removeCaptured(/(_@)/)).toBe("Hello World Advanced");
+        expect("(hello) (Hello) World".$removeCaptured(/(\(h\w+\)\s)/)).toBe("(Hello) World");
+    });
+
+    it("should support the global regex flag to remove more than one occurrence", () => {
+        expect("Hello_ World_".$removeCaptured(/(_)/g)).toBe("Hello World");
+        expect("Hello_@_ World_@ _@Advanced".$removeCaptured(/_@_?/g)).toBe("Hello World Advanced");
+        expect("(hello)(hello)(Hello) World".$removeCaptured(/\(h\w+\)/g)).toBe("(Hello) World");
+    });
+
+    it("should work when the regex isnt just a capturing group", () => {
+        expect("Hello_ World".$removeCaptured(/Hello(_)/)).toBe("Hello World");
+        expect("Hello_@_ World_@ _@Advanced".$removeCaptured(/[odA](_@_?)/g)).toBe("Hello World Advanced");
+        expect("(hello)(hello)(Hello) World".$removeCaptured(/(\(hello\)\(h\w+\))/g)).toBe("(Hello) World");
+    });
+});
+
+describe("String.#.$toCase(case)", () => {
     const sample = "hello world example";
 
     it("should convert to kebab-case", () => {
@@ -77,7 +97,7 @@ describe("String.toCase", () => {
     });
 });
 
-describe("String.contains", () => {
+describe("String.#.$contains(finder)", () => {
     it("should be able to find a value in a string", () => {
         expect("word".$contains("word")).toBeTruthy();
         expect("word".$contains(/word/)).toBeTruthy();
@@ -93,7 +113,7 @@ describe("String.contains", () => {
 
 /* Number */
 
-describe("Number.repeat", () => {
+describe("Number.#.$repeat(callback)", () => {
     it("should iterate the amount of times as the number", () => {
         let i = 0;
 
@@ -107,7 +127,7 @@ describe("Number.repeat", () => {
 
 /* Object */
 
-describe("Object.clone", () => {
+describe("Object.$clone(object, deep?)", () => {
     it("should make a clone of primitive objects", () => {
         expect(Object.$clone(42)).toBe(42);
         expect(Object.$clone("hello")).toBe("hello");
@@ -162,7 +182,7 @@ describe("Object.clone", () => {
     });
 });
 
-describe("Object.forEach", () => {
+describe("Object.$forEach(object, callback(key, value))", () => {
     it("should iterate over a primitive object's values", () => {
         const obj = {
             a: 12,

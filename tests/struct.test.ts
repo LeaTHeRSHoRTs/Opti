@@ -1,6 +1,6 @@
 import "opti";
 
-describe("Basic Types", () => {
+describe("Struct[Properties]", () => {
     it("should expose all basic types", () => {
         expect(Struct.String).toBeDefined();
         expect(Struct.Number).toBeDefined();
@@ -16,7 +16,7 @@ describe("Basic Types", () => {
     });
 });
 
-describe("equals", () => {
+describe("Struct.equals(struct, struct)", () => {
     it("should identify identical primitive structures", () => {
         expect(Struct.equals(Struct.String, Struct.String)).toBe(true);
         expect(Struct.equals(Struct.Number, Struct.Number)).toBe(true);
@@ -59,7 +59,7 @@ describe("equals", () => {
     });
 });
 
-describe("matches", () => {
+describe("Struct.matches(object, struct)", () => {
     const str = "string";
     const num = 1;
     const bool = true;
@@ -168,7 +168,7 @@ describe("matches", () => {
     });
 });
 
-describe("union", () => {
+describe("Struct.union(struct, struct, ...structs)", () => {
     it("should make unions that are assignable to two or more different types", () => {
         const union1 = Struct.union(Struct.String, Struct.Number);
         const union2 = Struct.union(Struct.Array, Struct.Null, Struct.Boolean);

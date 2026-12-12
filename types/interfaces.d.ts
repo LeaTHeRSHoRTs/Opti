@@ -59,7 +59,7 @@ interface Opti {
      *     console.log(version.major); // 1
      *
      */
-    version(): Version;
+    version(this: void): Version;
 }
 
 /**

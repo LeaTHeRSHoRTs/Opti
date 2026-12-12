@@ -1,7 +1,7 @@
 import "opti";
 import { expectParameterError } from "./helpers";
 
-describe("fe", () => {
+describe("$f(func, ...args)", () => {
     it("should immediately invoke a function", () => {
         let called = false;
         $f(() => {
@@ -23,7 +23,6 @@ describe("Opti", () => {
     });
 
     it("should have a version function that has version details (that are the right version)", () => {
-        // oxlint-disable-next-line typescript/unbound-method
         expect(Opti.version).toBeDefined();
 
         const version = Opti.version();
@@ -36,7 +35,7 @@ describe("Opti", () => {
     });
 });
 
-describe("Enum", () => {
+describe("Enum(...values)", () => {
     it("should create properties", () => {
         const myEnum = Enum("A", "B", "C");
 
@@ -108,7 +107,7 @@ describe("Enum", () => {
     });
 });
 
-describe("Tuple", () => {
+describe("Tuple(...values)", () => {
     const tuple = Tuple("A", "B", "C");
 
     it("should create a correct tuple", () => {

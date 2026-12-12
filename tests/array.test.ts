@@ -1,7 +1,7 @@
 import "opti";
 import { expectParameterError } from "./helpers";
 
-describe("Array.unique()", () => {
+describe("Array.$unique()", () => {
     it("should filter out the non-unique values", () => {
         const arr = [1, 2, 2, 3];
         expect(arr.$unique()).toStrictEqual([1, 2, 3]);
@@ -22,7 +22,7 @@ describe("Array.unique()", () => {
     });
 });
 
-describe("Array.chunk(size)", () => {
+describe("Array.$chunk(size)", () => {
     it("should turn a normal array into a multidimensional array", () => {
         const arr = [1, 2, 3, 4, 5];
         const newArr = arr.$chunk(2);
@@ -68,7 +68,7 @@ describe("Array.chunk(size)", () => {
     );
 });
 
-describe("Array.pluck[(index) | (func)]", () => {
+describe("Array.$pluck[(index) | (func)]", () => {
     let arr: (number | string | boolean)[] = [1, true, 3, 4, false, 5];
 
     beforeEach(() => {
@@ -109,7 +109,7 @@ describe("Array.pluck[(index) | (func)]", () => {
     });
 });
 
-describe("Array.pluckLast(func)", () => {
+describe("Array.$pluckLast(func)", () => {
     let arr: (number | string | boolean)[];
 
     beforeEach(() => {
@@ -144,7 +144,7 @@ describe("Array.pluckLast(func)", () => {
     });
 });
 
-describe("Array.insert(index, ...values)", () => {
+describe("Array.$insert(index, ...values)", () => {
     it("should be able to insert elements into an array at index", () => {
         const arr = [1, 2, 3, 5];
         arr.$insert(3, 4);
@@ -174,7 +174,7 @@ describe("Array.insert(index, ...values)", () => {
     });
 });
 
-describe("Array.relocate(index, offset)", () => {
+describe("Array.$relocate(index, offset)", () => {
     it("should relocate a value backwards by an offset", () => {
         const arr = ["A", "B", "D", "C"];
         const location = arr.$relocate(3, -1);
@@ -214,7 +214,7 @@ describe("Array.relocate(index, offset)", () => {
     });
 });
 
-describe("Array.relocateTo(index, location)", () => {
+describe("Array.$relocateTo(index, location)", () => {
     it("should be able to relocate a value to an index", () => {
         const arr = ["A", "B", "D", "C"];
         arr.$relocateTo(3, 2);
@@ -245,7 +245,7 @@ describe("Array.relocateTo(index, location)", () => {
     });
 });
 
-describe("Array.replace[(index, val) | (func)]", () => {
+describe("Array.$replace[(index, val) | (func)]", () => {
     let arr1 = [1, 2, 3, 100, 5];
     let arr2 = ["A", "B", "C", "Y", "E"];
     let arr3: object[] = [
@@ -332,7 +332,7 @@ describe("Array.replace[(index, val) | (func)]", () => {
     });
 });
 
-describe("Array.sorted()", () => {
+describe("Array.$sorted()", () => {
     it("should fallback for mixed type arrays", () => {
         const arr = [1, "2", 3];
         const result = [...arr].$sorted();
