@@ -1,7 +1,7 @@
 import "opti";
 import { expectParameterError } from "./helpers";
 
-describe("$f(func, ...args)", () => {
+describe("$f<T, A : _[], R>(Func<T, A, R>, T, ...A): R", () => {
     it("should immediately invoke a function", () => {
         let called = false;
         $f(() => {
@@ -35,7 +35,7 @@ describe("Opti", () => {
     });
 });
 
-describe("Enum(...values)", () => {
+describe(`Enum(..."string")`, () => {
     it("should create properties", () => {
         const myEnum = Enum("A", "B", "C");
 
@@ -107,7 +107,7 @@ describe("Enum(...values)", () => {
     });
 });
 
-describe("Tuple(...values)", () => {
+describe("Tuple<const T : #_[]>(...T): T", () => {
     const tuple = Tuple("A", "B", "C");
 
     it("should create a correct tuple", () => {

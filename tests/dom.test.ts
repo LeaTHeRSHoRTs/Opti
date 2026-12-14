@@ -9,7 +9,7 @@ afterAll(() => {
 
 /* Document */
 
-describe("Document.$ready(listener)", () => {
+describe("Document.#.$ready((^Document, Event) => void);", () => {
     it("should run on DOMContentLoaded", async () => {
         const promise = new Promise<void>((resolve) => {
             document.$ready(() => {
@@ -24,7 +24,7 @@ describe("Document.$ready(listener)", () => {
     });
 });
 
-describe("Document.$leaving(listener)", () => {
+describe("Document.#.$leaving((^Document, Event) => void);", () => {
     it("should run when the user attempts to leave using beforeunload", () => {
         const callback = vi.fn<() => void>();
 
@@ -58,7 +58,12 @@ describe("Document.$leaving(listener)", () => {
     });
 });
 
-describe("Document.$css[(selector), (selector, styles)]", () => {
+describe(`Document.#.$css.{
+    (keyof HTMLElementTagNameMap): CSS.Object;
+    (keyof HTMLElementTagNameMap, CSS.Object);
+    ("selector"): CSS.Object;
+    ("selector", CSS.Object);
+}`, () => {
     it("should set the css for an element", () => {
         const div = document.createElement("div");
         div.className = "target";
@@ -104,7 +109,7 @@ describe("Document.$css[(selector), (selector, styles)]", () => {
 
 /* Nodes */
 
-describe("Node.$parent()", () => {
+describe("Node.#.$parent(): ParentNode | null", () => {
     it("should return the direct parent element", () => {
         const parent = document.createElement("div");
         const child = document.createElement("span");
