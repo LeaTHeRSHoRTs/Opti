@@ -68,7 +68,10 @@ describe("Array.<T>.$chunk(+size-): T[][]", () => {
     );
 });
 
-describe("Array.<T>.$pluck.{(+index-): T | null / (T => !boolean): T | null}", () => {
+describe(`Array.<T>.$pluck.{
+    1(+index-): T | null; 
+    2(T => !boolean): T | null
+}`, () => {
     let arr: (number | string | boolean)[] = [1, true, 3, 4, false, 5];
 
     beforeEach(() => {
@@ -109,7 +112,7 @@ describe("Array.<T>.$pluck.{(+index-): T | null / (T => !boolean): T | null}", (
     });
 });
 
-describe("Array.<T>.$pluckLast((T) => boolean): T | null", () => {
+describe("Array.<T>.$pluckLast(T => boolean): T | null", () => {
     let arr: (number | string | boolean)[];
 
     beforeEach(() => {
@@ -144,7 +147,7 @@ describe("Array.<T>.$pluckLast((T) => boolean): T | null", () => {
     });
 });
 
-describe("Array.<T>.$insert(+index-, ...values: T);", () => {
+describe("Array.<T>.$insert(+index-, ...T);", () => {
     it("should be able to insert elements into an array at index", () => {
         const arr = [1, 2, 3, 5];
         arr.$insert(3, 4);
@@ -245,7 +248,9 @@ describe("Array.<T>.$relocateTo(+index-, +location-): number | null", () => {
     });
 });
 
-describe("Array.<T>.$replace[(index, val) | (func)]", () => {
+describe(`Array.<T>.$replace.{
+    1(+index-, T): boolean (func)
+}`, () => {
     let arr1 = [1, 2, 3, 100, 5];
     let arr2 = ["A", "B", "C", "Y", "E"];
     let arr3: object[] = [

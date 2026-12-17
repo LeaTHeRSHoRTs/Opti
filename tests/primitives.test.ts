@@ -2,7 +2,7 @@ import "opti";
 
 /* String */
 
-describe("String.#.$capitalize()", () => {
+describe("String.#.$capitalize(): string", () => {
     it("should capitalize the first letter in the string", () => {
         expect("helloworld".$capitalize()).toBe("Helloworld");
     });
@@ -17,7 +17,7 @@ describe("String.#.$capitalize()", () => {
     });
 });
 
-describe("String.#.$remove(finder)", () => {
+describe("String.#.$remove(finder: string | RegExp): string", () => {
     it("should remove a substring by a regular expression", () => {
         expect("Hello_ World_".$remove(/_/)).toBe("Hello World_");
         expect("Hello World _@Advanced".$remove(/_@/)).toBe("Hello World Advanced");
@@ -36,7 +36,7 @@ describe("String.#.$remove(finder)", () => {
     });
 });
 
-describe("String.#.removeCaptured(regex)", () => {
+describe("String.#.removeCaptured(/finder/): string", () => {
     it("should remove a captured substring by a regular expression", () => {
         expect("Hello_ World_".$removeCaptured(/(_)/)).toBe("Hello World_");
         expect("Hello World _@Advanced".$removeCaptured(/(_@)/)).toBe("Hello World Advanced");
@@ -56,7 +56,7 @@ describe("String.#.removeCaptured(regex)", () => {
     });
 });
 
-describe("String.#.$toCase(case)", () => {
+describe(`String.#.$toCase("case"): string`, () => {
     const sample = "hello world example";
 
     it("should convert to kebab-case", () => {
@@ -97,7 +97,7 @@ describe("String.#.$toCase(case)", () => {
     });
 });
 
-describe("String.#.$contains(finder)", () => {
+describe("String.#.$contains(finder: string | RegExp)", () => {
     it("should be able to find a value in a string", () => {
         expect("word".$contains("word")).toBeTruthy();
         expect("word".$contains(/word/)).toBeTruthy();
@@ -113,7 +113,7 @@ describe("String.#.$contains(finder)", () => {
 
 /* Number */
 
-describe("Number.#.$repeat(callback)", () => {
+describe("Number.#.$repeat((+i-););", () => {
     it("should iterate the amount of times as the number", () => {
         let i = 0;
 
@@ -127,7 +127,10 @@ describe("Number.#.$repeat(callback)", () => {
 
 /* Object */
 
-describe("Object.$clone(object, deep?)", () => {
+describe(`Object.$clone.{
+    1<T>(T, !deep?): T;
+    2(symbol, !deep?)!
+}`, () => {
     it("should make a clone of primitive objects", () => {
         expect(Object.$clone(42)).toBe(42);
         expect(Object.$clone("hello")).toBe("hello");
@@ -182,7 +185,7 @@ describe("Object.$clone(object, deep?)", () => {
     });
 });
 
-describe("Object.$forEach(object, callback(key, value))", () => {
+describe("Object.$forEach<T : object>(T, iter(keyof T, T[keyof T]););", () => {
     it("should iterate over a primitive object's values", () => {
         const obj = {
             a: 12,

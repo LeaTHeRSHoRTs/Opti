@@ -2,7 +2,7 @@ import "opti";
 
 /* Date */
 
-describe("Date.$at(yr, mth, day, h, m, s, ms)", () => {
+describe("Date.$at(+yr-, +mth-, +day-, +h-, +m-, +s-, +ms-): number", () => {
     it("should return a number that is the same as the milliseconds since `DateOrigin`", () => {
         const dayAt = Date.$at(1972, 8, 19, 7, 6, 27, 0);
         const dayAtOrigin = new Date(1972, 8, 19, 7, 6, 27, 0).getTime();
@@ -13,7 +13,10 @@ describe("Date.$at(yr, mth, day, h, m, s, ms)", () => {
 
 /* Math */
 
-describe("Math.$randomRange[(max), (min, max)]", () => {
+describe(`Math.$randomRange.{
+    1(+max-): number;
+    2(+min-, +max-): number;
+}`, () => {
     it("should return a random number from 5 to 10", () => {
         for (let i = 0; i < 100; i++) {
             const result = Math.$randomRange(5, 15);
@@ -31,9 +34,32 @@ describe("Math.$randomRange[(max), (min, max)]", () => {
     });
 });
 
+describe(`Math.$randomIntRange.{
+    1(+max-): number;
+    2(+min-, +max-): number;
+}`, () => {
+    it("should return a random whole number from 5 to 10", () => {
+        for (let i = 0; i < 100; i++) {
+            const result = Math.$randomIntRange(5, 15);
+            expect(result).toEqual(Math.round(result));
+            expect(result).toBeGreaterThanOrEqual(5);
+            expect(result).toBeLessThanOrEqual(15);
+        }
+    });
+
+    it("should return a random whole number from 0 to 10", () => {
+        for (let i = 0; i < 100; i++) {
+            const result = Math.$randomIntRange(15);
+            expect(result).toEqual(Math.round(result));
+            expect(result).toBeGreaterThanOrEqual(0);
+            expect(result).toBeLessThanOrEqual(15);
+        }
+    });
+});
+
 /* Function */
 
-describe("Function.$memo(function)", () => {
+describe("Function.$memo<T : Func>(T): T", () => {
     it("should call the original function again if arguments change", () => {
         let callTimes = 0;
         const func = (a: number, b: number) => a + b + callTimes++;
@@ -49,7 +75,7 @@ describe("Function.$memo(function)", () => {
     });
 });
 
-describe("Function.$throttle(function, ms)", () => {
+describe("Function.$throttle<T, A : _[], R>(Func<T, A, R>, +ms-): Func<T, A, R | null>", () => {
     beforeEach(() => {
         vi.useFakeTimers();
     });
@@ -70,7 +96,7 @@ describe("Function.$throttle(function, ms)", () => {
     });
 });
 
-describe("Function.$debounce(function, ms)", () => {
+describe("Function.$debounce<T, A : _[], R>(Func<T, A, R>, +ms-): Func<T, A, Future<R>>", () => {
     beforeEach(() => {
         vi.useFakeTimers();
     });

@@ -5,9 +5,10 @@ export default defineConfig({
         lib: {
             entry: "src/index.ts",
             formats: ["es"],
-            fileName: "opti.js"
+            fileName: "opti"
         },
         outDir: "dist",
-        emptyOutDir: true
+        emptyOutDir: true,
+        minify: 'oxc'
     }
 });

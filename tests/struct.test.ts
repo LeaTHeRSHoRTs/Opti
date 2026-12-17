@@ -1,6 +1,6 @@
 import "opti";
 
-describe("Struct[Properties]", () => {
+describe("Struct[~Properties]", () => {
     it("should expose all basic types", () => {
         expect(Struct.String).toBeDefined();
         expect(Struct.Number).toBeDefined();
@@ -16,7 +16,7 @@ describe("Struct[Properties]", () => {
     });
 });
 
-describe("Struct.equals(struct, struct)", () => {
+describe("Struct.equals<T : Struct>(Struct, T): param is T", () => {
     it("should identify identical primitive structures", () => {
         expect(Struct.equals(Struct.String, Struct.String)).toBe(true);
         expect(Struct.equals(Struct.Number, Struct.Number)).toBe(true);
@@ -59,7 +59,7 @@ describe("Struct.equals(struct, struct)", () => {
     });
 });
 
-describe("Struct.matches(object, struct)", () => {
+describe("Struct.matches<T>(*value*, struct: Struct<T>): value is Struct.Unwrap<T>", () => {
     const str = "string";
     const num = 1;
     const bool = true;
@@ -168,7 +168,7 @@ describe("Struct.matches(object, struct)", () => {
     });
 });
 
-describe("Struct.union(struct, struct, ...structs)", () => {
+describe("Struct.union<const T : #[Struct, Struct, ...Struct]>(...T): Struct<T[number]>", () => {
     it("should make unions that are assignable to two or more different types", () => {
         const union1 = Struct.union(Struct.String, Struct.Number);
         const union2 = Struct.union(Struct.Array, Struct.Null, Struct.Boolean);

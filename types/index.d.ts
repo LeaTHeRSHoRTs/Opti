@@ -1245,7 +1245,7 @@ declare global {
          *
          * @opti
          * @since 1.0.0
-         * @param regexpOrString A string or regular expression used to search through the string
+         * @param finder A string or regular expression used to search through the string
          * @returns A boolean value representing whether the string matches the value specified in
          *   `regexp`
          * @example
@@ -1257,7 +1257,7 @@ declare global {
          *     }
          *
          */
-        $contains(regexpOrString: string | RegExp): boolean;
+        $contains(finder: string | RegExp): boolean;
 
         /**
          * Converts a string to a certain casing. The supported casings are specified in the
