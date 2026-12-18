@@ -210,7 +210,7 @@ export function addClass(this: Element, elClass: string): void {
         this.classList.add(elClass);
     } catch (e) {
         if (e instanceof DOMException) {
-            throw new MalformedError(e.message, { cause: e });
+            throw new ParameterError(MalformedError, e.message, { cause: e });
         }
 
         throw e;
@@ -222,7 +222,7 @@ export function removeClass(this: Element, elClass: string): void {
         this.classList.remove(elClass);
     } catch (e) {
         if (e instanceof DOMException) {
-            throw new MalformedError(e.message, { cause: e });
+            throw new ParameterError(MalformedError, e.message, { cause: e });
         }
 
         throw e;
@@ -234,7 +234,7 @@ export function toggleClass(this: Element, elClass: string): boolean {
         return this.classList.toggle(elClass);
     } catch (e) {
         if (e instanceof DOMException) {
-            throw new MalformedError(e.message, { cause: e });
+            throw new ParameterError(MalformedError, e.message, { cause: e });
         }
 
         throw e;

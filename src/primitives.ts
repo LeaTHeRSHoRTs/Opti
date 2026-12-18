@@ -1,3 +1,5 @@
+import call from "./helpers";
+
 //* Number
 export function repeat(this: number, iterator: (i: number) => void): void {
     for (let i = 0; i < this; i++) {
@@ -11,14 +13,16 @@ export function remove(this: string, finder: string | RegExp): string {
 }
 
 export function removeCaptured(this: string, finder: RegExp): string {
-    let newString = this;
-    let res: RegExpExecArray | null;
+    const matches = finder.global
+        ? this.matchAll(finder)
+        : [finder.exec(this)].filter(r => r !== null);
 
-    while ((res = finder.exec(this)) !== null) {
+    // oxlint-disable-next-line typescript/no-this-alias
+    let newString = this;
+
+    for (const res of matches) {
         for (const capture of res.slice(1)) {
-            if (capture !== undefined) {
-                newString = newString.replace(capture, "");
-            }
+            newString = call(remove, newString, capture);
         }
     }
 

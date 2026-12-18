@@ -9,6 +9,21 @@ export default defineConfig({
         },
         outDir: "dist",
         emptyOutDir: true,
-        minify: 'oxc'
+        minify: 'oxc',
+        rolldownOptions: {
+            output: {
+                codeSplitting: false,
+                minify: {
+                    compress: {
+                        dropConsole: false,
+                        dropDebugger: true
+                    },
+                    mangle: true,
+                    codegen: {
+                        removeWhitespace: true
+                    }
+                }
+            }
+        }
     }
 });

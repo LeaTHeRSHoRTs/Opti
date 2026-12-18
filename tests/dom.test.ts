@@ -1,4 +1,5 @@
 import "opti";
+import { parameterError } from "./helpers";
 
 beforeEach(() => {
     document.body.innerHTML = "";
@@ -207,6 +208,17 @@ describe(`Node.#.$ancestor{
 
         expect(child.$ancestor(1)).toBe(parent);
     });
+
+    it("should return the ancestor of an element", () => {
+        const ancestor = document.createElement("section");
+        const child = document.createElement("span");
+
+        ancestor.classList.add("target");
+        ancestor.appendChild(child);
+        document.body.appendChild(ancestor);
+
+        expect(ancestor.$ancestor(".target")).toBe(ancestor);
+    });
 });
 
 describe("Node.$children(): Arr<ChildNode>", () => {
@@ -257,6 +269,24 @@ describe(`Node.$siblings{
         const siblings = child1.$siblings(true);
         expect(siblings).toContain(child2);
         expect(siblings).toContain(child1);
+    });
+
+    it("should handle elements that have no parent and therefore no siblings", () => {
+        const el1 = document.createElement("div");
+        const el2 = document.createElement("span");
+
+        expect(el1.$siblings()).toBeNull();
+        expect(el2.$siblings()).toBeNull();
+        expect(document.$siblings()).toBeNull();
+    });
+
+    it("should handle elements that have no parents, using the inclusive option", () => {
+        const el1 = document.createElement("div");
+        const el2 = document.createElement("span");
+
+        expect(el1.$siblings(true)).toStrictEqual([el1]);
+        expect(el2.$siblings(true)).toStrictEqual([el2]);
+        expect(document.$siblings(true)).toStrictEqual([document]);
     });
 });
 
@@ -424,6 +454,13 @@ describe(`Element.#.$addClass(..."classes");`, () => {
         element.$addClass("test-class");
         expect(element.classList.contains("test-class")).toBeTruthy();
     });
+
+    it("should error out when the class name is invalid", () => {
+        expect(() => element.$addClass("invalid!")).toThrow(parameterError(MalformedError));
+        expect(() => element.$addClass("")).toThrow(parameterError(MalformedError));
+        expect(() => element.$addClass("valid", "invalid!")).toThrow(parameterError(MalformedError));
+        expect(() => element.$addClass("foo bar")).toThrow(parameterError(MalformedError));
+    });
 });
 
 describe(`Element.#.$removeClass(..."classes");`, () => {
@@ -437,6 +474,13 @@ describe(`Element.#.$removeClass(..."classes");`, () => {
     it("should remove a class from the element", () => {
         element.$removeClass("test-class");
         expect(element.classList.contains("test-class")).toBeFalsy();
+    });
+
+    it("should error out when the class name is invalid", () => {
+        expect(() => element.$removeClass("invalid!")).toThrow(parameterError(MalformedError));
+        expect(() => element.$removeClass("")).toThrow(parameterError(MalformedError));
+        expect(() => element.$removeClass("valid", "invalid!")).toThrow(parameterError(MalformedError));
+        expect(() => element.$removeClass("foo bar")).toThrow(parameterError(MalformedError));
     });
 });
 
@@ -452,6 +496,13 @@ describe(`Element.#.$toggleClass(..."classes");`, () => {
         expect(element.classList.contains("test-class")).toBeTruthy();
         element.$toggleClass("test-class");
         expect(element.classList.contains("test-class")).toBeFalsy();
+    });
+
+    it("should error out when the class name is invalid", () => {
+        expect(() => element.$toggleClass("invalid!")).toThrow(parameterError(MalformedError));
+        expect(() => element.$toggleClass("")).toThrow(parameterError(MalformedError));
+        expect(() => element.$toggleClass("valid", "invalid!")).toThrow(parameterError(MalformedError));
+        expect(() => element.$toggleClass("foo bar")).toThrow(parameterError(MalformedError));
     });
 });
 

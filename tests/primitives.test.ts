@@ -51,7 +51,7 @@ describe("String.#.removeCaptured(/finder/): string", () => {
 
     it("should work when the regex isnt just a capturing group", () => {
         expect("Hello_ World".$removeCaptured(/Hello(_)/)).toBe("Hello World");
-        expect("Hello_@_ World_@ _@Advanced".$removeCaptured(/[odA](_@_?)/g)).toBe("Hello World Advanced");
+        expect("Hello_@_ World_@ _@Advanced".$removeCaptured(/[od ](_@_?)/g)).toBe("Hello World Advanced");
         expect("(hello)(hello)(Hello) World".$removeCaptured(/(\(hello\)\(h\w+\))/g)).toBe("(Hello) World");
     });
 });

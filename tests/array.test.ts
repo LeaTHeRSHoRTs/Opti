@@ -1,5 +1,5 @@
 import "opti";
-import { expectParameterError } from "./helpers";
+import { parameterError } from "./helpers";
 
 describe("Array.<T>.$unique(): T[]", () => {
     it("should filter out the non-unique values", () => {
@@ -64,7 +64,7 @@ describe("Array.<T>.$chunk(+size-): T[][]", () => {
     });
 
     it.each([0, -1, -2, -Infinity])("should throw a RangeError for invalid chunk size %i", (size) =>
-        expect(() => [1, 2, 3].$chunk(size)).toThrow(expectParameterError(RangeError))
+        expect(() => [1, 2, 3].$chunk(size)).toThrow(parameterError(RangeError))
     );
 });
 
@@ -97,11 +97,11 @@ describe(`Array.<T>.$pluck.{
     });
 
     it.each([-1, 6, 100, -Infinity, Infinity])("should throw a RangeError for invalid index %i", (index) =>
-        expect(() => [1, 2, 3, 4, 5].$pluck(index)).toThrow(expectParameterError(RangeError))
+        expect(() => [1, 2, 3, 4, 5].$pluck(index)).toThrow(parameterError(RangeError))
     );
 
     it("should throw a RangeError when accessing an empty array", () => {
-        expect(() => [].$pluck(0)).toThrow(expectParameterError(RangeError));
+        expect(() => [].$pluck(0)).toThrow(parameterError(RangeError));
     });
 
     it("should return null for undefined array elements", () => {
@@ -173,7 +173,7 @@ describe("Array.<T>.$insert(+index-, ...T);", () => {
     });
 
     it.each([-1, -Infinity, Infinity])("should throw a ParameterError for invalid index value %i", (index) => {
-        expect(() => [1, 2, 3].$insert(index, 4)).toThrow(expectParameterError(RangeError));
+        expect(() => [1, 2, 3].$insert(index, 4)).toThrow(parameterError(RangeError));
     });
 });
 
@@ -212,7 +212,7 @@ describe("Array.<T>.$relocate(+index-, +offset-): number??", () => {
     it.each([-Infinity, Infinity])("should handle the invalid index %i by throwing", (index) => {
         const arr = [1, 2, 3];
 
-        expect(() => arr.$relocate(index, 1)).toThrow(expectParameterError(RangeError));
+        expect(() => arr.$relocate(index, 1)).toThrow(parameterError(RangeError));
         expect(arr).toStrictEqual([1, 2, 3]);
     });
 });
@@ -236,14 +236,14 @@ describe("Array.<T>.$relocateTo(+index-, +location-): number??", () => {
     it.each([-1, 4, 100, -Infinity, Infinity])("should throw for invalid source index %i", (index) => {
         const arr = [1, 2, 3];
 
-        expect(() => arr.$relocateTo(index, 1)).toThrow(expectParameterError(RangeError));
+        expect(() => arr.$relocateTo(index, 1)).toThrow(parameterError(RangeError));
         expect(arr).toStrictEqual([1, 2, 3]);
     });
 
     it.each([-1, 3, 4, -Infinity, Infinity])("should handle invalid destination index %i", (index) => {
         const arr = [1, 2, 3];
 
-        expect(() => arr.$relocateTo(0, index)).toThrow(expectParameterError(RangeError));
+        expect(() => arr.$relocateTo(0, index)).toThrow(parameterError(RangeError));
         expect(arr).toStrictEqual([1, 2, 3]);
     });
 });
@@ -312,7 +312,7 @@ describe(`Array.<T>.$replace.{
     it("should throw when the index is out of bounds", () => {
         const arr = [1, 2, 3];
 
-        expect(() => arr.$replace(3, 4)).toThrow(expectParameterError(RangeError));
+        expect(() => arr.$replace(3, 4)).toThrow(parameterError(RangeError));
         expect(arr).toStrictEqual([1, 2, 3]);
     });
 
