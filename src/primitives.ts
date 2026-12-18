@@ -11,15 +11,14 @@ export function remove(this: string, finder: string | RegExp): string {
 }
 
 export function removeCaptured(this: string, finder: RegExp): string {
-    const res = finder.exec(this);
-
-    if (res === null) return this;
-
-    // oxlint-disable-next-line typescript/no-this-alias
     let newString = this;
-    for (const capture of res.slice(1)) {
-        if (capture !== undefined) {
-            newString = newString.replace(capture, "");
+    let res: RegExpExecArray | null;
+
+    while ((res = finder.exec(this)) !== null) {
+        for (const capture of res.slice(1)) {
+            if (capture !== undefined) {
+                newString = newString.replace(capture, "");
+            }
         }
     }
 

@@ -94,7 +94,7 @@ weak(HTMLElement.prototype, "$toggle", Dom.toggle);
 weak(HTMLElement.prototype, { key: "$isVisible", get: Dom.isVisible });
 
 weak(HTMLInputElement.prototype, { key: "$val", get: Dom.val });
-weak(HTMLFormElement.prototype, "serialize", Dom.serialize);
+weak(HTMLFormElement.prototype, "$serialize", Dom.serialize);
 
 weak(NodeList.prototype, "$addClass", Dom.addClassList);
 weak(NodeList.prototype, "$removeClass", Dom.removeClassList);

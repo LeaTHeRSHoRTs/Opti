@@ -879,7 +879,7 @@ declare global {
     }
 
     // oxlint-disable-next-line jsdoc-js/require-jsdoc
-    interface HTMLCollection {
+    interface HTMLCollectionBase {
         /**
          * Adds a class to all the elements in the list
          *

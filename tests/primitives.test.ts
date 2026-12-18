@@ -45,8 +45,8 @@ describe("String.#.removeCaptured(/finder/): string", () => {
 
     it("should support the global regex flag to remove more than one occurrence", () => {
         expect("Hello_ World_".$removeCaptured(/(_)/g)).toBe("Hello World");
-        expect("Hello_@_ World_@ _@Advanced".$removeCaptured(/_@_?/g)).toBe("Hello World Advanced");
-        expect("(hello)(hello)(Hello) World".$removeCaptured(/\(h\w+\)/g)).toBe("(Hello) World");
+        expect("Hello_@_ World_@ _@Advanced".$removeCaptured(/(_@_?)/g)).toBe("Hello World Advanced");
+        expect("(hello)(hello)(Hello) World".$removeCaptured(/(\(h\w+\))/g)).toBe("(Hello) World");
     });
 
     it("should work when the regex isnt just a capturing group", () => {

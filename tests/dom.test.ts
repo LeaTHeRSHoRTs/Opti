@@ -966,8 +966,7 @@ describe("group HTMLCollection.#", () => {
 
     describe(`.$addClass(class)`, () => {
         it("should add the class to each element", () => {
-            //@ts-expect-error
-            htmlCollection.addClass("new-class");
+            htmlCollection.$addClass("new-class");
             expect(htmlCollection[0]?.classList.contains("new-class")).toBeTruthy();
             expect(htmlCollection[1]?.classList.contains("new-class")).toBeTruthy();
         });
@@ -975,14 +974,20 @@ describe("group HTMLCollection.#", () => {
 
     describe(`.$removeClass(class)`, () => {
         it("should remove the class from each element", () => {
-            //@ts-expect-error
-            htmlCollection.removeClass("item");
+            htmlCollection.$removeClass("item");
             expect(htmlCollection[0]?.classList.contains("item")).toBeFalsy();
             expect(htmlCollection[1]?.classList.contains("item")).toBeFalsy();
         });
     });
 
     describe(`.$toggleClass("class");`, () => {
-
+        it("should toggle the class on each element", () => {
+            htmlCollection.$toggleClass("item");
+            expect(htmlCollection[0]?.classList.contains("item")).toBeFalsy();
+            expect(htmlCollection[1]?.classList.contains("item")).toBeFalsy();
+            htmlCollection.$toggleClass("item");
+            expect(htmlCollection[0]?.classList.contains("item")).toBeTruthy();
+            expect(htmlCollection[1]?.classList.contains("item")).toBeTruthy();
+        });
     });
 });
