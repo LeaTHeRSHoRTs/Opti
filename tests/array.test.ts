@@ -69,8 +69,8 @@ describe("Array.<T>.$chunk(+size-): T[][]", () => {
 });
 
 describe(`Array.<T>.$pluck.{
-    1(+index-): T | null; 
-    2(T => !boolean): T | null
+    1(+index-): T??; 
+    2(T => boolean): T??
 }`, () => {
     let arr: (number | string | boolean)[] = [1, true, 3, 4, false, 5];
 
@@ -112,7 +112,7 @@ describe(`Array.<T>.$pluck.{
     });
 });
 
-describe("Array.<T>.$pluckLast(T => boolean): T | null", () => {
+describe("Array.<T>.$pluckLast(T => boolean): T??", () => {
     let arr: (number | string | boolean)[];
 
     beforeEach(() => {
@@ -177,7 +177,7 @@ describe("Array.<T>.$insert(+index-, ...T);", () => {
     });
 });
 
-describe("Array.<T>.$relocate(+index-, +offset-): number | null", () => {
+describe("Array.<T>.$relocate(+index-, +offset-): number??", () => {
     it("should relocate a value backwards by an offset", () => {
         const arr = ["A", "B", "D", "C"];
         const location = arr.$relocate(3, -1);
@@ -217,7 +217,7 @@ describe("Array.<T>.$relocate(+index-, +offset-): number | null", () => {
     });
 });
 
-describe("Array.<T>.$relocateTo(+index-, +location-): number | null", () => {
+describe("Array.<T>.$relocateTo(+index-, +location-): number??", () => {
     it("should be able to relocate a value to an index", () => {
         const arr = ["A", "B", "D", "C"];
         arr.$relocateTo(3, 2);
@@ -249,7 +249,8 @@ describe("Array.<T>.$relocateTo(+index-, +location-): number | null", () => {
 });
 
 describe(`Array.<T>.$replace.{
-    1(+index-, T): boolean (func)
+    1(+index-, T): T??
+    2(find(T) => boolean, sub: T): T??
 }`, () => {
     let arr1 = [1, 2, 3, 100, 5];
     let arr2 = ["A", "B", "C", "Y", "E"];

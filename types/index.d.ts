@@ -246,7 +246,7 @@ declare global {
          * @returns A CSS object with only the properties actually defined on the element
          * @throws {SyntaxError} When the selector has invalid syntax
          * @example
-         *     document.css("#target", {
+         *     document.$css("#target", {
          *         backgroundColor: "red",
          *         color: "grey"
          *     });
@@ -262,7 +262,7 @@ declare global {
          * @param selector The css selector used for the specified styles
          * @param styles A style object for the css selector specified by `selector`
          * @example
-         *     document.css("#target", {
+         *     document.$css("#target", {
          *         backgroundColor: "red",
          *         color: "grey"
          *     });
@@ -278,7 +278,7 @@ declare global {
          * @param selector The css selector used for the specified styles
          * @returns A CSS object with only the properties actually defined on the element
          * @example
-         *     document.css("#target", {
+         *     document.$css("#target", {
          *         backgroundColor: "red",
          *         color: "grey"
          *     });
@@ -294,7 +294,7 @@ declare global {
          * @param selector The css selector used for the specified styles
          * @param styles A style object for the css selector specified by `selector`
          * @example
-         *     document.css("#target", {
+         *     document.$css("#target", {
          *         backgroundColor: "red",
          *         color: "grey"
          *     });
@@ -309,7 +309,7 @@ declare global {
          * @since 1.0.0
          * @param callback The function to call when the document is ready
          * @example
-         *     document.ready(() => {
+         *     document.$ready(() => {
          *         console.log("Document is ready");
          *
          *         // Works because the document is ready
@@ -326,7 +326,7 @@ declare global {
          * @since 1.0.0
          * @param callback The function to call when the user leaves the page or website
          * @example
-         *     document.leaving(() => {
+         *     document.$leaving(() => {
          *         console.log("User is Leaving");
          *
          *         // Cleanup tasks
@@ -348,12 +348,25 @@ declare global {
          * @returns The parent node
          * @example
          *     const el = document.$("#child");
-         *     const target = el.getParent();
+         *     const target = el.$parent();
          *
          *     console.log("Target: " + target);
          *
          */
         $parent(this: ChildNode): ParentNode | null;
+        
+        /**
+         * Gets the element's ancestor based on a css selector
+         *
+         * @opti
+         * @since 1.0.0
+         * @param selector The selector used to get the ancestor
+         * @returns The ancestor of the element
+         * @example
+         *     const el = document.$("#child");
+         *     const target = el.$ancestor("#parent");
+         */
+        $ancestor<T extends Element = Element>(selector: string): T | null;
 
         /**
          * Gets the ancestor of the node by the amount of levels specified
@@ -361,12 +374,11 @@ declare global {
          * @opti
          * @since 1.0.0
          * @param level The amount of levels to go up
-         * @returns The ancestor node
+         * @returns The ancestor of the node
          * @example
          *     const el = document.$("#child");
          *     const text = document.createTextNode("Element Text");
-         *     const text = el.getAncestor(1);
-         *
+         *     const text = el.$ancestor(1);
          */
         $ancestor<T extends Node = Node>(level: number): T | null;
 
@@ -375,14 +387,13 @@ declare global {
          *
          * @opti
          * @since 1.0.0
-         * @param selector The selector used to get the ancestor
-         * @returns The parent element
+         * @param tag The tag selector used to get the ancestor
+         * @returns The ancestor of the element
          * @example
          *     const el = document.$("#child");
-         *     const target = el.getAncestor("#parent");
-         *
+         *     const target = el.$ancestor("div");
          */
-        $ancestor<T extends Element>(selector: string): T | null;
+        $ancestor<T extends El.HTMLTag>(tag: T): El.HTMLEl<T> | null;
 
         /**
          * Gets the siblings of the node, including
@@ -393,12 +404,12 @@ declare global {
          * @returns An array of sibling nodes, including itself. It never returns null, always an
          *   array with at least 1 element
          * @example
-         *     const el = document.$("#target").getSiblings(true);
+         *     const el = document.$("#target").$siblings(true);
          *
          *     el.forEach((sibling, i) => console.log("Sibling " + i + ": " + sibling));
          *
          */
-        $siblings(this: Node, inclusive: true): Arr.Present<Node>;
+        $siblings(inclusive: true): Arr.Present<Node>;
 
         /**
          * Gets the siblings of the node, excluding itself
@@ -409,12 +420,12 @@ declare global {
          * @returns An array of sibling nodes, excluding itself. Returns `null` if there are no
          *   siblings, or if the node has no parent.
          * @example
-         *     const el = document.$("#target").getSiblings();
+         *     const el = document.$("#target").$siblings();
          *
          *     el.forEach((sibling, i) => console.log("Sibling " + i + ": " + sibling));
          *
          */
-        $siblings(this: Node, inclusive?: false): Arr<Node>;
+        $siblings(inclusive?: false): Arr<Node>;
 
         /**
          * Gets all the children of the node
@@ -423,7 +434,7 @@ declare global {
          * @since 1.0.0
          * @returns The children of the node
          * @example
-         *     const el = document.$("#target").getChildren();
+         *     const el = document.$("#target").$children();
          *
          *     el.forEach((child, i) => console.log("Child " + i + ": " + child));
          *
@@ -445,12 +456,12 @@ declare global {
          *     el.$(".hidden").removeClass("hidden");
          *
          */
-        $<K extends keyof HTMLElementTagNameMap>(selector: K): HTMLElementTagNameMap[K] | null;
+        $<K extends El.HTMLTagFine>(selector: K): El.HTMLEl<K> | null;
         /* eslint-disable jsdoc-js/require-jsdoc, jsdoc-js/require-tags, jsdoc-js/require-param, jsdoc-js/require-example, jsdoc-js/require-returns */
-        $<K extends keyof SVGElementTagNameMap>(selector: K): SVGElementTagNameMap[K] | null;
-        $<K extends keyof MathMLElementTagNameMap>(selector: K): MathMLElementTagNameMap[K] | null;
+        $<K extends El.SVGTag>(selector: K): El.SVGEl<K> | null;
+        $<K extends El.MathMLTag>(selector: K): El.MathMLEl<K> | null;
         /** @deprecated */
-        $<K extends keyof HTMLElementDeprecatedTagNameMap>(selector: K): HTMLElementDeprecatedTagNameMap[K] | null;
+        $<K extends El.HTMLTagDeprecated>(selector: K): El.HTMLEl<K> | null;
         $<E extends Element = HTMLElement>(selector: string): E | null;
         /* eslint-enable jsdoc-js/require-jsdoc, jsdoc-js/require-tags, jsdoc-js/require-param, jsdoc-js/require-example, jsdoc-js/require-returns */
 
@@ -469,12 +480,12 @@ declare global {
          *     el.$$(".hidden", true).removeClass("hidden");
          *
          */
-        $$<K extends keyof HTMLElementTagNameMap>(selector: K): Arr<El.HTMLEl<K>>;
+        $$<K extends El.HTMLTagFine>(selector: K): Arr<El.HTMLEl<K>>;
         /* eslint-disable jsdoc-js/require-jsdoc, jsdoc-js/require-tags, jsdoc-js/require-param, jsdoc-js/require-example, jsdoc-js/require-returns */
-        $$<K extends keyof SVGElementTagNameMap>(selector: K): Arr<El.HTMLEl<K>>;
-        $$<K extends keyof MathMLElementTagNameMap>(selector: K): Arr<El.MathMLEl<K>>;
+        $$<K extends El.SVGTag>(selector: K): Arr<El.SVGEl<K>>;
+        $$<K extends El.MathMLTag>(selector: K): Arr<El.MathMLEl<K>>;
         /** @deprecated */
-        $$<K extends keyof HTMLElementDeprecatedTagNameMap>(selector: K): Arr<HTMLElementDeprecatedTagNameMap[K]>;
+        $$<K extends El.HTMLTagDeprecated>(selector: K): Arr<El.HTMLEl<K>>;
         $$<E extends Element = HTMLElement>(selector: string): Arr<E>;
         /* eslint-enable jsdoc-js/require-jsdoc, jsdoc-js/require-tags, jsdoc-js/require-param, jsdoc-js/require-example, jsdoc-js/require-returns */
     }
@@ -489,8 +500,7 @@ declare global {
          * @param classes The classes to add
          * @example
          *     const el = document.$("#target");
-         *     el.addClass("classy");
-         *
+         *     el.$addClass("classy");
          */
         $addClass(...classes: string[]): void;
 
@@ -502,8 +512,7 @@ declare global {
          * @param classes The classes to remove
          * @example
          *     const el = document.$("#target");
-         *     el.removeClass("classy");
-         *
+         *     el.$removeClass("classy");
          */
         $removeClass(...classes: string[]): void;
 
@@ -516,8 +525,7 @@ declare global {
          * @returns A boolean value representing whether the class is on the element after toggling
          * @example
          *     const el = document.$("#target");
-         *     el.toggleClass("classy");
-         *
+         *     el.$toggleClass("classy");
          */
         $toggleClass(...classes: string[]): boolean;
 
@@ -530,10 +538,9 @@ declare global {
          * @returns A boolean value representing whether the class is on the element
          * @example
          *     const el = document.$("#target");
-         *     if (el.hasClass("classy")) {
+         *     if (el.$hasClass("classy")) {
          *         console.log("It's really classy! (Get it? XD)");
          *     }
-         *
          */
         $hasClass(elClass: string): boolean;
 
@@ -545,7 +552,7 @@ declare global {
          * @param modifier The function used to modify the text and return the new text
          * @example
          *     const el = document.$("#target");
-         *     el.txt((origin) => origin + " Bar");
+         *     el.$txt((origin) => origin + " Bar");
          *
          */
         $txt(modifier: (text: string) => string): void;
@@ -558,10 +565,10 @@ declare global {
          * @param newText The text to be inserted into the element as a replacement to the old text
          * @example
          *     const el = document.$("#target");
-         *     el.txt("Foo", "Bar");
+         *     el.$txt("Foo", "Bar");
          *
          */
-        $txt(...newText: Arr.Present<string>): void;
+        $txt(...newText: string[]): void;
 
         /**
          * Returns the text of the element
@@ -571,7 +578,7 @@ declare global {
          * @returns The current text content of the element
          * @example
          *     const el = document.$("#target");
-         *     console.log(el.txt());
+         *     console.log(el.$txt());
          *
          */
         $txt(): string;
@@ -585,9 +592,9 @@ declare global {
          * @param input The html to insert in place of the old html
          * @example
          *     const el = document.$("target");
-         *     const html = el.html();
+         *     const html = el.$html();
          *
-         *     el.html(html + "<a href='example.com'>Link</a>");
+         *     el.$html(html + "<a href='example.com'>Link</a>");
          *
          */
         $html(input: string): void;
@@ -601,9 +608,9 @@ declare global {
          * @returns The raw HTML content of the element
          * @example
          *     const el = document.$("target");
-         *     const html = el.html();
+         *     const html = el.$html();
          *
-         *     el.html(html + "<a href='example.com'>Link</a>");
+         *     el.$html(html + "<a href='example.com'>Link</a>");
          *
          * @notice use HTMLElement.{@link text} instead if you are not inserting raw html
          */
@@ -619,7 +626,7 @@ declare global {
          * @throws {CopyError} When something goes wrong during copying
          * @example
          *     const element = document.$("#target");
-         *     const copy = target.copy(true, false);
+         *     const copy = target.$copy(true, false);
          *     document.body.append(copy);
          *
          */
@@ -635,7 +642,7 @@ declare global {
          * @throws {CopyError} When something goes wrong during copying
          * @example
          *     const element = document.$("#target");
-         *     const copy = target.copy({
+         *     const copy = target.$copy({
          *         copyAttributes: true
          *     });
          *     document.body.append(copy);
@@ -652,7 +659,7 @@ declare global {
          * @returns The attribute specified by `key`
          * @example
          *     const element = document.$("#target");
-         *     const id = element.attr("id");
+         *     const id = element.$attr("id");
          *     console.log(id);
          *
          */
@@ -667,7 +674,7 @@ declare global {
          * @param value The value to set the attribute to. Use null to clear the attribute
          * @example
          *     const element = document.$("#target");
-         *     element.attr("href", "https://example.org");
+         *     element.$attr("href", "https://example.org");
          *
          */
         $attr<K extends keyof this>(key: K, value: this[K] | null): void;
@@ -685,8 +692,8 @@ declare global {
          * @example
          *     const el = document.$("#target");
          *
-         *     el.css("background-color", "red");
-         *     el.css({
+         *     el.$css("background-color", "red");
+         *     el.$css({
          *         visibility: "visible",
          *         backgroundColor: "blue"
          *     });
@@ -705,7 +712,7 @@ declare global {
          * @returns The value of the CSS property specified by `key`
          * @example
          *     const el = document.$("#target");
-         *     console.log(el.css("backgroundColor"));
+         *     console.log(el.$css("backgroundColor"));
          *
          */
         $css(key: CSS.PropertyName): string | number | null;
@@ -719,7 +726,7 @@ declare global {
          * @returns The value of the CSS property specified by `key`
          * @example
          *     const el = document.$("#target");
-         *     console.log(el.css("backgroundColor"));
+         *     console.log(el.$css("backgroundColor"));
          *
          */
         $css(key: string): string | number | null;
@@ -732,7 +739,7 @@ declare global {
          * @param object The object to use to set the properties, with the keys in camelCase
          * @example
          *     const el = document.$("#target");
-         *     el.css({
+         *     el.$css({
          *         backgroundColor: "cyan",
          *         borderRadius: "10px"
          *     });
@@ -748,7 +755,7 @@ declare global {
          * @returns A CSS object with all of the styles that have been modified inline
          * @example
          *     const el = document.$("#target");
-         *     console.log(el.css());
+         *     console.log(el.$css());
          *
          */
         $css(): CSS.Object;
@@ -760,7 +767,7 @@ declare global {
          * @since 1.0.0
          * @example
          *     const el = document.$("#target");
-         *     el.show();
+         *     el.$show();
          *
          */
         $show(): void;
@@ -772,7 +779,7 @@ declare global {
          * @since 1.0.0
          * @example
          *     const el = document.$("#target");
-         *     el.hide(true);
+         *     el.$hide();
          *
          */
         $hide(): void;
@@ -784,7 +791,7 @@ declare global {
          * @since 1.0.0
          * @example
          *     const el = document.$("#target");
-         *     el.toggle();
+         *     el.$toggle();
          *
          */
         $toggle(): void;
@@ -808,7 +815,7 @@ declare global {
          * @returns A serialized string of all of the form data
          * @example
          *     const form = document.$("#target");
-         *     const serialized = form.serialize();
+         *     const serialized = form.$serialize();
          *     console.log(serialized);
          *
          */
@@ -835,8 +842,9 @@ declare global {
          * @since 1.0.0
          * @param elClass The class to add
          * @example
-         *     const el = document.$$("#target");
-         *     el.addClass("classy");
+         * const parent = document.getElementById("parent");
+         * let childNodes = parent.childNodes;
+         * childNodes.$addClass("classy");
          *
          */
         $addClass(elClass: string): void;
@@ -848,8 +856,9 @@ declare global {
          * @since 1.0.0
          * @param elClass The class to remove
          * @example
-         *     const el = document.$$("#target");
-         *     el.removeClass("classy");
+         * const parent = document.getElementById("parent");
+         * let childNodes = parent.childNodes;
+         * childNodes.$removeClass("classy");
          *
          */
         $removeClass(elClass: string): void;
@@ -861,8 +870,9 @@ declare global {
          * @since 1.0.0
          * @param elClass The class to toggle
          * @example
-         *     const el = document.$$("#target");
-         *     el.toggleClass("classy");
+         * const parent = document.getElementById("parent");
+         * let childNodes = parent.childNodes;
+         * childNodes.$toggleClass("classy");
          *
          */
         $toggleClass(elClass: string): void;
@@ -877,8 +887,8 @@ declare global {
          * @since 1.0.0
          * @param elClass The class to add
          * @example
-         *     const el = document.$$("#target");
-         *     el.addClass("classy");
+         *     const el = document.getElementsByClassName("target");
+         *     el.$addClass("classy");
          *
          */
         $addClass(elClass: string): void;
@@ -890,8 +900,8 @@ declare global {
          * @since 1.0.0
          * @param elClass The class to remove
          * @example
-         *     const el = document.$$("#target");
-         *     el.removeClass("classy");
+         *     const el = document.getElementsByClassName("target");
+         *     el.$removeClass("classy");
          *
          */
         $removeClass(elClass: string): void;
@@ -903,8 +913,8 @@ declare global {
          * @since 1.0.0
          * @param elClass The class to toggle
          * @example
-         *     const el = document.$$("#target");
-         *     el.toggleClass("classy");
+         *     const el = document.getElementsByClassName("target");
+         *     el.$toggleClass("classy");
          *
          */
         $toggleClass(elClass: string): void;
@@ -920,7 +930,7 @@ declare global {
          * @param max The maximum for the random number
          * @returns A random number between 0 and `max`
          * @example
-         *     const rand = Math.randomRange(3);
+         *     const rand = Math.$randomRange(3);
          *     console.log(rand);
          *
          */
@@ -935,7 +945,7 @@ declare global {
          * @param max The maximum for the random number
          * @returns A random number between 0 and `max`, including the two boundaries
          * @example
-         *     const rand = Math.randomRange(3);
+         *     const rand = Math.$randomRange(3);
          *     console.log(rand);
          *
          */
@@ -950,7 +960,7 @@ declare global {
          * @returns A random whole number between 0 and `max`, including the two boundaries
          * @throws {FloatingPointError} When `max` is not a whole number
          * @example
-         *     const rand = Math.randomIntRange(5);
+         *     const rand = Math.$randomIntRange(5);
          *     console.log(rand);
          *
          */
@@ -966,7 +976,7 @@ declare global {
          * @returns A random whole number between 0 and `max`, including the two boundaries
          * @throws {FloatingPointError} When `min` or `max` is not a whole number
          * @example
-         *     const rand = Math.randomIntRange(5);
+         *     const rand = Math.$randomIntRange(5);
          *     console.log(rand);
          *
          */
@@ -982,7 +992,7 @@ declare global {
          * @since 1.0.0
          * @param iterator The function to run on each iteration
          * @example
-         *     (5).repeat((i) => {
+         *     (5).$repeat((i) => {
          *         console.log("Iteration " + (i + 1));
          *     });
          *     // Logs "Iteration 1" to "Iteration 5
@@ -1000,7 +1010,7 @@ declare global {
          * @since 1.0.0
          * @returns An array with perfectly unique values that do not repeat
          * @example
-         *     const newArr = [1, 2, 2, 2, 2, 3, 3, 3, 4, 4].unique();
+         *     const newArr = [1, 2, 2, 2, 2, 3, 3, 3, 4, 4].$unique();
          *     console.log(newArr); // [1, 2, 3, 4]
          *
          */
@@ -1016,7 +1026,7 @@ declare global {
          * @throws {RangeError} When the number specified is 0 or less
          * @throws {RangeError} When the number specified exceed's the array's length
          * @example
-         *     const newArr = [1, 2, 3, 3, 4].chunk(2);
+         *     const newArr = [1, 2, 3, 3, 4].$chunk(2);
          *     console.log(newArr); // [[1, 2], [3, 3], [4]]
          *
          */
@@ -1033,7 +1043,7 @@ declare global {
          * @throws {RangeError} When the number specified exceed's the array's length
          * @example
          *     const arr = [1, 2, 3, 4, 5, 6, 7, 8];
-         *     const plucked = arr.pluck(3);
+         *     const plucked = arr.$pluck(3);
          *     console.log(plucked); // 4
          *     console.log(arr); // [1, 2, 3, 5, 6, 7, 8]
          *
@@ -1049,7 +1059,7 @@ declare global {
          * @returns The element if it is found, or null
          * @example
          *     const arr = ["one", "two", "three", "four", "five"];
-         *     const plucked = arr.pluck((val) => val.includes("r"));
+         *     const plucked = arr.$pluck(val => val.includes("r"));
          *     console.log(plucked); // three
          *     console.log(arr); // ["one", "two", "four", "five"]
          *
@@ -1066,7 +1076,7 @@ declare global {
          * @returns The last item in the array that matches the finder function
          * @example
          *     const arr = ["one", "two", "three", "four", "five"];
-         *     const plucked = arr.pluckLast((val) => val.includes("r"));
+         *     const plucked = arr.$pluckLast(val => val.includes("r"));
          *     console.log(plucked); // four
          *     console.log(arr); // ["one", "two", "three", "five"]
          *
@@ -1083,7 +1093,7 @@ declare global {
          * @returns The new location of the item
          * @example
          *     const arr = ["one", "two", "five", "four", "three"];
-         *     const itemIndex = arr.relocate(4, -2);
+         *     const itemIndex = arr.$relocate(4, -2);
          *     console.log(itemIndex); //
          *     console.log(arr);
          *     ["one", "two", "three", "four", "five"];
@@ -1101,7 +1111,7 @@ declare global {
          * @returns The new location of the item
          * @example
          *     const arr = ["one", "two", "four", "five", "three"];
-         *     const itemIndex = arr.relocateTo(4, 2);
+         *     const itemIndex = arr.$relocateTo(4, 2);
          *     console.log(itemIndex); // 2
          *     console.log(arr); // ["one", "two", "three", "four", "five"]
          *
@@ -1117,11 +1127,11 @@ declare global {
          * @param values The values to insert
          * @example
          *     const arr = [1, 2, 3, 5];
-         *     arr.insert(2, 4);
+         *     arr.$insert(2, 4);
          *     console.log(arr); // [1, 2, 3, 4, 5]
          *
          */
-        $insert(this: T[], index: number, ...values: T[]): void;
+        $insert(index: number, ...values: T[]): void;
 
         /**
          * Replaces a value in an array and returns the new value
@@ -1133,13 +1143,13 @@ declare global {
          * @returns The value that was replaced, or null if no value was replaced
          * @example
          *     const arr = ["one", "two", "three", "four", "three"];
-         *     const itemIndex = arr.replace(4, "five");
+         *     const itemIndex = arr.$replace(4, "five");
          *     console.log(itemIndex); //
          *     console.log(arr);
          *     ["one", "two", "three", "four", "five"];
          *
          */
-        $replace(this: T[], replaceIndex: number, newVal: T): T | null;
+        $replace(replaceIndex: number, newVal: T): T | null;
 
         /**
          * Replaces a value in an array and returns the new value
@@ -1151,7 +1161,7 @@ declare global {
          * @returns The value that was replaced, or null if no value was replaced
          * @example
          *     const arr = [1, 2, 3, 4, 100, 6, 7];
-         *     const replaced = arr.replace((v) => v === 100, 5);
+         *     const replaced = arr.$replace(v => v === 100, 5);
          *     console.log(replaced); // 100
          *     console.log(arr);
          *     [1, 2, 3, 4, 5, 6, 7];
@@ -1171,7 +1181,7 @@ declare global {
          * @returns A sorted array based on the input type
          * @example
          *     const arr = ["x", "y", "ab", "af", "ac", "z"];
-         *     const sortedArr = arr.sorted();
+         *     const sortedArr = arr.$sorted();
          *     console.log(sortedArr); // ["ab", "ac", "af", "x", "y", "z"]
          *
          */
@@ -1185,7 +1195,7 @@ declare global {
          * @returns A non-empty array, or `null` if empty.
          * @example
          *     const numberArray = [1, 2, 3];
-         *     const numberArr = numberArray.asArr();
+         *     const numberArr = numberArray.$asArr();
          *
          */
         $asArr(): Arr.Safe<this>;
@@ -1202,7 +1212,7 @@ declare global {
          * @returns A new string without the substring specified in `finder`
          * @example
          *     const oldString = "Hello! World!";
-         *     const newString = oldString.remove("!"); // Hello World!
+         *     const newString = oldString.$remove("!"); // Hello World!
          *     const evenNewerString = newString.remove(/\s\w+/); // Hello!
          *
          */
@@ -1217,8 +1227,8 @@ declare global {
          * @returns A new string without the captured substring specified in `finder`
          * @example
          *     const oldString = "Hello! World!";
-         *     const newString = oldString.remove(/(!)/); // Hello World
-         *     const evenNewerString = newString.remove(/(\s)\w+/); // HelloWorld
+         *     const newString = oldString.$removeCaptured(/(!)/); // Hello World
+         *     const evenNewerString = newString.$removeCaptured(/(\s)\w+/); // HelloWorld
          *
          */
         $removeCaptured(regex: RegExp): string;
@@ -1233,7 +1243,7 @@ declare global {
          * @returns A string with the letters capitalized
          * @example
          *     const myString = "hello world";
-         *     console.log(myString.capitalize()); // "Hello world"
+         *     console.log(myString.$capitalize()); // "Hello world"
          *     const mySecondString = "goodbye world";
          *     console.log(mySecondString.capitalize(true)); // Goodbye World
          *
@@ -1250,7 +1260,7 @@ declare global {
          *   `regexp`
          * @example
          *     const str = "My String";
-         *     if (str.contains("My")) {
+         *     if (str.$contains("My")) {
          *         console.log("This string contains the substring 'My;");
          *     } else if (str.contains(/\w$/)) {
          *         console.log("This string matches the regex '\\w$'");
@@ -1269,10 +1279,10 @@ declare global {
          * @returns A string that has been transformed to the casing specified by `format`
          * @example
          *     const str = "my string";
-         *     const camelString = str.toCase("camel");
-         *     const kebabString = str.toCase("kebab");
-         *     const pascalString = str.toCase("pascal");
-         *     const dotString = str.toCase("dot");
+         *     const camelString = str.$toCase("camel");
+         *     const kebabString = str.$toCase("kebab");
+         *     const pascalString = str.$toCase("pascal");
+         *     const dotString = str.$toCase("dot");
          *
          *     console.log(camelString); // myString
          *     console.log(kebabString); // my-string
@@ -1287,72 +1297,75 @@ declare global {
     // oxlint-disable-next-line jsdoc-js/require-jsdoc
     interface FunctionConstructor {
         /**
-         * Returns a function that caches the result of `func` every time it is called with
-         * arguments that have not been cached before
+         * Returns a memoized version of the provided function, caching its results by arguments.
+         * Subsequent calls with the same arguments return the cached result without executing the function again.
          *
          * @opti
          * @since 1.0.0
-         * @param func The function whose result is to be cached
-         * @returns A function that caches all the results of every call it makes
+         * @param func The function whose results are to be cached
+         * @returns A function that returns cached results for previously used arguments
          * @example
          *     function formula(multiplier) {
          *         return (multiplier * (multiplier + 1)) / 2;
          *     }
          *
-         *     const formulaMemo = Function.memo(formula);
-         *     console.log(formulaMemo(2)); // Output: 3
-         *     console.log(formulaMemo(6)); // Output: 21
-         *     console.log(formulaMemo(2)); // Output: 3  (Faster because it was memorized before)
-         *     console.log(formulaMemo(6)); // Output: 21 (Faster because it was memorized before)
+         *     const formulaMemo = Function.$memo(formula);
+         *     console.log(formulaMemo(2));  // Output: 3
+         *     console.log(formulaMemo(6));  // Output: 21
+         *     console.log(formulaMemo(2));  // Output: 3 (Cached)
+         *     console.log(formulaMemo(6));  // Output: 21 (Cached)
          *     console.log(formulaMemo(14)); // Output: 105
          *
          */
         $memo<T extends Func>(func: T): T;
-
+        
         /**
-         * Returns a debounced version of the provided function
+         * Returns a debounced version of the provided function, delaying its execution until the specified
+         * interval has elapsed since the last call.
+         *
+         * All calls made during the debounce interval return a {@linkcode Future} that resolves with the
+         * result of the eventual function execution.
          *
          * @opti
          * @since 1.0.0
          * @param func The function to debounce
          * @param ms The debounce delay, in milliseconds
-         * @returns A function that returns a {@linkcode Future} resolving to the result of `func`,
-         *   or rejecting with a {@linkcode DebouncedError} if the call is superseded by another
-         *   call before the delay expires
+         * @returns A function that returns a {@linkcode Future} resolving to the result of the eventual execution
          * @example
          *     const saveInput = (text: string) => `Saved: ${text}`;
-         *     const debouncedSave = debounce(saveInput, 300);
+         *     const debouncedSave = Function.$debounce(saveInput, 300);
+         *
          *     const call1 = debouncedSave("apple");
-         *
-         *     await sleep(200);
-         *
-         *     // Because it happened 200ms after the first call, first function is suspended
          *     const call2 = debouncedSave("banana");
          *
-         *     call1.catch((err) => console.log(err.message)); // Output: "DebouncedError: Superseded"
-         *     call2.then((res) => console.log(res)); // Output: "Saved: banana" (after 300ms)
+         *     call1.then((res) => console.log(res)); // Output: "Saved: banana"
+         *     call2.then((res) => console.log(res)); // Output: "Saved: banana"
+         *
+         *     // Both calls resolve after the debounce delay with the result of the final execution.
          *
          */
         $debounce<T, A extends unknown[], R>(func: Func<T, A, R>, ms: number): Func<T, A, Future<R>>;
-
+        
         /**
-         * Returns a throttled version of the provided function
+         * Returns a throttled version of the provided function, limiting its execution to at most once
+         * per specified interval.
+         *
+         * Calls made while the throttle interval is active are suppressed.
          *
          * @opti
          * @since 1.0.0
-         * @param func The function to use to create the throttled function
-         * @param ms The minimum interval between calls, in milliseconds
-         * @returns A function that returns the result of `func` when a call is executed, or `null`
-         *   when the call is suppressed by the throttle interval
+         * @param func The function to throttle
+         * @param ms The minimum interval between executions, in milliseconds
+         * @returns A function that returns the result of the execution, or `null` when suppressed
          * @example
          *     const logClick = (id: number) => `Clicked ${id}`;
-         *     const throttledClick = throttle(logClick, 1000);
+         *     const throttledClick = Function.$throttle(logClick, 1000);
          *
-         *     console.log(throttledClick(1)); // "Clicked 1" (Executed immediately)
-         *     console.log(throttledClick(1)); // null        (Suppressed, 1000ms hasn't passed)
+         *     console.log(throttledClick(1)); // "Clicked 1"
+         *     console.log(throttledClick(2)); // null (Suppressed)
          *
          *     await sleep(1050);
-         *     console.log(throttledClick(1)); // "Clicked 1" (Executed after 1000ms delay)
+         *     console.log(throttledClick(3)); // "Clicked 3"
          *
          */
         $throttle<T, A extends unknown[], R>(func: Func<T, A, R>, ms: number): Func<T, A, R | null>;
@@ -1380,7 +1393,7 @@ declare global {
          *     }
          *
          *     const oldObj = new Example();
-         *     const newObj = Object.clone(oldObj);
+         *     const newObj = Object.$clone(oldObj);
          *
          *     newObj.exampleVal = 4;
          *     newObj.run(); // Running...
@@ -1399,7 +1412,7 @@ declare global {
          * @throws {CloneError} When the object specified is a symbol
          * @example
          *     const symbol = Symbol("Example");
-         *     const newSymbol = Object.clone(symbol); // Throws a CloneError
+         *     const newSymbol = Object.$clone(symbol); // Throws a CloneError
          *
          */
         $clone(object: symbol, deep?: boolean): never;
@@ -1416,7 +1429,7 @@ declare global {
          * @param iterator The function that runs on each iteration of the object. Gives the key:
          *   value pair for the current value in the object
          * @example
-         *     Object.forEach({ val1: 1, val2: "Yes" }, ([key, value]) => {
+         *     Object.$forEach({ val1: 1, val2: "Yes" }, ([key, value]) => {
          *         console.log(`Key: ${key}, Value: ${value}`);
          *     });
          *
@@ -1442,7 +1455,7 @@ declare global {
          *   January 1, 1970
          * @example
          *     const dayInMs = Date.now();
-         *     const dateInFuture = Date.at(2035, 6, 4);
+         *     const dateInFuture = Date.$at(2035, 6, 4);
          *     console.log(
          *         dayInMs + " compared to " + dateInFuture + ".",
          *         "Gap between the two: " + (dateInFuture - dayInMs)

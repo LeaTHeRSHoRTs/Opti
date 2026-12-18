@@ -1,6 +1,6 @@
 import "opti";
 
-describe("Struct[~Properties]", () => {
+describe("Struct[props]", () => {
     it("should expose all basic types", () => {
         expect(Struct.String).toBeDefined();
         expect(Struct.Number).toBeDefined();
@@ -59,7 +59,7 @@ describe("Struct.equals<T : Struct>(Struct, T): param is T", () => {
     });
 });
 
-describe("Struct.matches<T>(*value*, struct: Struct<T>): value is Struct.Unwrap<T>", () => {
+describe("Struct.matches<T>(*value*, Struct<T>): value is Struct.Unwrap<T>", () => {
     const str = "string";
     const num = 1;
     const bool = true;

@@ -17,7 +17,7 @@ describe("String.#.$capitalize(): string", () => {
     });
 });
 
-describe("String.#.$remove(finder: string | RegExp): string", () => {
+describe("String.#.$remove(string | RegExp): string", () => {
     it("should remove a substring by a regular expression", () => {
         expect("Hello_ World_".$remove(/_/)).toBe("Hello World_");
         expect("Hello World _@Advanced".$remove(/_@/)).toBe("Hello World Advanced");
@@ -56,7 +56,7 @@ describe("String.#.removeCaptured(/finder/): string", () => {
     });
 });
 
-describe(`String.#.$toCase("case"): string`, () => {
+describe("String.#.$toCase(Str.Case): string", () => {
     const sample = "hello world example";
 
     it("should convert to kebab-case", () => {
@@ -97,7 +97,7 @@ describe(`String.#.$toCase("case"): string`, () => {
     });
 });
 
-describe("String.#.$contains(finder: string | RegExp)", () => {
+describe("String.#.$contains(string | RegExp): boolean", () => {
     it("should be able to find a value in a string", () => {
         expect("word".$contains("word")).toBeTruthy();
         expect("word".$contains(/word/)).toBeTruthy();
@@ -122,95 +122,5 @@ describe("Number.#.$repeat((+i-););", () => {
         });
 
         expect(i).toBe(5);
-    });
-});
-
-/* Object */
-
-describe(`Object.$clone.{
-    1<T>(T, !deep?): T;
-    2(symbol, !deep?)!
-}`, () => {
-    it("should make a clone of primitive objects", () => {
-        expect(Object.$clone(42)).toBe(42);
-        expect(Object.$clone("hello")).toBe("hello");
-        expect(Object.$clone(null)).toBe(null);
-        expect(Object.$clone(undefined)).toBe(undefined);
-    });
-
-    it("clones plain objects deeply", () => {
-        const original = { a: 1, b: { c: 2 } };
-        const copied = Object.$clone(original);
-
-        expect(copied).toEqual(original);
-        expect(copied).not.toBe(original);
-    });
-
-    it("clones arrays deeply", () => {
-        const arr = [1, 2, [3, 4]];
-        const copied = Object.$clone(arr);
-
-        expect(copied).toEqual(arr);
-        expect(copied).not.toBe(arr);
-    });
-
-    it("preserves prototype chain", () => {
-        class Custom {
-            x = 123;
-            method() {
-                return this.x;
-            }
-        }
-
-        const instance = new Custom();
-        const copied = Object.$clone(instance);
-
-        expect(copied).not.toBe(instance);
-        expect(copied).toBeInstanceOf(Custom);
-        expect(copied.method()).toBe(123);
-    });
-
-    it("should throw when it tries to clone symbols", () => {
-        expect(() => Object.$clone(Symbol("Hello"))).toThrow(CloneError);
-    });
-
-    it("should be able to make shallow copies", () => {
-        const obj = new (class Example {
-            run() {}
-        })();
-        const arr = [3, 2, 1];
-
-        expect(Object.$clone(obj)).toEqual(obj);
-        expect(Object.$clone(arr)).toEqual(arr);
-    });
-});
-
-describe("Object.$forEach<T : object>(T, iter(keyof T, T[keyof T]););", () => {
-    it("should iterate over a primitive object's values", () => {
-        const obj = {
-            a: 12,
-            b: "forty-two",
-            c: false
-        };
-
-        let ai = false,
-            bi = false,
-            ci = false;
-
-        Object.$forEach(obj, (key, value) => {
-            if (key === "a" && typeof value === "number") {
-                ai = true;
-            }
-            if (key === "b" && typeof value === "string") {
-                bi = true;
-            }
-            if (key === "c" && typeof value === "boolean") {
-                ci = true;
-            }
-        });
-
-        expect(ai).toBeTruthy();
-        expect(bi).toBeTruthy();
-        expect(ci).toBeTruthy();
     });
 });

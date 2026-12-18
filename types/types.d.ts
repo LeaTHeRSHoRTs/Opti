@@ -356,6 +356,22 @@ namespace El {
           }[keyof HTMLElementTagNameMap | keyof HTMLElementDeprecatedTagNameMap];
 
     /**
+     * Extracts deprecated HTML tags from a HTMLElement type
+     * 
+     * @opti
+     * @since 1.0.0
+     */
+    type HTMLTagDeprecated<T extends HTMLElement> = Extract<HTMLTag<T>, keyof HTMLElementDeprecatedTagNameMap>;
+
+    /**
+     * Extracts non-deprecated HTML tags from a HTMLElement type
+     * 
+     * @opti
+     * @since 1.0.0
+     */
+    type HTMLTagFine<T extends HTMLElement> = Extract<HTMLTag<T>, keyof HTMLElementTagNameMap>;
+
+    /**
      * Extract tag name from element type for SGVElement
      *
      * @opti

@@ -9,7 +9,7 @@ afterAll(() => {
 
 /* Document */
 
-describe("Document.#.$ready((^Document, Event) => void);", () => {
+describe("Document.#.$ready((@Document, Event););", () => {
     it("should run on DOMContentLoaded", async () => {
         const promise = new Promise<void>((resolve) => {
             document.$ready(() => {
@@ -24,7 +24,7 @@ describe("Document.#.$ready((^Document, Event) => void);", () => {
     });
 });
 
-describe("Document.#.$leaving((^Document, Event) => void);", () => {
+describe("Document.#.$leaving((@Document, Event););", () => {
     it("should run when the user attempts to leave using beforeunload", () => {
         const callback = vi.fn<() => void>();
 
@@ -109,7 +109,7 @@ describe(`Document.#.$css.{
 
 /* Nodes */
 
-describe("Node.#.$parent(): ParentNode | null", () => {
+describe("Node.#.$parent(): ParentNode??", () => {
     it("should return the direct parent element", () => {
         const parent = document.createElement("div");
         const child = document.createElement("span");
@@ -120,7 +120,11 @@ describe("Node.#.$parent(): ParentNode | null", () => {
     });
 });
 
-describe("Node.$ancestor[(target), (levels)]", () => {
+describe(`Node.#.$ancestor{
+    1<T : Element = Element>("selector"): T??;
+    2<T : Node = Node>(+level-): T??;
+    3<T : El.HTMLTag>(T): El.HTMLEl<T>??
+}`, () => {
     it("should return the closest matching ancestor", () => {
         const ancestor = document.createElement("section");
         const parent = document.createElement("div");
@@ -205,7 +209,7 @@ describe("Node.$ancestor[(target), (levels)]", () => {
     });
 });
 
-describe("Node.$children()", () => {
+describe("Node.$children(): Arr<ChildNode>", () => {
     it("should return all element children", () => {
         const parent = document.createElement("div");
         const child1 = document.createElement("p");
@@ -223,7 +227,10 @@ describe("Node.$children()", () => {
     });
 });
 
-describe("Node.$siblings[('true'), (inclusive)]", () => {
+describe(`Node.$siblings{
+    1(inclusive: false?): Arr<ChildNode>;
+    2(inclusive: true): Arr.Present<ChildNode>;
+}`, () => {
     it("should return all siblings excluding self", () => {
         const parent = document.createElement("div");
         const child1 = document.createElement("span");
@@ -253,7 +260,13 @@ describe("Node.$siblings[('true'), (inclusive)]", () => {
     });
 });
 
-describe("Node.$(selector)", () => {
+describe(`Node.#.\${
+    1<K : El.HTMLTagFine>(K): El.HTMLEl<K> ??;
+    2<K : El.SVGTag>(K): El.SVGEl<K> ??;
+    3<K : El.MathMLTag>(K): El.MathMLEl<K> ??;
+    !4<K : El.HTMLTagDeprecated>(K): El.HTMLEl<K> ??;
+    5<E : Element = HTMLElement>(string): E ??;
+}`, () => {
     it("should return the first matching descendant", () => {
         const root = document.createElement("div");
         const match = document.createElement("b");
@@ -293,7 +306,13 @@ describe("Node.$(selector)", () => {
     });
 });
 
-describe("Node.$$(selector)", () => {
+describe(`Node.#.$\${
+    1<K : El.HTMLTagFine>(K): Arr<El.HTMLEl<K>>;
+    2<K : El.SVGTag>(K): Arr<El.SVGEl<K>>;
+    3<K : El.MathMLTag>(K): Arr<El.MathMLEl<K>>;
+    !4<K : El.HTMLTagDeprecated>(K): Arr<El.HTMLEl<K>>;
+    5<E : Element = HTMLElement>(string): Arr<E>;
+}`, () => {
     it("should return all matching descendants", () => {
         const root = document.createElement("div");
         const em1 = document.createElement("em");
@@ -345,7 +364,11 @@ describe("Node.$$(selector)", () => {
 
 /* Elements */
 
-describe("Element.$txt[(), (text), (function)]", () => {
+describe(`Element.#.$txt{
+    1(mod("text") => string);
+    2(..."text");
+    3(): string
+}`, () => {
     let element: Element;
 
     beforeEach(() => {
@@ -369,7 +392,10 @@ describe("Element.$txt[(), (text), (function)]", () => {
     });
 });
 
-describe("Element.$html[(), (html)]", () => {
+describe(`Element.#.$html{
+    1("html");
+    2(): string;
+}`, () => {
     let element: Element;
 
     beforeEach(() => {
@@ -387,7 +413,7 @@ describe("Element.$html[(), (html)]", () => {
     });
 });
 
-describe("Element.$addClass(...classes)", () => {
+describe(`Element.#.$addClass(..."classes");`, () => {
     let element: Element;
 
     beforeEach(() => {
@@ -400,7 +426,7 @@ describe("Element.$addClass(...classes)", () => {
     });
 });
 
-describe("Element.$removeClass(...classes)", () => {
+describe(`Element.#.$removeClass(..."classes");`, () => {
     let element: Element;
 
     beforeEach(() => {
@@ -414,7 +440,7 @@ describe("Element.$removeClass(...classes)", () => {
     });
 });
 
-describe("Element.$toggleClass(...classes)", () => {
+describe(`Element.#.$toggleClass(..."classes");`, () => {
     let element: Element;
 
     beforeEach(() => {
@@ -429,7 +455,7 @@ describe("Element.$toggleClass(...classes)", () => {
     });
 });
 
-describe("Element.$hasClass(class)", () => {
+describe(`Element.#.$hasClass("class"): boolean`, () => {
     let element: Element;
 
     beforeEach(() => {
@@ -446,7 +472,10 @@ describe("Element.$hasClass(class)", () => {
     });
 });
 
-describe("Element.$copy[(), (children), (object)]", () => {
+describe(`Element.#.$copy{
+    1<T : Element>(@T, !children?): T;
+    2<T : Element>(@T, ElementCopyOptions): T;
+}`, () => {
     const el = document.createElement("div");
     const child1 = document.createElement("p");
     const child2 = document.createElement("p");
@@ -581,7 +610,13 @@ describe("Element.$copy[(), (children), (object)]", () => {
 
 /* HTMLElements */
 
-describe("HTMLElement.$css[(), (key), (key, value), (object)]", () => {
+describe(`HTMLElement.#.$css{
+    1(CSS.PropertyName, value: string | number | null);
+    2(CSS.PropertyName): string | number | null;
+    3("key"): string | number | null;
+    4(CSS.Object);
+    5(): CSS.Object
+}`, () => {
     let element: HTMLElement;
 
     beforeAll(() => {
@@ -655,7 +690,7 @@ describe("HTMLElement.$css[(), (key), (key, value), (object)]", () => {
     });
 });
 
-describe("HTMLElement.$show()", () => {
+describe("HTMLElement.#.$show();", () => {
     let element: HTMLElement;
 
     beforeEach(() => {
@@ -663,13 +698,13 @@ describe("HTMLElement.$show()", () => {
     });
 
     it("should show the element", () => {
-        element.$hide();
+        element.style.visibility = 'hidden';
         element.$show();
         expect(element.style.visibility).toBe("visible");
     });
 });
 
-describe("HTMLElement.$hide()", () => {
+describe("HTMLElement.#.$hide();", () => {
     let element: HTMLElement;
 
     beforeEach(() => {
@@ -683,7 +718,7 @@ describe("HTMLElement.$hide()", () => {
     });
 });
 
-describe("HTMLElement.$toggle()", () => {
+describe("HTMLElement.#.$toggle();", () => {
     let element: HTMLElement;
 
     beforeEach(() => {
@@ -699,7 +734,7 @@ describe("HTMLElement.$toggle()", () => {
     });
 });
 
-describe("HTMLFormElement.$serialize()", () => {
+describe("HTMLFormElement.#.$serialize(): string", () => {
     let el: HTMLFormElement;
 
     beforeEach(() => {
@@ -793,7 +828,7 @@ describe("HTMLFormElement.$serialize()", () => {
     });
 });
 
-describe("HTMLInputElement.$val", () => {
+describe("HTMLInputElement.#.$val: InputValueAccessor", () => {
     const el: HTMLInputElement = document.createElement("input");
 
     it("should return an empty value for empty input elements", () => {
@@ -810,7 +845,7 @@ describe("HTMLInputElement.$val", () => {
     });
 });
 
-describe("HTMLElement.$isVisible", () => {
+describe("HTMLElement.#.$isVisible: boolean", () => {
     beforeAll(() => {
         const styles = document.createElement("style");
         styles.innerHTML = `
@@ -875,9 +910,8 @@ describe("HTMLElement.$isVisible", () => {
 
 /* NodeList and HTMLCollection */
 
-describe("NodeList.$addClass(class), NodeList.$removeClass(class), NodeList.$toggleClass(class)", () => {
+describe("group NodeList.#", () => {
     let nodeList: NodeListOf<Element>;
-
     beforeEach(() => {
         const div1 = document.createElement("div");
         const div2 = document.createElement("div");
@@ -888,30 +922,36 @@ describe("NodeList.$addClass(class), NodeList.$removeClass(class), NodeList.$tog
         nodeList = document.querySelectorAll("div");
     });
 
-    it("should add the class to each element", () => {
-        nodeList.$addClass("new-class");
-        expect(nodeList[0]?.classList.contains("new-class")).toBe(true);
-        expect(nodeList[1]?.classList.contains("new-class")).toBe(true);
+    describe(`.$addClass("class");`, () => {
+        it("should add the class to each element", () => {
+            nodeList.$addClass("new-class");
+            expect(nodeList[0]?.classList.contains("new-class")).toBe(true);
+            expect(nodeList[1]?.classList.contains("new-class")).toBe(true);
+        });
     });
 
-    it("should remove the class from each element", () => {
-        nodeList.$removeClass("item");
-        expect(nodeList[0]?.classList.contains("item")).toBe(false);
-        expect(nodeList[1]?.classList.contains("item")).toBe(false);
+    describe(`.$removeClass("class");`, () => {
+        it("should remove the class from each element", () => {
+            nodeList.$removeClass("item");
+            expect(nodeList[0]?.classList.contains("item")).toBe(false);
+            expect(nodeList[1]?.classList.contains("item")).toBe(false);
+        });
     });
 
-    it("should toggle the class of each element", () => {
-        nodeList.$toggleClass("item");
-        expect(nodeList[0]?.classList.contains("item")).toBe(false);
-        expect(nodeList[1]?.classList.contains("item")).toBe(false);
+    describe(`.$toggleClass("class");`, () => {
+        it("should toggle the class of each element", () => {
+            nodeList.$toggleClass("item");
+            expect(nodeList[0]?.classList.contains("item")).toBe(false);
+            expect(nodeList[1]?.classList.contains("item")).toBe(false);
 
-        nodeList.$toggleClass("item");
-        expect(nodeList[0]?.classList.contains("item")).toBe(true);
-        expect(nodeList[1]?.classList.contains("item")).toBe(true);
+            nodeList.$toggleClass("item");
+            expect(nodeList[0]?.classList.contains("item")).toBe(true);
+            expect(nodeList[1]?.classList.contains("item")).toBe(true);
+        });
     });
 });
 
-describe("HTMLCollection.$addClass(class), HTMLCollection.$removeClass(class), HTMLCollection.$toggleClass(class)", () => {
+describe("group HTMLCollection.#", () => {
     let htmlCollection: HTMLCollectionOf<HTMLDivElement>;
 
     beforeEach(() => {
@@ -924,17 +964,25 @@ describe("HTMLCollection.$addClass(class), HTMLCollection.$removeClass(class), H
         htmlCollection = document.getElementsByTagName("div");
     });
 
-    it("should add the class to each element", () => {
-        //@ts-ignore
-        htmlCollection.addClass("new-class");
-        expect(htmlCollection[0]?.classList.contains("new-class")).toBeTruthy();
-        expect(htmlCollection[1]?.classList.contains("new-class")).toBeTruthy();
+    describe(`.$addClass(class)`, () => {
+        it("should add the class to each element", () => {
+            //@ts-expect-error
+            htmlCollection.addClass("new-class");
+            expect(htmlCollection[0]?.classList.contains("new-class")).toBeTruthy();
+            expect(htmlCollection[1]?.classList.contains("new-class")).toBeTruthy();
+        });
     });
 
-    it("should add the class to each element", () => {
-        //@ts-ignore
-        htmlCollection.removeClass("item");
-        expect(htmlCollection[0]?.classList.contains("item")).toBeFalsy();
-        expect(htmlCollection[1]?.classList.contains("item")).toBeFalsy();
+    describe(`.$removeClass(class)`, () => {
+        it("should remove the class from each element", () => {
+            //@ts-expect-error
+            htmlCollection.removeClass("item");
+            expect(htmlCollection[0]?.classList.contains("item")).toBeFalsy();
+            expect(htmlCollection[1]?.classList.contains("item")).toBeFalsy();
+        });
+    });
+
+    describe(`.$toggleClass("class");`, () => {
+
     });
 });
