@@ -220,3 +220,44 @@ describe("Struct.union<const T : #[Struct, Struct, ...Struct]>(...T): Struct<T[n
 
     });
 });
+
+describe(`Struct.<T>.toString(): string`, () => {
+    it("should return a string representation of primitive types like TypeScript types", () => {
+        expect(Struct.String.toString()).toBe("string");
+        expect(Struct.Number.toString()).toBe("number");
+        expect(Struct.Boolean.toString()).toBe("boolean");
+        expect(Struct.Array.toString()).toBe("any[]");
+        expect(Struct.BigInt.toString()).toBe("bigint");
+        expect(Struct.Null.toString()).toBe("null");
+        expect(Struct.Undefined.toString()).toBe("undefined");
+    });
+
+    it("should represent array structures", () => {
+        expect(Struct.array(Struct.String).toString()).toBe("string[]");
+        expect(Struct.array(Struct.Number).toString()).toBe("number[]");
+    });
+
+    it("should represent union structures", () => {
+        expect(Struct.union(Struct.String, Struct.Number).toString()).toBe("(number | string)");
+        expect(Struct.union(Struct.Boolean, Struct.Null).toString()).toBe("(boolean | null)");
+    });
+
+    it("should represent object structures", () => {
+        const Person = Struct.object({
+            name: Struct.String,
+            age: Struct.Number
+        });
+
+        expect(Person.toString()).toBe(`{ "age": number, "name": string }`);
+    });
+
+    it("should represent nested structures", () => {
+        const Person = Struct.object({
+            name: Struct.String,
+            friends: Struct.array(Struct.String),
+            age: Struct.Number
+        });
+
+        expect(Person.toString()).toBe(`{ "name": string, "friends": string[], "age": number }`);
+    });
+});

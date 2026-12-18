@@ -35,12 +35,13 @@ export class Struct<T = _> {
             case "primitive":
                 return rep.type;
             case "union":
+                if (rep.elements.length === 1) return Struct.stringify(rep.elements[0]!);
                 return `(${rep.elements
                     .map((e) => Struct.stringify(e))
                     .sort()
                     .join(" | ")})`;
             case "array":
-                return Struct.stringify(rep.element);
+                return Struct.stringify(rep.element) + "[]";
             case "object":
                 return `{ ${[...rep.element.entries()]
                     .map(([key, value]) => `${JSON.stringify(key)}: ${Struct.stringify(value)}`)

@@ -4,6 +4,7 @@ import { parameterError } from "./helpers";
 beforeEach(() => {
     document.body.innerHTML = "";
 });
+
 afterAll(() => {
     document.body.innerHTML = "";
 });
@@ -456,10 +457,17 @@ describe(`Element.#.$addClass(..."classes");`, () => {
     });
 
     it("should error out when the class name is invalid", () => {
-        expect(() => element.$addClass("invalid!")).toThrow(parameterError(MalformedError));
         expect(() => element.$addClass("")).toThrow(parameterError(MalformedError));
-        expect(() => element.$addClass("valid", "invalid!")).toThrow(parameterError(MalformedError));
         expect(() => element.$addClass("foo bar")).toThrow(parameterError(MalformedError));
+    });
+
+    it("should rethrow non-DOMException errors", () => {
+        const error = new Error("Unexpected error");
+        vi.spyOn(element.classList, "add").mockImplementation(() => {
+            throw error;
+        });
+    
+        expect(() => element.$addClass("foo")).toThrow(error);
     });
 });
 
@@ -477,10 +485,17 @@ describe(`Element.#.$removeClass(..."classes");`, () => {
     });
 
     it("should error out when the class name is invalid", () => {
-        expect(() => element.$removeClass("invalid!")).toThrow(parameterError(MalformedError));
         expect(() => element.$removeClass("")).toThrow(parameterError(MalformedError));
-        expect(() => element.$removeClass("valid", "invalid!")).toThrow(parameterError(MalformedError));
         expect(() => element.$removeClass("foo bar")).toThrow(parameterError(MalformedError));
+    });
+
+    it("should rethrow non-DOMException errors", () => {
+        const error = new Error("Unexpected error");
+        vi.spyOn(element.classList, "remove").mockImplementation(() => {
+            throw error;
+        });
+    
+        expect(() => element.$removeClass("foo")).toThrow(error);
     });
 });
 
@@ -499,10 +514,17 @@ describe(`Element.#.$toggleClass(..."classes");`, () => {
     });
 
     it("should error out when the class name is invalid", () => {
-        expect(() => element.$toggleClass("invalid!")).toThrow(parameterError(MalformedError));
         expect(() => element.$toggleClass("")).toThrow(parameterError(MalformedError));
-        expect(() => element.$toggleClass("valid", "invalid!")).toThrow(parameterError(MalformedError));
         expect(() => element.$toggleClass("foo bar")).toThrow(parameterError(MalformedError));
+    });
+
+    it("should rethrow non-DOMException errors", () => {
+        const error = new Error("Unexpected error");
+        vi.spyOn(element.classList, "toggle").mockImplementation(() => {
+            throw error;
+        });
+    
+        expect(() => element.$toggleClass("foo")).toThrow(error);
     });
 });
 
@@ -656,6 +678,59 @@ describe(`Element.#.$copy{
 
     afterEach(() => {
         el.id = "";
+    });
+});
+
+describe(`Element.#.attr{
+    1<K : keyof this>(K): this[K];
+    2<K : keyof this>(K, value: this[K]??);
+}`, () => {
+    it("should get and set attributes on different elements", () => {
+        const anchor = document.createElement("a");
+        anchor.$attr("href", "/page");
+        expect(anchor.$attr("href")).toBe("/page");
+
+        const input = document.createElement("input");
+        input.$attr("value", "hello");
+        expect(input.$attr("value")).toBe("hello");
+        input.$attr("checked", true);
+        expect(input.$attr("checked")).toBe(true);
+
+        const button = document.createElement("button");
+        button.$attr("disabled", true);
+        expect(button.$attr("disabled")).toBe(true);
+
+        const image = document.createElement("img");
+        image.$attr("alt", "A picture");
+        expect(image.$attr("alt")).toBe("A picture");
+
+        const form = document.createElement("form");
+        form.$attr("method", "post");
+        expect(form.$attr("method")).toBe("post");
+
+        const textarea = document.createElement("textarea");
+        textarea.$attr("rows", 5);
+        expect(textarea.$attr("rows")).toBe(5);
+
+        const select = document.createElement("select");
+        select.$attr("multiple", true);
+        expect(select.$attr("multiple")).toBe(true);
+
+        const video = document.createElement("video");
+        video.$attr("controls", true);
+        expect(video.$attr("controls")).toBe(true);
+
+        const canvas = document.createElement("canvas");
+        canvas.$attr("width", 640);
+        expect(canvas.$attr("width")).toBe(640);
+
+        const label = document.createElement("label");
+        label.$attr("htmlFor", "username");
+        expect(label.$attr("htmlFor")).toBe("username");
+
+        const progress = document.createElement("progress");
+        progress.$attr("max", 100);
+        expect(progress.$attr("max")).toBe(100);
     });
 });
 

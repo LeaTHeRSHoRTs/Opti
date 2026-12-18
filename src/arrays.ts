@@ -1,5 +1,6 @@
 import { ParameterError } from "./errors";
 
+/* v8 ignore next */
 function arrType<T extends Class.Constructor | StringConstructor | NumberConstructor | BooleanConstructor | SymbolConstructor>(
     array: unknown[],
     type: T

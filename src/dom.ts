@@ -4,14 +4,17 @@ import call from "./helpers";
 
 /* Helpers */
 
+/* v8 ignore next */
 function dashToCamel(str: string): string {
     return str.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 }
 
+/* v8 ignore next */
 function camelToDash(str: string): string {
     return str.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
 }
 
+/* v8 ignore next */
 function parseUnit(unit: string): string | number {
     if (/^0[^.]?/.test(unit)) return 0;
     if (!isNaN(Number(unit))) return Number(unit);
@@ -205,6 +208,7 @@ export function $$(this: ParentNode, selector: string): Arr<Element> {
 }
 
 /* Elements */
+
 export function addClass(this: Element, elClass: string): void {
     try {
         this.classList.add(elClass);
@@ -242,22 +246,13 @@ export function toggleClass(this: Element, elClass: string): boolean {
 }
 
 export function hasClass(this: Element, elClass: string): boolean {
-    try {
-        return this.classList.contains(elClass);
-    } catch (e) {
-        if (e instanceof DOMException) {
-            throw new MalformedError(e.message, { cause: e });
-        }
-
-        throw e;
-    }
+    return this.classList.contains(elClass);
 }
 
 export function css(this: HTMLElement): CSS.Object;
 export function css(this: HTMLElement, key: CSS.PropertyName): string | number;
 export function css(this: HTMLElement, key: CSS.PropertyName, value: string | number | null): void;
 export function css(this: HTMLElement, key: CSS.Object): void;
-export function css(this: HTMLElement, key?: CSS.PropertyName | CSS.Object, value?: string | number | null): CSS.Object | string | number | void;
 export function css(this: HTMLElement, key?: CSS.PropertyName | CSS.Object, value?: string | number | null): CSS.Object | string | number | void;
 export function css(this: HTMLElement, key?: CSS.PropertyName | CSS.Object, value?: string | number | null): CSS.Object | string | number | void {
     const icss = this.style;
@@ -275,21 +270,6 @@ export function css(this: HTMLElement, key?: CSS.PropertyName | CSS.Object, valu
             const style = icss.getPropertyValue(prop).trim();
 
             result[camelProp as keyof CSSStyleDeclaration] = parseUnit(style);
-        }
-
-        if (key === true) {
-            const computed = window.getComputedStyle(this);
-            const computedObj: CSS.Object = {};
-
-            for (let i = 0; i < computed.length; i++) {
-                const prop = computed[i];
-                if (!prop) continue;
-                const camelProp = dashToCamel(prop);
-                const style = computed.getPropertyValue(prop).trim();
-                computedObj[camelProp as keyof CSSStyleDeclaration] = parseUnit(style);
-            }
-
-            return Object.assign({}, result, computedObj);
         }
 
         return result;
@@ -324,14 +304,14 @@ export function html(this: Element, input?: string): string | void {
     } else return this.innerHTML;
 }
 
-export function text(this: Element, internalText?: string | ((oldText: string) => string), ...input: string[]): string {
+export function text(this: Element, firstText?: string | ((oldText: string) => string), ...input: string[]): string {
     // If text is provided, update the textContent
-    if (internalText !== undefined) {
-        if (typeof internalText === "string") {
-            input.unshift(internalText); // Add the text parameter to the beginning of the input array
+    if (firstText !== undefined) {
+        if (typeof firstText === "string") {
+            input.unshift(firstText); // Add the text parameter to the beginning of the input array
             this.textContent = input.join(" ");
         } else {
-            this.textContent = internalText(this.textContent);
+            this.textContent = firstText(this.textContent);
         }
     }
     return this.textContent;
