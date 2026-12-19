@@ -33,7 +33,8 @@ function makeProject({
                 enabled: true,
                 provider: playwright(),
                 instances: [{ browser: "chromium" }],
-                headless: true
+                headless: true,
+                screenshotFailures: false
             } : { enabled: false },
             setupFiles: browser ? ["./internal/vitest.setup.ts"] : []
         }

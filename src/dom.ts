@@ -1,5 +1,5 @@
 import { asArr } from "./arrays";
-import { CopyError, MalformedError } from "./errors";
+import { CopyError, MalformedError, RuntimeError } from "./errors";
 import call from "./helpers";
 
 /* Helpers */
@@ -66,33 +66,35 @@ export function documentCss(
     element: string,
     object?: Partial<Record<keyof CSSStyleDeclaration, string | number>>
 ): Partial<Record<keyof CSSStyleDeclaration, string>> | void {
+    // Refine the selector
     const selector = element.trim();
     if (!selector) {
         throw new SyntaxError("Selector cannot be empty.");
     }
 
-    let styleTag: HTMLStyleElement | null = document.querySelector<HTMLStyleElement>("style[js-styles]");
+    // Fetch the opti-styles element in the document for opti
+    let styleTag: HTMLStyleElement | null = document.querySelector<HTMLStyleElement>("style[opti-styles]");
 
     if (!styleTag) {
-        styleTag = document.createElement<"style">("style");
-        styleTag.setAttribute("js-styles", "");
+        styleTag = document.createElement("style");
+        styleTag.setAttribute("opti-styles", "");
         document.head.appendChild(styleTag);
     }
 
-    const sheet = styleTag.sheet as CSSStyleSheet;
+    const sheet = styleTag.sheet;
+
+    if (!sheet) throw new RuntimeError("Could not initialize stylesheet for the $css method.");
+
     let ruleIndex = -1;
     const existingStyles: StringRecord<string> = {};
 
-    for (let i = 0; i < sheet.cssRules.length; i++) {
-        const rule = sheet.cssRules[i];
+    // Go through all the css rules
+    for (const [i, rule] of Array.from(sheet.cssRules).entries()) {
         if (rule instanceof CSSStyleRule && rule.selectorText === selector) {
             ruleIndex = i;
-            const declarations = rule.style;
-            for (let j = 0; j < declarations.length; j++) {
-                const name = declarations[j];
+            for (const name of rule.style) {
                 if (!name) continue;
-
-                existingStyles[name] = declarations.getPropertyValue(name).trim();
+                existingStyles[name] = rule.style.getPropertyValue(name).trim();
             }
             break;
         }
@@ -105,7 +107,7 @@ export function documentCss(
     // Convert camelCase to kebab-case
     const newStyles: StringRecord<string> = {};
     for (const [prop, value] of Object.entries(object)) {
-        if (value !== null && value !== undefined) {
+        if (value !== undefined) {
             const kebab = prop.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
             newStyles[kebab] = value.toString();
         }
