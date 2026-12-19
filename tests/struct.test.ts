@@ -116,6 +116,12 @@ describe("Struct.matches<T>(*value*, Struct<T>): value is Struct.Unwrap<T>", () 
         expect(Struct.matches(boolArr, Struct.Array)).toBe(true);
     });
 
+    it("should match functions", () => {
+        expect(Struct.matches(() => {}, Struct.Function)).toBe(true);
+        expect(Struct.matches((value: string) => value + '.', Struct.Function)).toBe(true);
+        expect(Struct.matches(function(val: unknown) { throw val; }, Struct.Function)).toBe(true);
+    });
+
     it("should reject arrays as objects", () => {
         expect(Struct.matches(strArr, Struct.Object)).toBe(false);
     });
@@ -409,6 +415,20 @@ describe("Struct.object<T extends Record<Key, Struct>>(obj: T): Struct.Object<T>
         expect(Struct.matches({}, Empty)).toBe(true);
         expect(Struct.matches({ name: "John" }, Empty)).toBe(true);
         expect(Struct.matches([], Empty)).toBe(false);
+    });
+
+    it("should ignore properties that are undefined at runtime", () => {
+        const obj = {
+            name: Struct.String,
+            age: undefined
+        };
+    
+        //@ts-expect-error
+        const struct = Struct.object(obj);
+    
+        expect(Struct.matches({ name: "Alice" }, struct)).toBe(true);
+        expect(Struct.matches({ name: "Alice", age: 25 }, struct)).toBe(true);
+        expect(Struct.matches({ name: 123 }, struct)).toBe(false);
     });
 });
 

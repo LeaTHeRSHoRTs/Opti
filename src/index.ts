@@ -18,40 +18,38 @@ export function throwPlaceholder(): never {
 }
 
 strong(globalThis, "Opti", {
-    version() {
-        return {
-            major: 1,
-            minor: 0,
-            patch: 0,
-            toString(includePatch = true) {
-                return `${this.major}.${this.minor}${includePatch ? "." + this.patch : ""}`;
-            }
-        };
+    value: {
+        version() {
+            return {
+                major: 1,
+                minor: 0,
+                patch: 0,
+                toString(includePatch = true) {
+                    return `${this.major}.${this.minor}${includePatch ? "." + this.patch : ""}`;
+                }
+            };
+        }
     }
 });
 
-// Others may depend on these
-//@ts-expect-error Not assignable because of #private properties
-weak(globalThis, "Struct", Struct.Struct);
-weak(globalThis, "Registries", Registry.Registries);
-weak(globalThis, "Future", Promise);
+strong(globalThis, {
+    //@ts-expect-error Not assignable because of #private properties
+    Struct: Struct.Struct,
+    Registries: Registry.Registries,
+    Future: Promise,
 
-// Errors
-weak(globalThis, "RuntimeError", Errors.RuntimeError);
-weak(globalThis, "CloneError", Errors.CloneError);
-weak(globalThis, "NotImplementedError", Errors.NotImplementedError);
-weak(globalThis, "ZeroError", Errors.ZeroError);
-weak(globalThis, "MalformedError", Errors.MalformedError);
-weak(globalThis, "ParameterError", Errors.ParameterError);
-weak(globalThis, "CopyError", Errors.CopyError);
-weak(globalThis, "ConstraintError", Errors.ConstraintError);
-weak(globalThis, "FloatingPointError", Errors.FloatingPointError);
+    // Errors
+    RuntimeError: Errors.RuntimeError,
+    CloneError: Errors.CloneError,
+    NotImplementedError: Errors.NotImplementedError,
+    ZeroError: Errors.ZeroError,
+    MalformedError: Errors.MalformedError,
+    ParameterError: Errors.ParameterError,
+    CopyError: Errors.CopyError,
+    ConstraintError: Errors.ConstraintError,
+    FloatingPointError: Errors.FloatingPointError,
 
-// eslint-disable-next-line prefer-arrow-callback
-weak(
-    globalThis,
-    "$placeholder",
-    new Proxy(() => {}, {
+    $placeholder: new Proxy(() => {}, {
         get: throwPlaceholder,
         set: throwPlaceholder,
         has: throwPlaceholder,
@@ -59,81 +57,108 @@ weak(
         getPrototypeOf: throwPlaceholder,
         apply: throwPlaceholder,
         construct: throwPlaceholder
-    })
-);
+    }),
+    $f<T, P extends unknown[], R>(iife: Func<T, P, R>, thisArg?: T, ...args: P): R {
+        return iife.apply(thisArg as T, args);
+    },
+    Enum: Globals.Enum,
+    Tuple: Globals.Tuple
+});
 
-// f(...)
-weak(globalThis, "$f", <T, P extends unknown[], R>(iife: Func<T, P, R>, args?: P, thisArg?: T): R => iife.apply(thisArg as T, (args || []) as P));
-weak(globalThis, "Enum", Globals.Enum);
-weak(globalThis, "Tuple", Globals.Tuple);
+// Add HTMLDocument if it doesn't work
+strong(Document.prototype, {
+    $ready: Dom.ready,
+    $leaving: Dom.leaving,
+    $css: Dom.documentCss
+});
 
-[HTMLDocument, Document].forEach((el) => weak(el.prototype, "$ready", Dom.ready));
-[HTMLDocument, Document].forEach((el) => weak(el.prototype, "$leaving", Dom.leaving));
-[HTMLDocument, Document].forEach((el) => weak(el.prototype, "$css", Dom.documentCss));
+strong(Node.prototype, {
+    $: Dom.$,
+    $$: Dom.$$,
+    $parent: Dom.getParent,
+    $ancestor: Dom.getAncestor,
+    $siblings: Dom.getSiblings,
+    $children: Dom.getChildren,
+});
 
-weak(Node.prototype, "$", Dom.$);
-weak(Node.prototype, "$$", Dom.$$);
-weak(Node.prototype, "$parent", Dom.getParent);
-weak(Node.prototype, "$ancestor", Dom.getAncestor);
-weak(Node.prototype, "$siblings", Dom.getSiblings);
-weak(Node.prototype, "$children", Dom.getChildren);
+strong(Element.prototype, {
+    $copy: Dom.copy,
+    $txt: Dom.text,
+    $html: Dom.html,
+    $addClass: Dom.addClass,
+    $removeClass: Dom.removeClass,
+    $toggleClass: Dom.toggleClass,
+    $hasClass: Dom.hasClass,
+    $attr: Dom.attr,
+});
+strong(HTMLElement.prototype, {
+    $css: Dom.css,
+    $show: Dom.show,
+    $hide: Dom.hide,
+    $toggle: Dom.toggle,
+});
 
-weak(Element.prototype, "$copy", Dom.copy);
-weak(Element.prototype, "$txt", Dom.text);
-weak(Element.prototype, "$html", Dom.html);
-weak(Element.prototype, "$addClass", Dom.addClass);
-weak(Element.prototype, "$removeClass", Dom.removeClass);
-weak(Element.prototype, "$toggleClass", Dom.toggleClass);
-weak(Element.prototype, "$hasClass", Dom.hasClass);
-weak(Element.prototype, "$attr", Dom.attr);
+strong(HTMLElement.prototype, "$isVisible", { get: Dom.isVisible });
+strong(HTMLInputElement.prototype, "$val", { get: Dom.val });
+strong(HTMLFormElement.prototype, {
+    $serialize: Dom.serialize,
+});
 
-weak(HTMLElement.prototype, "$css", Dom.css);
-weak(HTMLElement.prototype, "$show", Dom.show);
-weak(HTMLElement.prototype, "$hide", Dom.hide);
-weak(HTMLElement.prototype, "$toggle", Dom.toggle);
-weak(HTMLElement.prototype, { key: "$isVisible", get: Dom.isVisible });
+strong(NodeList.prototype, {
+    $addClass: Dom.addClassList,
+    $removeClass: Dom.removeClassList,
+    $toggleClass: Dom.toggleClassList,
+});
 
-weak(HTMLInputElement.prototype, { key: "$val", get: Dom.val });
-weak(HTMLFormElement.prototype, "$serialize", Dom.serialize);
+strong(HTMLCollection.prototype, {
+    $addClass: Dom.addClassList,
+    $removeClass: Dom.removeClassList,
+    $toggleClass: Dom.toggleClassList,
+});
 
-weak(NodeList.prototype, "$addClass", Dom.addClassList);
-weak(NodeList.prototype, "$removeClass", Dom.removeClassList);
-weak(NodeList.prototype, "$toggleClass", Dom.toggleClassList);
+strong(String.prototype, {
+    $remove: Primitives.remove,
+    $removeCaptured: Primitives.removeCaptured,
+    $contains: Primitives.contains,
+    $capitalize: Primitives.capitalize,
+    $toCase: Primitives.toCase,
+});
 
-weak(HTMLCollection.prototype, "$addClass", Dom.addClassList);
-weak(HTMLCollection.prototype, "$removeClass", Dom.removeClassList);
-weak(HTMLCollection.prototype, "$toggleClass", Dom.toggleClassList);
+strong(Number.prototype, {
+    $repeat: Primitives.repeat,
+});
 
-weak(String.prototype, "$remove", Primitives.remove);
-weak(String.prototype, "$removeCaptured", Primitives.removeCaptured);
-weak(String.prototype, "$contains", Primitives.contains);
-weak(String.prototype, "$capitalize", Primitives.capitalize);
-weak(String.prototype, "$toCase", Primitives.toCase);
+strong(Function, {
+    $debounce: Objects.debounce,
+    $throttle: Objects.throttle,
+    $memo: Objects.memo
+});
+strong(Array.prototype, {
+    $unique: Arrays.unique,
+    $chunk: Arrays.chunk,
+    $pluck: Arrays.pluck,
+    $pluckLast: Arrays.pluckLast,
+    $relocate: Arrays.relocate,
+    $relocateTo: Arrays.relocateTo,
+    $replace: Arrays.replace,
+    $sorted: Arrays.sorted,
+    $insert: Arrays.insert,
+    $asArr: Arrays.asArr
+});
 
-weak(Number.prototype, "$repeat", Primitives.repeat);
+strong(Math, {
+    $randomRange: Objects.randomRange,
+    $randomIntRange: Objects.randomIntRange
+});
 
-weak(Function, "$debounce", Objects.debounce);
-weak(Function, "$throttle", Objects.throttle);
-weak(Function, "$memo", Objects.memo);
+strong(Object, {
+    $clone: Objects.clone,
+    $forEach: Objects.forEach
+});
 
-weak(Array.prototype, "$unique", Arrays.unique);
-weak(Array.prototype, "$chunk", Arrays.chunk);
-weak(Array.prototype, "$pluck", Arrays.pluck);
-weak(Array.prototype, "$pluckLast", Arrays.pluckLast);
-weak(Array.prototype, "$relocate", Arrays.relocate);
-weak(Array.prototype, "$relocateTo", Arrays.relocateTo);
-weak(Array.prototype, "$replace", Arrays.replace);
-weak(Array.prototype, "$sorted", Arrays.sorted);
-weak(Array.prototype, "$insert", Arrays.insert);
-weak(Array.prototype, "$asArr", Arrays.asArr);
-
-weak(Math, "$randomRange", Objects.randomRange);
-weak(Math, "$randomIntRange", Objects.randomIntRange);
-
-weak(Object, "$clone", Objects.clone);
-weak(Object, "$forEach", Objects.forEach);
-
-weak(Date, "$at", Objects.atDate);
+strong(Date, {
+    $at: Objects.atDate
+});
 
 // oxlint-disable-next-line typescript/no-useless-empty-export
 export {};

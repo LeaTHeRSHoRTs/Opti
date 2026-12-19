@@ -23,17 +23,17 @@ declare global {
      * @opti
      * @since 1.0.0
      * @param iife The function to run immediately
-     * @param args The arguments to pass to the `iife` function
      * @param thisArg The value used for the `this` context of the function
+     * @param args The arguments to pass to the `iife` function
      * @returns The value returned from the `iife` function
      * @example
-     *     fe(() => console.log("I run when the file loads!"));
+     *     $f(() => console.log("I run when the file loads!"));
      *
-     *     const res = fe(() => "I go into the res variable!");
-     *     const otherRes = fe((r) => r.insert(1, " don't"), res); // I don't go into the res variable!
+     *     const res = $f(() => "I go into the res variable!");
+     *     const otherRes = $f((r) => r.insert(1, " don't"), null, res); // I don't go into the res variable!
      *
      */
-    function $f<T, R, P extends unknown[]>(iife: Func<T, P, R>, args?: P, thisArg?: T): R;
+    function $f<T, R, P extends unknown[]>(iife: Func<T, P, R>, thisArg?: T, ...args: P): R;
 
     /**
      * Creates a new type-safe enum full of `string: symbol` pairs. Values in an Enum must follow

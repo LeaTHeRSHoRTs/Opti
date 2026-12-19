@@ -7,7 +7,7 @@ describe("$f<T, A : _[], R>(Func<T, A, R>, T, ...A): R", () => {
         $f(() => {
             called = true;
         });
-        (() => {})();
+        (() => { })();
 
         expect(called).toBeTruthy();
     });
@@ -32,6 +32,8 @@ describe("Opti", () => {
         expect(version.minor).toBe(0);
         expect(version.patch).toBe(0);
         expect(version.toString()).toBe("1.0.0");
+        expect(version.toString(true)).toBe("1.0.0");
+        expect(version.toString(false)).toBe("1.0");
     });
 });
 
@@ -124,8 +126,60 @@ describe("Tuple<const T : #_[]>(...T): T", () => {
     });
 });
 
-describe("Future", () => {
+describe("Future<T, E : Error>", () => {
     it("should just be a promise in disguise", () => {
-        expect(new Future(() => {})).toBeInstanceOf(Promise);
+        expect(new Future(() => { })).toBeInstanceOf(Promise);
+    });
+});
+
+describe("$placeholder: any", () => {
+    it("should fit into any position where values can be used", () => {
+        // Variable assignments
+        const str: string = $placeholder;
+        const num: number = $placeholder;
+        const bool: boolean = $placeholder;
+        const obj: object = $placeholder;
+        const arr: string[] = $placeholder;
+
+        // Function arguments
+        function acceptsString(value: string): void { }
+        function acceptsNumber(value: number): void { }
+
+        acceptsString($placeholder);
+        acceptsNumber($placeholder);
+
+        // Return values
+        function returnsString(): string {
+            return $placeholder;
+        }
+
+        // Generic arguments
+        const generic: Promise<string> = Promise.resolve($placeholder);
+
+        // Object properties
+        const properties: { name: string, age: number } = {
+            name: $placeholder,
+            age: $placeholder
+        };
+
+        // Array elements
+        const values: string[] = [$placeholder, $placeholder];
+
+        expectTypeOf(str).toBeString();
+        expectTypeOf(num).toBeNumber();
+        expectTypeOf(bool).toBeBoolean();
+    });
+
+    it("should throw a NotImplementedError when accessed", () => {
+        expect(() => $placeholder()).toThrow(NotImplementedError);
+        expect(() => $placeholder.foo).toThrow(NotImplementedError);
+        expect(() => $placeholder.foo()).toThrow(NotImplementedError);
+        expect(() => $placeholder[0]).toThrow(NotImplementedError);
+        expect(() => {
+            $placeholder.foo = "value";
+        }).toThrow(NotImplementedError);
+        expect(() => "foo" in $placeholder).toThrow(NotImplementedError);
+        expect(() => Object.keys($placeholder)).toThrow(NotImplementedError);
+        expect(() => Object.getPrototypeOf($placeholder)).toThrow(NotImplementedError);
     });
 });

@@ -154,6 +154,7 @@ export const testRules: DummyRuleMap = {
 
     "typescript/no-explicit-any": "off",
     "typescript/no-array-delete": "off",
+    "eslint/prefer-arrow-callback": "off",
 
     "vitest/expect-expect": "error",
     "vitest/max-nested-describe": ["error", { max: 2 }],
