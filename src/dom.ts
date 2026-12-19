@@ -58,19 +58,17 @@ export function leaving(callback: (this: Document, ev: Event) => unknown): void 
     );
 }
 
-export function documentCss(element: keyof HTMLElementTagNameMap): Partial<Record<keyof CSSStyleDeclaration, string>>;
-export function documentCss(element: keyof HTMLElementTagNameMap, object: Partial<Record<keyof CSSStyleDeclaration, string | number>>): void;
+export function documentCss(element: keyof HTMLElementTagNameMap): CSS.Object;
+export function documentCss(element: keyof HTMLElementTagNameMap, object: NullableObject<CSS.Object>): void;
 export function documentCss(element: string): Partial<Record<keyof CSSStyleDeclaration, string>>;
-export function documentCss(element: string, object: Partial<Record<keyof CSSStyleDeclaration, string | number>>): void;
+export function documentCss(element: string, object: NullableObject<CSS.Object>): void;
 export function documentCss(
     element: string,
-    object?: Partial<Record<keyof CSSStyleDeclaration, string | number>>
-): Partial<Record<keyof CSSStyleDeclaration, string>> | void {
-    // Refine the selector
+    object?: NullableObject<CSS.Object>
+): CSS.Object | void {
+    // Refine and validate the selector
     const selector = element.trim();
-    if (!selector) {
-        throw new SyntaxError("Selector cannot be empty.");
-    }
+    if (!selector) throw new SyntaxError("Selector cannot be empty.");
 
     // Fetch the opti-styles element in the document for opti
     let styleTag: HTMLStyleElement | null = document.querySelector<HTMLStyleElement>("style[opti-styles]");
@@ -91,9 +89,11 @@ export function documentCss(
     // Go through all the css rules
     for (const [i, rule] of Array.from(sheet.cssRules).entries()) {
         if (rule instanceof CSSStyleRule && rule.selectorText === selector) {
+            // The correct selector has been hit
             ruleIndex = i;
+
+            // Set all styles in this rule
             for (const name of rule.style) {
-                if (!name) continue;
                 existingStyles[name] = rule.style.getPropertyValue(name).trim();
             }
             break;
@@ -105,16 +105,16 @@ export function documentCss(
     }
 
     // Convert camelCase to kebab-case
-    const newStyles: StringRecord<string> = {};
+    const newStyles: StringRecord<string | null> = {};
     for (const [prop, value] of Object.entries(object)) {
         if (value !== undefined) {
             const kebab = prop.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
-            newStyles[kebab] = value.toString();
+            newStyles[kebab] = value === null ? null : value.toString();
         }
     }
 
-    const mergedStyles = { ...existingStyles, ...newStyles };
-    const styleString = Object.entries(mergedStyles)
+    const styleString = Object.entries({ ...existingStyles, ...newStyles })
+        .filter(([, value]) => value !== null)
         .map(([prop, value]) => `${prop}: ${value};`)
         .join(" ");
 
@@ -122,11 +122,7 @@ export function documentCss(
         sheet.deleteRule(ruleIndex);
     }
 
-    try {
-        sheet.insertRule(`${selector} { ${styleString} }`, sheet.cssRules.length);
-    } catch (err) {
-        console.error("Failed to insert CSS rule:", err, { selector, styleString });
-    }
+    sheet.insertRule(`${selector} { ${styleString} }`, sheet.cssRules.length);
 }
 
 /* Nodes */
@@ -151,9 +147,7 @@ export function getAncestor(this: Node, arg: string | number): Node | null {
     const selector = arg;
     let el = this instanceof Element ? this : this.parentElement;
     while (el) {
-        if (el.matches(selector)) {
-            return el;
-        }
+        if (el.matches(selector)) return el;
         el = el.parentElement;
     }
     return null;

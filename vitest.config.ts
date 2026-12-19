@@ -47,7 +47,7 @@ export default defineConfig({
         coverage: {
             provider: "v8",
             reporter: ["text", "lcov", "html"],
-            include: ["src/**/*.ts"],
+            include: ["src/**/*.ts", "dist/*.js"],
             exclude: ["src/helpers.ts"],
             reportsDirectory: "./coverage"
         },
@@ -71,6 +71,7 @@ export default defineConfig({
             }),
             makeProject({
                 name: "compiled",
+                target: 'dist',
                 include: ["tests/**/*.test.ts"],
                 exclude: ["tests/**/*.node.test.ts", "tests/**/*.types.test.ts"],
                 browser: true

@@ -268,7 +268,7 @@ declare global {
          *     });
          *
          */
-        $css(selector: keyof HTMLElementTagNameMap, styles: CSS.Object): void;
+        $css(selector: keyof HTMLElementTagNameMap, styles: NullableObject<CSS.Object>): void;
 
         /**
          * Assigns a css object to a specified css selector for all elements matching it
@@ -300,7 +300,7 @@ declare global {
          *     });
          *
          */
-        $css(selector: string, styles: CSS.Object): void;
+        $css(selector: string, styles: NullableObject<CSS.Object>): void;
 
         /**
          * Calls the callback when the document is ready and all of the content is loaded

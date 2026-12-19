@@ -40,7 +40,6 @@ const baseRules: DummyRuleMap = {
     "eslint/no-extend-native": "off",
     "eslint/no-underscore-dangle": "off",
 
-    "stylistic/indent": ["error", 4],
     "stylistic/semi": ["error", "always"],
     "stylistic/member-delimiter-style": [
         "error",

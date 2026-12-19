@@ -83,6 +83,14 @@ type Defined<T> = Exclude<T, undefined>;
 type Sized = { size: number } | { length: number };
 
 /**
+ * Makes all values in the object `T` nullable
+ * 
+ * @opti
+ * @since 1.0.0
+ */
+type NullableObject<T extends object> = { [K in keyof T]: T[K] | null };
+
+/**
  * Unboxes Object types to primitives
  *
  * @opti

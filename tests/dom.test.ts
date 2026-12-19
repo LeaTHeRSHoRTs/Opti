@@ -2,6 +2,7 @@ import "opti";
 import { parameterError } from "./helpers";
 
 beforeEach(() => {
+    document.head.innerHTML = "";
     document.body.innerHTML = "";
 });
 
@@ -66,6 +67,10 @@ describe(`Document.#.$css.{
     ("selector"): CSS.Object;
     ("selector", CSS.Object);
 }`, () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
     it("should set the css for an element", () => {
         const div = document.createElement("div");
         div.className = "target";
@@ -75,7 +80,7 @@ describe(`Document.#.$css.{
             color: "red"
         });
 
-        const sheet = document.querySelector<HTMLStyleElement>("style[js-styles]")?.sheet;
+        const sheet = document.querySelector<HTMLStyleElement>("style[opti-styles]")?.sheet;
 
         expect(sheet).toBeDefined();
 
@@ -91,6 +96,7 @@ describe(`Document.#.$css.{
         document.body.appendChild(div);
 
         const styleSheet = document.createElement("style");
+        styleSheet.setAttribute("opti-styles", "");
         document.head.appendChild(styleSheet);
 
         expect(styleSheet.sheet).toBeDefined();
@@ -106,6 +112,67 @@ describe(`Document.#.$css.{
         expect(() => {
             document.$css("");
         }).toThrow(SyntaxError);
+    });
+
+    it("should fail if the existing stylesheet is unavailable", () => {
+        const styles = document.createElement("style");
+        styles.setAttribute("opti-styles", "");
+        document.head.append(styles);
+    
+        vi.spyOn(styles, "sheet", "get").mockReturnValue(null);
+
+        expect(document.querySelectorAll("style[opti-styles]").length).toBe(1);
+        expect(styles.sheet).toBeNull();
+    
+        expect(() => {
+            document.$css("div", { color: "red" });
+        }).toThrow(RuntimeError);
+    });
+
+    it("should handle camelCase properties correctly", () => {
+        document.$css("div", {
+            backgroundColor: "red",
+            borderTopWidth: "2px",
+            marginLeft: "10px",
+        });
+    
+        const rule = document.styleSheets[0]?.cssRules[0];
+    
+        expect(rule).toBeInstanceOf(CSSStyleRule);
+    
+        expect((rule as CSSStyleRule).style.getPropertyValue("background-color")).toBe("red");
+        expect((rule as CSSStyleRule).style.getPropertyValue("border-top-width")).toBe("2px");
+        expect((rule as CSSStyleRule).style.getPropertyValue("margin-left")).toBe("10px");
+    });
+
+    it("should merge existing CSS rules", () => {
+        document.$css("div", { color: "red" });
+        document.$css("div", { backgroundColor: "blue" });
+    
+        const sheet = document.querySelector<HTMLStyleElement>("style[opti-styles]")?.sheet;
+    
+        expect(sheet?.cssRules.length).toBe(1);
+        expect(sheet?.cssRules[0]?.cssText).toContain("color: red");
+        expect(sheet?.cssRules[0]?.cssText).toContain("background-color: blue");
+    });
+
+    it("should remove CSS properties when given null", () => {
+        document.$css("div", {
+            color: "red",
+            backgroundColor: "blue",
+        });
+    
+        document.$css("div", {
+            color: null,
+        });
+    
+        const sheet = document.querySelector<HTMLStyleElement>("style[opti-styles]")?.sheet;
+        const rule = sheet?.cssRules[0];
+    
+        expect(rule).toBeInstanceOf(CSSStyleRule);
+    
+        expect((rule as CSSStyleRule).style.getPropertyValue("color")).toBe("");
+        expect((rule as CSSStyleRule).style.getPropertyValue("background-color")).toBe("blue");
     });
 });
 
