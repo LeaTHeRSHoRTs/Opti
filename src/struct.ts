@@ -24,27 +24,28 @@ export class Struct<T = _> {
     #validator: (value: unknown) => value is T;
 
     private constructor(type: _StructType, validator: (value: unknown) => value is T) {
-        this.#rep = Struct.stringify(type);
+        this.#rep = Struct.#stringify(type);
         this.#type = type;
         this.#validator = validator;
     }
 
     // Private helpers
-    private static stringify(rep: _StructType): string {
+    static #stringify(rep: _StructType): string {
         switch (rep.kind) {
             case "primitive":
                 return rep.type;
             case "union":
-                if (rep.elements.length === 1) return Struct.stringify(rep.elements[0]!);
+                // oxlint-disable-next-line typescript/no-non-null-assertion
+                if (rep.elements.length === 1) return Struct.#stringify(rep.elements[0]!);
                 return `(${rep.elements
-                    .map((e) => Struct.stringify(e))
+                    .map((e) => Struct.#stringify(e))
                     .sort()
                     .join(" | ")})`;
             case "array":
-                return Struct.stringify(rep.element) + "[]";
+                return Struct.#stringify(rep.element) + "[]";
             case "object":
                 return `{ ${[...rep.element.entries()]
-                    .map(([key, value]) => `${JSON.stringify(key)}: ${Struct.stringify(value)}`)
+                    .map(([key, value]) => `${JSON.stringify(key)}: ${Struct.#stringify(value)}`)
                     .sort()
                     .join(", ")} }`;
         }
@@ -134,42 +135,4 @@ export class Struct<T = _> {
                 types.some((e) => e.#validator(v))
         );
     }
-
-    // Conversion
-    // public static of(value: string): Struct<string>;
-    // public static of(value: number): Struct<number>;
-    // public static of(value: object): Struct<object>;
-    // public static of(value: symbol): Struct<symbol>;
-    // public static of(value: boolean): Struct<boolean>;
-    // public static of<T>(value: T): Struct<T> {
-    //     switch (typeof value) {
-    //         case "string":
-    //             return Struct.String;
-    //         case "number":
-    //             return Struct.Number;
-    //         case "bigint":
-    //             return Struct.BigInt;
-    //         case "boolean":
-    //             return Struct.Boolean;
-    //         case "symbol":
-    //             return Struct.Symbol;
-    //         case "undefined":
-    //             return Struct.Undefined;
-    //         case "object":
-    //             if (value === null) return Struct.Null;
-    //             if (Array.isArray(value)) return Struct.array(...value.map(v => Struct.of(v)));
-
-    //             return Struct.object(
-    //                 Object.fromEntries<Struct<T>>(
-    //                     Reflect.ownKeys(value).map(key => [
-    //                         key,
-    //                         Struct.of(value[key])
-    //                     ])
-    //                 )
-    //             );
-    //         case "function":
-    //             return Struct.Function;
-    //         default:
-    //             return Struct.Unknown;
-    //     }
 }

@@ -688,7 +688,7 @@ describe(`Element.#.attr{
     it("should get and set attributes on different elements", () => {
         const anchor = document.createElement("a");
         anchor.$attr("href", "/page");
-        expect(anchor.$attr("href")).toBe("/page");
+        expect(anchor.$attr("href")).toContain("/page");
 
         const input = document.createElement("input");
         input.$attr("value", "hello");

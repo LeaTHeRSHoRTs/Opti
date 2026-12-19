@@ -221,6 +221,197 @@ describe("Struct.union<const T : #[Struct, Struct, ...Struct]>(...T): Struct<T[n
     });
 });
 
+describe("Struct.array<T : #Struct[]>(...types: Arr.Present<T[number]>): Struct.Array<T[number]>;", () => {
+    it("should be able to make arrays that are assignable to real arrays", () => {
+        const arr1 = Struct.array(Struct.String);
+        const arr2 = Struct.array(Struct.Number);
+
+        expect(Struct.matches(["hello", "world"], arr1)).toBe(true);
+        expect(Struct.matches([1, 2, 3], arr2)).toBe(true);
+    });
+
+    it("should reject arrays containing incompatible types", () => {
+        const arr1 = Struct.array(Struct.String);
+        const arr2 = Struct.array(Struct.Number);
+
+        expect(Struct.matches([1, 2, 3], arr1)).toBe(false);
+        expect(Struct.matches(["hello", "world"], arr2)).toBe(false);
+        expect(Struct.matches(["hello", 42], arr1)).toBe(false);
+    });
+
+    it("should allow empty arrays", () => {
+        const arr1 = Struct.array(Struct.String);
+        const arr2 = Struct.array(Struct.Number);
+
+        expect(Struct.matches([], arr1)).toBe(true);
+        expect(Struct.matches([], arr2)).toBe(true);
+    });
+
+    it("should support arrays containing multiple allowed types", () => {
+        const arr = Struct.array(Struct.String, Struct.Number);
+
+        expect(Struct.matches(["hello", 42, "world"], arr)).toBe(true);
+        expect(Struct.matches([1, 2, 3], arr)).toBe(true);
+        expect(Struct.matches(["hello", "world"], arr)).toBe(true);
+        expect(Struct.matches([true], arr)).toBe(false);
+    });
+
+    it("should support arrays of complex structures", () => {
+        const Person = Struct.object({
+            name: Struct.String,
+            age: Struct.Number
+        });
+
+        const arr = Struct.array(Person);
+
+        expect(Struct.matches([
+            { name: "John", age: 22 },
+            { name: "Mary", age: 25 }
+        ], arr)).toBe(true);
+
+        expect(Struct.matches([
+            { name: "John", age: "22" }
+        ], arr)).toBe(false);
+    });
+
+    it("should support nested arrays", () => {
+        const arr = Struct.array(Struct.array(Struct.Number));
+
+        expect(Struct.matches([[1, 2], [3, 4]], arr)).toBe(true);
+        expect(Struct.matches([[1, 2], ["3", 4]], arr)).toBe(false);
+    });
+
+    it("should support arrays containing different complex structures", () => {
+        const Person = Struct.object({ name: Struct.String });
+        const Values = Struct.array(Struct.Number);
+
+        const arr = Struct.array(Person, Values);
+
+        expect(Struct.matches([{ name: "John" }, [1, 2, 3]], arr)).toBe(true);
+        expect(Struct.matches([[1, 2], { name: "Mary" }], arr)).toBe(true);
+        expect(Struct.matches([{ name: 123 }], arr)).toBe(false);
+        expect(Struct.matches([true], arr)).toBe(false);
+    });
+});
+
+describe("Struct.object<T extends Record<Key, Struct>>(obj: T): Struct.Object<T>;", () => {
+    it("should be able to make objects with basic properties", () => {
+        const Person = Struct.object({
+            name: Struct.String,
+            age: Struct.Number,
+            active: Struct.Boolean
+        });
+
+        expect(Struct.matches({ name: "John", age: 22, active: true }, Person)).toBe(true);
+    });
+
+    it("should reject objects with mismatched property types", () => {
+        const Person = Struct.object({
+            name: Struct.String,
+            age: Struct.Number
+        });
+
+        expect(Struct.matches({ name: "John", age: "22" }, Person)).toBe(false);
+        expect(Struct.matches({ name: 123, age: 22 }, Person)).toBe(false);
+    });
+
+    it("should reject objects with missing properties", () => {
+        const Person = Struct.object({
+            name: Struct.String,
+            age: Struct.Number
+        });
+
+        expect(Struct.matches({ name: "John" }, Person)).toBe(false);
+        expect(Struct.matches({ age: 22 }, Person)).toBe(false);
+        expect(Struct.matches({}, Person)).toBe(false);
+    });
+
+    it("should support nested objects", () => {
+        const Person = Struct.object({
+            name: Struct.String,
+            address: Struct.object({
+                street: Struct.String,
+                number: Struct.Number
+            })
+        });
+
+        expect(Struct.matches({
+            name: "John",
+            address: {
+                street: "Main Street",
+                number: 12
+            }
+        }, Person)).toBe(true);
+
+        expect(Struct.matches({
+            name: "John",
+            address: {
+                street: "Main Street",
+                number: "12"
+            }
+        }, Person)).toBe(false);
+    });
+
+    it("should support array properties", () => {
+        const Person = Struct.object({
+            name: Struct.String,
+            friends: Struct.array(Struct.String)
+        });
+
+        expect(Struct.matches({
+            name: "John",
+            friends: ["Mary", "Alex"]
+        }, Person)).toBe(true);
+
+        expect(Struct.matches({
+            name: "John",
+            friends: [123]
+        }, Person)).toBe(false);
+    });
+
+    it("should support properties with union types", () => {
+        const Person = Struct.object({
+            name: Struct.String,
+            age: Struct.union(Struct.Number, Struct.Null)
+        });
+
+        expect(Struct.matches({ name: "John", age: 22 }, Person)).toBe(true);
+        expect(Struct.matches({ name: "John", age: null }, Person)).toBe(true);
+        expect(Struct.matches({ name: "John", age: "22" }, Person)).toBe(false);
+    });
+
+    it("should support undefined properties", () => {
+        const Person = Struct.object({
+            name: Struct.String,
+            nickname: Struct.Undefined
+        });
+
+        expect(Struct.matches({ name: "John", nickname: undefined }, Person)).toBe(true);
+        expect(Struct.matches({ name: "John", nickname: "Johnny" }, Person)).toBe(false);
+        expect(Struct.matches({ name: "John" }, Person)).toBe(false);
+    });
+
+    it("should reject non-object values", () => {
+        const Person = Struct.object({
+            name: Struct.String
+        });
+
+        expect(Struct.matches(null, Person)).toBe(false);
+        expect(Struct.matches(undefined, Person)).toBe(false);
+        expect(Struct.matches([], Person)).toBe(false);
+        expect(Struct.matches("John", Person)).toBe(false);
+        expect(Struct.matches(22, Person)).toBe(false);
+    });
+
+    it("should support empty object structures", () => {
+        const Empty = Struct.object({});
+
+        expect(Struct.matches({}, Empty)).toBe(true);
+        expect(Struct.matches({ name: "John" }, Empty)).toBe(true);
+        expect(Struct.matches([], Empty)).toBe(false);
+    });
+});
+
 describe(`Struct.<T>.toString(): string`, () => {
     it("should return a string representation of primitive types like TypeScript types", () => {
         expect(Struct.String.toString()).toBe("string");
@@ -258,6 +449,6 @@ describe(`Struct.<T>.toString(): string`, () => {
             age: Struct.Number
         });
 
-        expect(Person.toString()).toBe(`{ "name": string, "friends": string[], "age": number }`);
+        expect(Person.toString()).toBe(`{ "age": number, "friends": string[], "name": string }`);
     });
 });
