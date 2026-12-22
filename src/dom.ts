@@ -293,10 +293,10 @@ export function toggle(this: HTMLElement): void {
 }
 
 const defaultCopy: Required<Omit<ElementCopyOptions, "fallbackId">> = {
-    copyAll: false,
+    copyStyles: true,
     copyAttributes: true,
     copyChildren: false,
-    copyStyles: true
+    copyAll: false,
 };
 
 export function copy<T extends Element>(this: T, object: ElementCopyOptions): T;
@@ -316,39 +316,51 @@ export function copy<T extends Element>(this: T, childrenOrObject: boolean | Ele
         };
     }
 
-    if (this.id !== "" && !options.fallbackId) {
+    const { 
+        copyAll,
+        copyAttributes,
+        copyChildren,
+        copyStyles,
+        fallbackId
+    } = options;
+
+    // Check if there would be an ID conflict if cloned
+    if (this.id !== "" && (fallbackId === undefined || fallbackId === this.id)) {
         throw new CopyError("The duplicate element would have the same ID as the source element. Set a fallbackId to prevent ID duplication");
     }
 
-    const clone = document.createElementNS(this.namespaceURI, this.tagName) as T;
+    // Clone the element
+    const clone = copyAttributes || copyAll
+        ? this.cloneNode(false) as T
+        : document.createElementNS(this.namespaceURI, this.tagName) as T;
 
-    if (options.copyAttributes || options.copyAll) {
-        for (const attribute of Array.from(this.attributes)) {
-            if (attribute.name === "id" && attribute.value !== "") {
-                // There's no fallback, but a fallback should be set
-                if (!options.fallbackId) {
-                    throw new ParameterError(null, "Fallback ID is not set");
-                } else {
-                    this.id = options.fallbackId;
-                }
-            }
-
-            clone.setAttribute(attribute.name, attribute.value);
-        }
+    // Set the ID afterwards to prevent ID conflicts, if the user specified they want to
+    if (this.id !== "" && fallbackId !== null && fallbackId !== undefined) {
+        clone.id = fallbackId;
+    }
+ 
+    // Handle special elements separately
+    if (this instanceof HTMLInputElement && clone instanceof HTMLInputElement) {
+        clone.value = this.value;
     }
 
-    if (options.copyChildren || options.copyAll) {
+    if (this instanceof HTMLOptionElement && clone instanceof HTMLOptionElement) {
+        clone.value = this.value;
+        clone.selected = this.selected;
+    }
+
+    // Copy children
+    if (copyChildren || copyAll) {
         for (const child of Array.from(this.childNodes)) {
-            if ("id" in child && child.id !== "") {
-                console.warn("Child node has ID. Duplicate node IDs possible, skipping copy of IDs...");
-                child.id = "";
-            }
-
-            clone.appendChild(child.cloneNode(true));
+            const childCopy = child instanceof Element
+                ? call(copy, child, true)
+                : child.cloneNode(true);
+    
+            clone.appendChild(childCopy);
         }
     }
 
-    if (options.copyStyles || options.copyAll) {
+    if (copyStyles || copyAll) {
         if (this instanceof HTMLElement && clone instanceof HTMLElement) {
             clone.style.cssText = this.style.cssText;
         }

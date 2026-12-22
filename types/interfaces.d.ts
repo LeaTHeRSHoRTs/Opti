@@ -110,11 +110,12 @@ interface ElementCopyOptions {
 
     /**
      * The fallback ID to use if the copied element has an ID
+     * Use null to bypass the ID restriction on {@linkcode Element.$copy}
      *
      * @opti
      * @since 1.0.0
      */
-    fallbackId?: string;
+    fallbackId?: string | null;
 }
 
 /**

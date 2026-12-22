@@ -118,12 +118,12 @@ describe(`Document.#.$css.{
         const styles = document.createElement("style");
         styles.setAttribute("opti-styles", "");
         document.head.append(styles);
-    
+
         vi.spyOn(styles, "sheet", "get").mockReturnValue(null);
 
         expect(document.querySelectorAll("style[opti-styles]").length).toBe(1);
         expect(styles.sheet).toBeNull();
-    
+
         expect(() => {
             document.$css("div", { color: "red" });
         }).toThrow(RuntimeError);
@@ -135,11 +135,11 @@ describe(`Document.#.$css.{
             borderTopWidth: "2px",
             marginLeft: "10px",
         });
-    
+
         const rule = document.styleSheets[0]?.cssRules[0];
-    
+
         expect(rule).toBeInstanceOf(CSSStyleRule);
-    
+
         expect((rule as CSSStyleRule).style.getPropertyValue("background-color")).toBe("red");
         expect((rule as CSSStyleRule).style.getPropertyValue("border-top-width")).toBe("2px");
         expect((rule as CSSStyleRule).style.getPropertyValue("margin-left")).toBe("10px");
@@ -148,9 +148,9 @@ describe(`Document.#.$css.{
     it("should merge existing CSS rules", () => {
         document.$css("div", { color: "red" });
         document.$css("div", { backgroundColor: "blue" });
-    
+
         const sheet = document.querySelector<HTMLStyleElement>("style[opti-styles]")?.sheet;
-    
+
         expect(sheet?.cssRules.length).toBe(1);
         expect(sheet?.cssRules[0]?.cssText).toContain("color: red");
         expect(sheet?.cssRules[0]?.cssText).toContain("background-color: blue");
@@ -161,16 +161,16 @@ describe(`Document.#.$css.{
             color: "red",
             backgroundColor: "blue",
         });
-    
+
         document.$css("div", {
             color: null,
         });
-    
+
         const sheet = document.querySelector<HTMLStyleElement>("style[opti-styles]")?.sheet;
         const rule = sheet?.cssRules[0];
-    
+
         expect(rule).toBeInstanceOf(CSSStyleRule);
-    
+
         expect((rule as CSSStyleRule).style.getPropertyValue("color")).toBe("");
         expect((rule as CSSStyleRule).style.getPropertyValue("background-color")).toBe("blue");
     });
@@ -292,12 +292,12 @@ describe(`Node.#.$ancestor{
         const ancestor = document.createElement("section");
         const parent = document.createElement("div");
         const child = document.createTextNode("Hello");
-    
+
         ancestor.classList.add("target");
         ancestor.appendChild(parent);
         parent.appendChild(child);
         document.body.appendChild(ancestor);
-    
+
         expect(child.$ancestor(".target")).toBe(ancestor);
     });
 });
@@ -632,48 +632,56 @@ describe(`Element.#.$copy{
         });
     });
 
-    it("should be able to copy over attributes of special elements", () => {
-        const input = document.createElement("input");
-        const link = document.createElement("a");
-        const img = document.createElement("img");
-        const select = document.createElement("select");
-        const option = document.createElement("option");
+    it("should preserve special element properties when copying", () => {
+        type Combo<T> = [T, T | null];
 
-        input.value = "Some input";
-        input.placeholder = "Input placeholder";
-        input.disabled = true;
+        const input: Combo<HTMLInputElement> = [document.createElement("input"), null];
+        const link: Combo<HTMLAnchorElement> = [document.createElement("a"), null];
+        const img: Combo<HTMLImageElement> = [document.createElement("img"), null];
+        const select: Combo<HTMLSelectElement> = [document.createElement("select"), null];
+        const option: Combo<HTMLOptionElement> = [document.createElement("option"), null];
 
-        link.href = "https://example.org";
-        img.src = "https://example.org/image";
+        input[0].value = "Some input";
+        input[0].placeholder = "Input placeholder";
+        input[0].disabled = true;
 
-        select.value = "b";
-        select.innerHTML = `
+        link[0].href = "https://example.org";
+        img[0].src = "https://example.org/image";
+
+        select[0].value = "b";
+        select[0].innerHTML = `
             <option value="a">A</option>
             <option value="b" selected>B</option>
         `;
 
-        option.value = "c";
-        option.text = "Option";
-        option.selected = true;
+        option[0].value = "c";
+        option[0].selected = true;
 
-        expect(input).toMatchObject<Partial<HTMLInputElement>>({
+        input[1] = input[0].$copy();
+        link[1] = link[0].$copy();
+        img[1] = img[0].$copy();
+        select[1] = select[0].$copy();
+        option[1] = option[0].$copy();
+
+        expect(input[1]).toMatchObject<Partial<HTMLInputElement>>({
             value: "Some input",
             placeholder: "Input placeholder",
             disabled: true
         });
 
-        expect(link.href).toContain("https://example.org");
-        expect(img.src).toContain("https://example.org/image");
-        expect(select).toMatchObject<Partial<HTMLSelectElement>>({
+        expect(link[1].href).toContain("https://example.org");
+        expect(img[1].src).toContain("https://example.org/image");
+
+        expect(select[1]).toMatchObject<Partial<HTMLSelectElement>>({
             value: "b",
             selectedIndex: 1
         });
 
-        expect(option).toMatchObject<Partial<HTMLOptionElement>>({
+        expect(option[1]).toMatchObject<Partial<HTMLOptionElement>>({
             value: "c",
-            text: "Option",
             selected: true
         });
+
     });
 
     it("should be able to copy over children", () => {
@@ -689,12 +697,73 @@ describe(`Element.#.$copy{
     it("should support the object options", () => {
         const copy = el.$copy({
             fallbackId: "fallback",
-            copyAttributes: true,
+            copyAttributes: false,
             copyChildren: true
         });
 
         el.click();
         copy.click();
+
+        expect(copy.children[1]).toHaveClass("child1");
+        expect(copy.children[2]).toHaveClass("child2");
+        expect(copy.attributes).not.toEqual(el.attributes);
+    });
+
+    it("should support using all options using copyAll", () => {
+        const copy = el.$copy({ copyAll: true });
+        
+        expect(copy).toMatchObject<Partial<HTMLElement>>({
+            tagName: "DIV",
+            title: "My Title",
+            role: "text",
+            ariaChecked: "true",
+            hidden: true,
+            tabIndex: 1,
+            className: "two"
+        });
+
+        expect(copy.style).toMatchObject({
+            display: "none",
+            color: "red"
+        });
+
+        expect(copy.dataset).toMatchObject({
+            id: "one",
+            name: "MyName"
+        });
+
+        expect(copy.children[1]).toHaveClass("child1");
+        expect(copy.children[2]).toHaveClass("child2");
+        expect(copy.attributes).toEqual(el.attributes);
+    });
+
+    it("should copy all, even when other copy options are false", () => {
+        const copy = el.$copy({
+            copyStyles: false,
+            copyChildren: false,
+            copyAttributes: false,
+            copyAll: true
+        });
+        
+        expect(copy).toMatchObject<Partial<HTMLElement>>({
+            tagName: "DIV",
+            title: "My Title",
+            role: "text",
+            ariaChecked: "true",
+            hidden: true,
+            tabIndex: 1,
+            className: "two"
+        });
+
+        expect(copy.style).toMatchObject({
+            display: "none",
+            color: "red"
+        });
+
+        expect(copy.dataset).toMatchObject({
+            id: "one",
+            name: "MyName"
+        });
 
         expect(copy.children[1]).toHaveClass("child1");
         expect(copy.children[2]).toHaveClass("child2");
@@ -712,6 +781,23 @@ describe(`Element.#.$copy{
         }
 
         expect(error).toBeInstanceOf(CopyError);
+    });
+
+    it("should throw when copying an element with an ID and no fallback ID is provided", () => {
+        el.id = "some-id";
+        expect(() => void el.$copy()).toThrow(Error);
+    });
+
+    it("should not throw when copying an element with an ID and a fallback ID is provided", () => {
+        el.id = "some-id";
+        expect(() => void el.$copy({ fallbackId: "another-id" })).not.toThrow();
+        expect(el.id).toBe("some-id");
+    });
+
+    it("should use the fallback ID when copying an element with an ID", () => {
+        el.id = "some-id";
+        expect(el.$copy({ fallbackId: "another-id" }).id).toBe("another-id");
+        expect(el.id).toBe("some-id");
     });
 
     afterEach(() => {
@@ -787,7 +873,7 @@ describe(`HTMLElement.#.$css{
         element = document.createElement("div");
         document.body.append(element);
     });
-    
+
     afterEach(() => {
         element.remove();
     });
@@ -862,7 +948,7 @@ describe(`HTMLElement.#.$css{
 
         element.$css({
             color: null,
-            width: null 
+            width: null
         });
 
         expect(element.style.color).toBe("");

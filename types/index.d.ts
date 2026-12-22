@@ -621,7 +621,7 @@ declare global {
          *
          * @opti
          * @since 1.0.0
-         * @param children Whether the children should be copied
+         * @param children Whether the children should be copied. Default is `true`
          * @returns A copy of the element
          * @throws {CopyError} When something goes wrong during copying
          * @example
