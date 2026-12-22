@@ -1,5 +1,5 @@
 import "opti";
-import { parameterError } from "./helpers";
+import { parameterError } from "../helpers";
 
 describe("$f<T, A : _[], R>(Func<T, A, R>, T, ...A): R", () => {
     it("should immediately invoke a function", () => {

@@ -1,5 +1,5 @@
 import { Project, SyntaxKind } from "ts-morph";
-import declarationText from "../types/index.d.ts?raw";
+import declarationText from "../../types/index.d.ts?raw";
 
 /**
  * Gets the runtime target associated with an interface name.
@@ -36,7 +36,7 @@ it("should implement all declared globals", async () => {
             return name ? [name] : [];
         });
 
-    await import("../src/index");
+    await import("../../src/index");
 
     const missing = globals.filter((name) => !(name in globalThis));
 
@@ -51,7 +51,7 @@ it("should implement all declared variables and functions in the interfaces", as
 
     const interfaces = globalBlock.getStatements().filter((statement) => statement.isKind(SyntaxKind.InterfaceDeclaration));
 
-    await import("../src/index");
+    await import("../../src/index");
 
     const missing = interfaces.flatMap((statement) => {
         const name = statement.getName();

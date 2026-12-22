@@ -1,5 +1,5 @@
 import "opti";
-import { parameterError } from "./helpers";
+import { parameterError } from "../helpers";
 
 describe("Array.<T>.$unique(): T[]", () => {
     it("should filter out the non-unique values", () => {

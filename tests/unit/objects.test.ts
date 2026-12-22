@@ -1,5 +1,5 @@
 import "opti";
-import { parameterError } from "./helpers";
+import { parameterError } from "../helpers";
 
 /* Function */
 

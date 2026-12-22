@@ -327,7 +327,7 @@ export function copy<T extends Element>(this: T, childrenOrObject: boolean | Ele
             if (attribute.name === "id" && attribute.value !== "") {
                 // There's no fallback, but a fallback should be set
                 if (!options.fallbackId) {
-                    throw new ReferenceError("Fallback ID is not set");
+                    throw new ParameterError(null, "Fallback ID is not set");
                 } else {
                     this.id = options.fallbackId;
                 }
