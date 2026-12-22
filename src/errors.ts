@@ -27,7 +27,7 @@ export class ParameterError<T extends Class<Error> | null> extends Error {
 
     constructor(err: T, message?: string, options?: ErrorOptions) {
         super(message, options);
-        this.name = `${this.constructor.name}${err ? `(${err.name})` : ""}`;
+        this.name = `ParameterError${err ? `(${err.name})` : ""}`;
         this.error = err;
     }
 }

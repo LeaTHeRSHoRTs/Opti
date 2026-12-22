@@ -43,6 +43,7 @@ function makeProject({
 
 export default defineConfig({
     test: {
+        globalSetup: "./internal/vitest.compile.mts",
         root: import.meta.dirname,
         coverage: {
             provider: "v8",

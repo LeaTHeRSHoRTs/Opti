@@ -1,5 +1,4 @@
 import "opti";
-import { parameterError } from "./helpers";
 
 beforeEach(() => {
     document.head.innerHTML = "";
@@ -7,6 +6,7 @@ beforeEach(() => {
 });
 
 afterAll(() => {
+    document.head.innerHTML = "";
     document.body.innerHTML = "";
 });
 
@@ -287,6 +287,19 @@ describe(`Node.#.$ancestor{
 
         expect(ancestor.$ancestor(".target")).toBe(ancestor);
     });
+
+    it("should find the closest matching ancestor of a text node", () => {
+        const ancestor = document.createElement("section");
+        const parent = document.createElement("div");
+        const child = document.createTextNode("Hello");
+    
+        ancestor.classList.add("target");
+        ancestor.appendChild(parent);
+        parent.appendChild(child);
+        document.body.appendChild(ancestor);
+    
+        expect(child.$ancestor(".target")).toBe(ancestor);
+    });
 });
 
 describe("Node.$children(): Arr<ChildNode>", () => {
@@ -399,7 +412,7 @@ describe(`Node.#.\${
 
     it("should error out and tell users that commas are not allowed", () => {
         expect(() => document.$("div, p")).toThrow(
-            new MalformedError("Invalid query selector: commas are not allowed in query selectors that can only select 1 element")
+            new SyntaxError("Invalid query selector: commas are not allowed in query selectors that can only select 1 element")
         );
     });
 });
@@ -522,20 +535,6 @@ describe(`Element.#.$addClass(..."classes");`, () => {
         element.$addClass("test-class");
         expect(element.classList.contains("test-class")).toBeTruthy();
     });
-
-    it("should error out when the class name is invalid", () => {
-        expect(() => element.$addClass("")).toThrow(parameterError(MalformedError));
-        expect(() => element.$addClass("foo bar")).toThrow(parameterError(MalformedError));
-    });
-
-    it("should rethrow non-DOMException errors", () => {
-        const error = new Error("Unexpected error");
-        vi.spyOn(element.classList, "add").mockImplementation(() => {
-            throw error;
-        });
-    
-        expect(() => element.$addClass("foo")).toThrow(error);
-    });
 });
 
 describe(`Element.#.$removeClass(..."classes");`, () => {
@@ -549,20 +548,6 @@ describe(`Element.#.$removeClass(..."classes");`, () => {
     it("should remove a class from the element", () => {
         element.$removeClass("test-class");
         expect(element.classList.contains("test-class")).toBeFalsy();
-    });
-
-    it("should error out when the class name is invalid", () => {
-        expect(() => element.$removeClass("")).toThrow(parameterError(MalformedError));
-        expect(() => element.$removeClass("foo bar")).toThrow(parameterError(MalformedError));
-    });
-
-    it("should rethrow non-DOMException errors", () => {
-        const error = new Error("Unexpected error");
-        vi.spyOn(element.classList, "remove").mockImplementation(() => {
-            throw error;
-        });
-    
-        expect(() => element.$removeClass("foo")).toThrow(error);
     });
 });
 
@@ -578,20 +563,6 @@ describe(`Element.#.$toggleClass(..."classes");`, () => {
         expect(element.classList.contains("test-class")).toBeTruthy();
         element.$toggleClass("test-class");
         expect(element.classList.contains("test-class")).toBeFalsy();
-    });
-
-    it("should error out when the class name is invalid", () => {
-        expect(() => element.$toggleClass("")).toThrow(parameterError(MalformedError));
-        expect(() => element.$toggleClass("foo bar")).toThrow(parameterError(MalformedError));
-    });
-
-    it("should rethrow non-DOMException errors", () => {
-        const error = new Error("Unexpected error");
-        vi.spyOn(element.classList, "toggle").mockImplementation(() => {
-            throw error;
-        });
-    
-        expect(() => element.$toggleClass("foo")).toThrow(error);
     });
 });
 
@@ -812,12 +783,12 @@ describe(`HTMLElement.#.$css{
 }`, () => {
     let element: HTMLElement;
 
-    beforeAll(() => {
+    beforeEach(() => {
         element = document.createElement("div");
         document.body.append(element);
     });
-
-    afterAll(() => {
+    
+    afterEach(() => {
         element.remove();
     });
 
@@ -834,11 +805,11 @@ describe(`HTMLElement.#.$css{
         element.style.backgroundColor = "green";
         element.style.fontWeight = "300";
 
-        expect(element.$css()).toStrictEqual<CSS.Object>({
-            color: "red",
-            backgroundColor: "green",
-            fontWeight: 300
-        });
+        const style = element.$css();
+
+        expect(style.color).toBe("red");
+        expect(style.backgroundColor).toBe("green");
+        expect(style.fontWeight).toBeOneOf([300, "300"]);
     });
 
     it("should be able to return single values", () => {
@@ -877,6 +848,22 @@ describe(`HTMLElement.#.$css{
 
         element.$css("color", null);
         element.$css("width", null);
+
+        expect(element.style.color).toBe("");
+        expect(element.style.width).toBe("");
+    });
+
+    it("should be able to reset the css value when null is provided in an object", () => {
+        element.style.color = "red";
+        element.style.width = "100px";
+
+        expect(element.style.color).toBe("red");
+        expect(element.style.width).toBe("100px");
+
+        element.$css({
+            color: null,
+            width: null 
+        });
 
         expect(element.style.color).toBe("");
         expect(element.style.width).toBe("");

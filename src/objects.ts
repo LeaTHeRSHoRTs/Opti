@@ -171,7 +171,7 @@ export function randomRange(minOrMax: number, max?: number): number {
 
 export function randomIntRange(minOrMax: number, max?: number): number {
     if (!Number.isInteger(minOrMax) || (max !== undefined && !Number.isInteger(max))) {
-        throw new FloatingPointError("Cannot set the limit to a floating point number. Limits must be whole numbers (integers) on the function randomIntRange");
+        throw new ParameterError(FloatingPointError, "Cannot set the limit to a floating point number. Limits must be whole numbers (integers) on the function randomIntRange");
     }
 
     const min = max === undefined ? Math.min(0, minOrMax) : Math.min(minOrMax, max);

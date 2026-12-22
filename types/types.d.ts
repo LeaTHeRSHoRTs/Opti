@@ -83,14 +83,6 @@ type Defined<T> = Exclude<T, undefined>;
 type Sized = { size: number } | { length: number };
 
 /**
- * Makes all values in the object `T` nullable
- * 
- * @opti
- * @since 1.0.0
- */
-type NullableObject<T extends object> = { [K in keyof T]: T[K] | null };
-
-/**
  * Unboxes Object types to primitives
  *
  * @opti
@@ -871,6 +863,14 @@ declare namespace Obj {
      * @since 1.0.0
      */
     type Accessor<T> = Getters<T> | Setters<T>;
+
+    /**
+     * Makes all values in the object `T` nullable
+     * 
+     * @opti
+     * @since 1.0.0
+     */
+    type NullableValues<T extends object> = { [K in keyof T]: T[K] | null };
 }
 
 /**
@@ -886,7 +886,7 @@ declare namespace CSS {
      * @opti
      * @since 1.0.0
      */
-    type Object = Partial<Record<keyof CSSStyleDeclaration, string | number>>;
+    type Object = Partial<Record<CSS.PropertyName, string | number>>;
 
     /**
      * Represents a CSS property name, in camelCase
@@ -894,7 +894,7 @@ declare namespace CSS {
      * @opti
      * @since 1.0.0
      */
-    type PropertyName = Exclude<keyof CSSStyleDeclaration, number | symbol>;
+    type PropertyName = Exclude<keyof CSSStyleProperties, number | symbol>;
 
     /**
      * Represents the raw `CSSStyleDeclaration` type

@@ -1,4 +1,5 @@
 import "opti";
+import { parameterError } from "./helpers";
 
 /* Function */
 
@@ -27,6 +28,15 @@ describe("Function.$throttle<T, A : _[], R>(Func<T, A, R>, +ms-): Func<T, A, R |
         vi.useRealTimers();
     });
 
+    it("should execute immediately on the first call", () => {
+        const fn = vi.fn<() => void>();
+        const throttled = Function.$throttle(fn, 1000);
+
+        throttled();
+
+        expect(fn).toHaveBeenCalledTimes(1);
+    });
+
     it("should stall if the time hasn't elapsed", () => {
         const fn = vi.fn<() => void>();
         const throttled = Function.$throttle(fn, 1000);
@@ -36,6 +46,115 @@ describe("Function.$throttle<T, A : _[], R>(Func<T, A, R>, +ms-): Func<T, A, R |
         throttled();
 
         expect(fn).toHaveBeenCalledTimes(1);
+    });
+
+    it("should return null when stalled", () => {
+        const fn = vi.fn<() => string>(() => "result");
+        const throttled = Function.$throttle(fn, 1000);
+
+        throttled();
+
+        expect(throttled()).toBeNull();
+    });
+
+    it("should preserve the original return value", () => {
+        const fn = vi.fn<() => string>(() => "result");
+        const throttled = Function.$throttle(fn, 1000);
+
+        expect(throttled()).toBe("result");
+    });
+
+    it("should execute the latest call after the timeout", () => {
+        const fn = vi.fn<(value: string) => void>();
+        const throttled = Function.$throttle(fn, 1000);
+
+        throttled("first");
+        throttled("second");
+        throttled("third");
+
+        vi.advanceTimersByTime(1000);
+
+        expect(fn).toHaveBeenCalledTimes(2);
+        expect(fn).toHaveBeenLastCalledWith("third");
+    });
+
+    it("should not execute trailing calls before the timeout", () => {
+        const fn = vi.fn<() => void>();
+        const throttled = Function.$throttle(fn, 1000);
+
+        throttled();
+        throttled();
+
+        vi.advanceTimersByTime(999);
+
+        expect(fn).toHaveBeenCalledTimes(1);
+    });
+
+    it("should not execute an unnecessary trailing call", () => {
+        const fn = vi.fn<() => void>();
+        const throttled = Function.$throttle(fn, 1000);
+
+        throttled();
+
+        vi.advanceTimersByTime(1000);
+
+        expect(fn).toHaveBeenCalledTimes(1);
+    });
+
+    it("should restart the timer after a trailing call", () => {
+        const fn = vi.fn<(value: string) => void>();
+        const throttled = Function.$throttle(fn, 1000);
+
+        throttled("first");
+        vi.advanceTimersByTime(500);
+
+        throttled("second");
+
+        vi.advanceTimersByTime(500);
+
+        expect(fn).toHaveBeenCalledTimes(2);
+
+        throttled("third");
+
+        vi.advanceTimersByTime(999);
+
+        expect(fn).toHaveBeenCalledTimes(2);
+
+        vi.advanceTimersByTime(1);
+
+        expect(fn).toHaveBeenCalledTimes(3);
+        expect(fn).toHaveBeenLastCalledWith("third");
+    });
+
+    it("should preserve the latest this context", () => {
+        const fn = vi.fn<(this: { id: number }) => number>(function (this: { id: number }) {
+            return this.id;
+        });
+
+        const throttled = Function.$throttle(fn, 1000);
+
+        const first = { id: 1 };
+        const second = { id: 2 };
+
+        throttled.call(first);
+        throttled.call(second);
+
+        vi.advanceTimersByTime(1000);
+
+        expect(fn).toHaveBeenLastCalledWith();
+        expect(fn.mock.instances[1]).toBe(second);
+    });
+
+    it("should handle empty argument arrays", () => {
+        const fn = vi.fn<() => void>();
+        const throttled = Function.$throttle(fn, 1000);
+
+        throttled();
+        throttled();
+
+        vi.advanceTimersByTime(1000);
+
+        expect(fn).toHaveBeenCalledTimes(2);
     });
 });
 
@@ -48,7 +167,7 @@ describe("Function.$debounce<T, A : _[], R>(Func<T, A, R>, +ms-): Func<T, A, Fut
         vi.useRealTimers();
     });
 
-    it("should execute the function after the delay", () => {
+    it("should execute the function after the delay", async () => {
         const fn = vi.fn<() => void>();
         const debounced = Function.$debounce(fn, 1000);
 
@@ -56,7 +175,7 @@ describe("Function.$debounce<T, A : _[], R>(Func<T, A, R>, +ms-): Func<T, A, Fut
 
         expect(fn).not.toHaveBeenCalled(); // not immediately
 
-        vi.advanceTimersByTime(1000); // move time forward
+        await vi.advanceTimersByTimeAsync(1000); // move time forward
         expect(fn).toHaveBeenCalledTimes(1);
     });
 
@@ -77,17 +196,47 @@ describe("Function.$debounce<T, A : _[], R>(Func<T, A, R>, +ms-): Func<T, A, Fut
         expect(fn).toHaveBeenCalledTimes(1);
     }, 10_000);
 
-    it("should allow new calls after previous delay", () => {
+    it("should allow new calls after previous delay", async () => {
         const fn = vi.fn<() => void>();
         const debounced = Function.$debounce(fn, 1000);
 
         void debounced();
-        vi.advanceTimersByTime(1000); // first execution
+        await vi.advanceTimersByTimeAsync(1000); // first execution
 
         void debounced();
-        vi.advanceTimersByTime(1000); // second execution
+        await vi.advanceTimersByTimeAsync(1000); // second execution
 
         expect(fn).toHaveBeenCalledTimes(2);
+    });
+
+    it("should reset the delay after each call", async () => {
+        const fn = vi.fn<() => void>();
+        const debounced = Function.$debounce(fn, 1000);
+    
+        void debounced();
+        await vi.advanceTimersByTimeAsync(500);
+    
+        void debounced();
+        await vi.advanceTimersByTimeAsync(500);
+    
+        expect(fn).not.toHaveBeenCalled();
+    
+        await vi.advanceTimersByTimeAsync(500);
+        expect(fn).toHaveBeenCalledTimes(1);
+    });
+
+    it("should reject if the function throws", async () => {
+        const error = new Error("Test error");
+        const fn = vi.fn<() => void>(() => {
+            throw error;
+        });
+    
+        const debounced = Function.$debounce(fn, 1000);
+        const result = debounced();
+    
+        await vi.advanceTimersByTimeAsync(1000);
+    
+        await expect(result).rejects.toBe(error);
     });
 });
 
@@ -236,5 +385,12 @@ describe(`Math.$randomIntRange.{
             expect(result).toBeGreaterThanOrEqual(0);
             expect(result).toBeLessThanOrEqual(15);
         }
+    });
+
+    it("should not allow floating point numbers", () => {
+        expect(() => Math.$randomIntRange(1.1)).toThrow(parameterError(FloatingPointError));
+        expect(() => Math.$randomIntRange(1, 2.3)).toThrow(parameterError(FloatingPointError));
+        expect(() => Math.$randomIntRange(1.1, 5)).toThrow(parameterError(FloatingPointError));
+        expect(() => Math.$randomIntRange(0, 3.5)).toThrow(parameterError(FloatingPointError));
     });
 });

@@ -1,23 +1,22 @@
 import { asArr } from "./arrays";
-import { CopyError, MalformedError, RuntimeError } from "./errors";
+import { CopyError, RuntimeError } from "./errors";
 import call from "./helpers";
+import { toCase } from "./primitives";
 
 /* Helpers */
 
-/* v8 ignore next */
-function dashToCamel(str: string): string {
-    return str.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-}
-
-/* v8 ignore next */
-function camelToDash(str: string): string {
-    return str.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
-}
-
-/* v8 ignore next */
+/**
+ * Parses the value into a number if the number is valid, otherwise parses as a string
+ * @param unit The value to parse, as a string
+ * @returns The value, parsed
+ */
 function parseUnit(unit: string): string | number {
-    if (/^0[^.]?/.test(unit)) return 0;
+    unit = unit.trim();
+
+    if (unit === "") return unit;
+    if (/^0(?:\.0+)?[a-z%]+$/i.test(unit)) return 0;
     if (!isNaN(Number(unit))) return Number(unit);
+    
     return unit;
 }
 
@@ -59,12 +58,12 @@ export function leaving(callback: (this: Document, ev: Event) => unknown): void 
 }
 
 export function documentCss(element: keyof HTMLElementTagNameMap): CSS.Object;
-export function documentCss(element: keyof HTMLElementTagNameMap, object: NullableObject<CSS.Object>): void;
+export function documentCss(element: keyof HTMLElementTagNameMap, object: Obj.NullableValues<CSS.Object>): void;
 export function documentCss(element: string): Partial<Record<keyof CSSStyleDeclaration, string>>;
-export function documentCss(element: string, object: NullableObject<CSS.Object>): void;
+export function documentCss(element: string, object: Obj.NullableValues<CSS.Object>): void;
 export function documentCss(
     element: string,
-    object?: NullableObject<CSS.Object>
+    object?: Obj.NullableValues<CSS.Object>
 ): CSS.Object | void {
     // Refine and validate the selector
     const selector = element.trim();
@@ -176,69 +175,27 @@ export function getSiblings(this: ChildNode, inclusive?: boolean): Arr<ChildNode
     }
 }
 
-// oxlint-disable-next-line id-match
 export function $(this: ParentNode, selector: string): Element | null {
-    try {
-        if (selector.includes(",")) throw new SyntaxError("commas are not allowed in query selectors that can only select 1 element");
-        return this.querySelector(selector);
-    } catch (e) {
-        if (e instanceof SyntaxError || (e instanceof DOMException && e.name === "SyntaxError")) {
-            throw new MalformedError(`Invalid query selector: ${e.message}`, { cause: e });
-        }
-
-        throw e;
-    }
+    if (selector.includes(",")) throw new SyntaxError("Invalid query selector: commas are not allowed in query selectors that can only select 1 element");
+    return this.querySelector(selector);
 }
 
-// oxlint-disable-next-line id-match
 export function $$(this: ParentNode, selector: string): Arr<Element> {
-    try {
-        return call(asArr, Array.from(this.querySelectorAll(selector)));
-    } catch (e) {
-        if (e instanceof SyntaxError || (e instanceof DOMException && e.name === "SyntaxError")) {
-            throw new MalformedError(`Invalid query selector: ${e.message}`, { cause: e });
-        }
-
-        throw e;
-    }
+    return call(asArr, Array.from(this.querySelectorAll(selector)));
 }
 
 /* Elements */
 
 export function addClass(this: Element, elClass: string): void {
-    try {
-        this.classList.add(elClass);
-    } catch (e) {
-        if (e instanceof DOMException) {
-            throw new ParameterError(MalformedError, e.message, { cause: e });
-        }
-
-        throw e;
-    }
+    this.classList.add(elClass);
 }
 
 export function removeClass(this: Element, elClass: string): void {
-    try {
-        this.classList.remove(elClass);
-    } catch (e) {
-        if (e instanceof DOMException) {
-            throw new ParameterError(MalformedError, e.message, { cause: e });
-        }
-
-        throw e;
-    }
+    this.classList.remove(elClass);
 }
 
 export function toggleClass(this: Element, elClass: string): boolean {
-    try {
-        return this.classList.toggle(elClass);
-    } catch (e) {
-        if (e instanceof DOMException) {
-            throw new ParameterError(MalformedError, e.message, { cause: e });
-        }
-
-        throw e;
-    }
+    return this.classList.toggle(elClass);
 }
 
 export function hasClass(this: Element, elClass: string): boolean {
@@ -248,46 +205,46 @@ export function hasClass(this: Element, elClass: string): boolean {
 export function css(this: HTMLElement): CSS.Object;
 export function css(this: HTMLElement, key: CSS.PropertyName): string | number;
 export function css(this: HTMLElement, key: CSS.PropertyName, value: string | number | null): void;
-export function css(this: HTMLElement, key: CSS.Object): void;
-export function css(this: HTMLElement, key?: CSS.PropertyName | CSS.Object, value?: string | number | null): CSS.Object | string | number | void;
-export function css(this: HTMLElement, key?: CSS.PropertyName | CSS.Object, value?: string | number | null): CSS.Object | string | number | void {
+export function css(this: HTMLElement, key: Obj.NullableValues<CSS.Object>): void;
+export function css(this: HTMLElement, key?: CSS.PropertyName | Obj.NullableValues<CSS.Object>, value?: string | number | null): CSS.Object | string | number | void;
+export function css(this: HTMLElement, key?: CSS.PropertyName | Obj.NullableValues<CSS.Object>, value?: string | number | null): CSS.Object | string | number | void {
     const icss = this.style;
 
-    // If request for computed styles or all styles
+    // If request for all styles
     if (!key) {
         // Return all styles
-        const result: CSS.Object = {};
-        for (let i = 0; i < icss.length; i++) {
-            const prop: CSSStyleDeclaration[number] = icss[i] as CSSStyleDeclaration[number];
-
-            if (!prop) continue;
-
-            const camelProp = dashToCamel(prop);
+        const result: Record<string, string | number> = {};
+        for (const prop of icss) {
+            const camelProp = call(toCase, prop, 'camel');
             const style = icss.getPropertyValue(prop).trim();
 
-            result[camelProp as keyof CSSStyleDeclaration] = parseUnit(style);
+            result[camelProp] = parseUnit(style);
         }
 
         return result;
     }
 
+    // If there's a key
     if (typeof key === "string") {
         if (value === undefined) {
-            return parseUnit(icss.getPropertyValue(camelToDash(key)).trim());
+            // The user wants the current value
+            return parseUnit(icss.getPropertyValue(call(toCase, key, 'kebab')).trim());
         } else if (value === null) {
-            icss.removeProperty(camelToDash(key));
+            // The user wants to remove the current value
+            icss.removeProperty(call(toCase, key, 'kebab'));
         } else {
-            // Set one value
-            if (key in icss) {
-                icss.setProperty(camelToDash(key), value.toString());
-            }
+            // There's a value as well
+            icss.setProperty(call(toCase, key, 'kebab'), value.toString());
         }
     } else {
         // Set multiple
         for (const [prop, ival] of Object.entries(key)) {
-            if (ival !== null && ival !== undefined) {
-                icss.setProperty(camelToDash(prop), ival.toString());
+            if (ival === null) {
+                icss.removeProperty(call(toCase, prop, 'kebab'));
+                continue;
             }
+
+            icss.setProperty(call(toCase, prop, 'kebab'), ival.toString());
         }
     }
 }
@@ -368,9 +325,9 @@ export function copy<T extends Element>(this: T, childrenOrObject: boolean | Ele
     if (options.copyAttributes || options.copyAll) {
         for (const attribute of Array.from(this.attributes)) {
             if (attribute.name === "id" && attribute.value !== "") {
+                // There's no fallback, but a fallback should be set
                 if (!options.fallbackId) {
-                    console.warn("Fallback ID is not set. Skipping application of ID");
-                    continue;
+                    throw new ReferenceError("Fallback ID is not set");
                 } else {
                     this.id = options.fallbackId;
                 }

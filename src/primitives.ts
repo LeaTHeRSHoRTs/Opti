@@ -30,12 +30,12 @@ export function removeCaptured(this: string, finder: RegExp): string {
 }
 
 export function capitalize(this: string): string {
-    const m = this.match(/^(\s*)([a-z])/);
-    if (!m || m[0] === undefined || m[1] === undefined || m[2] === undefined) {
+    const match = this.match(/^(\s*)([a-z])/);
+    if (!match || match[0] === undefined || match[1] === undefined || match[2] === undefined) {
         return this;
     }
 
-    return m[1] + m[2].toUpperCase() + this.slice(m[0].length);
+    return match[1] + match[2].toUpperCase() + this.slice(match[0].length);
 }
 
 export function contains(this: string, regexp: string | RegExp): boolean {
@@ -43,21 +43,29 @@ export function contains(this: string, regexp: string | RegExp): boolean {
 }
 
 export function toCase(this: string, format: Str.Case): string {
-    const regex = /([\s_-]+)(\S)/g;
-    const charRegex = /[\s]+/g;
+    const normalized = this
+        // Separate acronyms from normal words (HTMLButton -> HTML Button)
+        .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
+        // Separate lowercase/numbers from uppercase (backgroundColor -> background Color)
+        .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+        // Normalize existing separators
+        .replace(/[\s_-]+/g, " ")
+        .trim()
+        .toLowerCase()
+        .split(" ");
 
     switch (format) {
         case "kebab":
-            return this.replace(charRegex, "-");
+            return normalized.join('-');
         case "snake":
-            return this.replace(charRegex, "_");
+            return normalized.join("_");
         case "dot":
-            return this.replace(charRegex, ".");
-        case "camel":
-            return this.replace(regex, (_, _s, next) => next.toUpperCase());
+            return normalized.join(".");
         case "pascal":
-            return this.replace(regex, (_, _s, next) => next.toUpperCase()).replace(/^\s*(\S)/, (_, first) => first.toUpperCase());
+            return normalized.map(word => call(capitalize, word)).join("");
         case "train":
-            return this.replace(regex, (_, _s, next) => next.toUpperCase()).replace(/^\s*(\S)/, (_, first) => first.toUpperCase());
+            return normalized.map(word => call(capitalize, word)).join("-");
+        case "camel":
+            return normalized.map((word, i) => i === 0 ? word : call(capitalize, word)).join("");
     }
 }

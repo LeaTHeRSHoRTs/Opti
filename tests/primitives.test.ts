@@ -80,7 +80,7 @@ describe("String.#.$toCase(Str.Case): string", () => {
     });
 
     it("should convert to Train-Case", () => {
-        expect(sample.$toCase("train")).toBe("HelloWorldExample");
+        expect(sample.$toCase("train")).toBe("Hello-World-Example");
     });
 
     it("should handle a single word without spaces", () => {
