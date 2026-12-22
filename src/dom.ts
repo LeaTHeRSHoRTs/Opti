@@ -436,11 +436,8 @@ export function val(this: HTMLInputElement): InputValueAccessor {
             return Number.isNaN(num) ? null : num;
         },
         asDate() {
-            let date = self.valueAsDate;
-
-            // Try recursively if the input type is time, because dates are important here
-            if (!date && self.type === "time") {
-                date = ((value) => {
+            if (self.type === "time") {
+                return ((value) => {
                     const [h, m, s] = value.split(":");
                     const [sec, ms] = (s ?? "0").split(".");
                     const innerDate = new Date();
@@ -448,7 +445,7 @@ export function val(this: HTMLInputElement): InputValueAccessor {
                     return innerDate;
                 })(self.value);
             }
-            return date;
+            return self.valueAsDate;
         },
         asString() {
             return self.value;

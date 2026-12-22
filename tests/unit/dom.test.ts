@@ -1095,21 +1095,174 @@ describe("HTMLFormElement.#.$serialize(): string", () => {
 });
 
 describe("HTMLInputElement.#.$val: InputValueAccessor", () => {
-    const el: HTMLInputElement = document.createElement("input");
+    let el: HTMLInputElement;
 
-    it("should return an empty value for empty input elements", () => {
-        expect(el.$val.asString()).toBe("");
+    beforeEach(() => {
+        el = document.createElement("input");
     });
 
-    it("should return a value when the input element has content", () => {
-        el.value = "Hello";
+    describe(".asString(): string", () => {
+        it("should return an empty string for empty inputs", () => {
+            expect(el.$val.asString()).toBe("");
+        });
 
-        expect(el.$val.asString()).toBe("Hello");
-        expect(el.$val.asNumber()).toBeNull();
-        expect(el.$val.asBoolean()).toBeNull();
-        expect(el.$val.asDate()).toBeNull();
+        it("should return the input's value", () => {
+            el.value = "Hello";
+
+            expect(el.$val.asString()).toBe("Hello");
+        });
+    });
+
+    describe(".asNumber(): number | null", () => {
+        it("should return null for non-numeric inputs", () => {
+            el.value = "Hello";
+
+            expect(el.$val.asNumber()).toBeNull();
+        });
+
+        it("should return a number for numeric inputs", () => {
+            el.type = "number";
+            el.value = "42";
+
+            expect(el.$val.asNumber()).toBe(42);
+        });
+
+        it("should return null for empty inputs", () => {
+            el.type = "number";
+
+            expect(el.$val.asNumber()).toBeNull();
+        });
+    });
+
+    describe(".asBoolean(): boolean | null", () => {
+        it.each([
+            ["true", true],
+            ["1", true],
+            ["false", false],
+            ["0", false]
+        ])("should parse %s as %s", (value, expected) => {
+            el.value = value;
+
+            expect(el.$val.asBoolean()).toBe(expected);
+        });
+
+        it("should return the checked state for checkboxes", () => {
+            el.type = "checkbox";
+            el.checked = true;
+
+            expect(el.$val.asBoolean()).toBe(true);
+
+            el.checked = false;
+
+            expect(el.$val.asBoolean()).toBe(false);
+        });
+
+        it("should return the checked state for radio buttons", () => {
+            el.type = "radio";
+            el.checked = true;
+
+            expect(el.$val.asBoolean()).toBe(true);
+        });
+
+        it("should return null for unrecognised values", () => {
+            el.value = "Hello";
+
+            expect(el.$val.asBoolean()).toBeNull();
+        });
+    });
+
+    describe(".asDate(): Date | null", () => {
+        it("should return null for non-date inputs", () => {
+            el.value = "Hello";
+
+            expect(el.$val.asDate()).toBeNull();
+        });
+
+        it("should return a Date for date inputs", () => {
+            el.type = "date";
+            el.value = "2026-12-22";
+
+            expect(el.$val.asDate()).toBeInstanceOf(Date);
+            expect(el.$val.asDate()?.toISOString()).toContain("2026-12-22");
+        });
+
+        it.each([
+            ["12:30", 12, 30, 0, 0],
+            ["12:30:45", 12, 30, 45, 0],
+            ["12:30:45.500", 12, 30, 45, 500],
+            ["12:30:00.250", 12, 30, 0, 250],
+            ["00:00", 0, 0, 0, 0]
+        ])("should parse time value %s", (value, h, m, s, ms) => {
+            el.type = "time";
+            el.value = value;
+
+            const date = el.$val.asDate();
+
+            expect(date).toBeInstanceOf(Date);
+            expect(date?.getHours()).toBe(h);
+            expect(date?.getMinutes()).toBe(m);
+            expect(date?.getSeconds()).toBe(s);
+            expect(date?.getMilliseconds()).toBe(ms);
+        });
+
+        it("should parse time inputs", () => {
+            el.type = "time";
+            el.value = "12:30";
+
+            const date = el.$val.asDate();
+
+            expect(date).toBeInstanceOf(Date);
+            expect(date?.getHours()).toBe(12);
+            expect(date?.getMinutes()).toBe(30);
+        });
+    });
+
+    describe(".inferred(): string | number | boolean | Date", () => {
+        it("should infer dates", () => {
+            el.type = "date";
+            el.value = "2026-12-22";
+
+            expect(el.$val.inferred()).toBeInstanceOf(Date);
+        });
+
+        it("should infer numbers", () => {
+            el.type = "number";
+            el.value = "42";
+
+            expect(el.$val.inferred()).toBe(42);
+        });
+
+        it("should infer booleans", () => {
+            el.value = "true";
+
+            expect(el.$val.inferred()).toBe(true);
+        });
+
+        it("should fall back to strings", () => {
+            el.value = "Hello";
+
+            expect(el.$val.inferred()).toBe("Hello");
+        });
+    });
+
+    describe(".type: string", () => {
+        it.each([
+            ["date", "2026-12-22", "date"],
+            ["number", "42", "number"],
+            ["text", "true", "boolean"],
+            ["text", "false", "boolean"],
+            ["text", "1", "boolean"],
+            ["text", "0", "boolean"],
+            ["text", "Hello", "string"]
+        ] as const)("should infer %s input value %s as %s", (inputType, value, expected) => {
+            el.type = inputType;
+            el.value = value;
+
+            expect(el.$val.type).toBe(expected);
+        });
     });
 });
+
 
 describe("HTMLElement.#.$isVisible: boolean", () => {
     beforeAll(() => {
