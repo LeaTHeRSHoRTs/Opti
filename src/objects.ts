@@ -110,44 +110,41 @@ export function clone<T>(object: T, deep: boolean = true): T {
         throw new CloneError("Symbols cannot be cloned");
     }
 
-    if (!deep) {
-        if (Array.isArray(object)) {
-            return [...object] as T;
-        }
-        return { ...object };
-    }
-
+    // If it's null or undefined, no point cloning it
     if (object === null || object === undefined || typeof object !== "object") {
         return object;
     }
 
+    // Clone date's specially
     if (object instanceof Date) {
         return new Date(object.getTime()) as T;
     }
 
-    // Handle Arrays
+    // Handle Arrays deeply
     if (Array.isArray(object)) {
-        return object.map((item) => clone(item, true)) as T;
+        return deep ? object.map(i => clone(i)) as T : [...object] as T;
     }
 
     // Handle Maps
     if (object instanceof Map) {
-        return new Map([...object].map(([k, v]) => [k, clone(v, true)])) as T;
+        return new Map([...object].map(([k, v]) => [deep ? clone(k) : k, deep ? clone(v) : v])) as T;
     }
 
     // Handle Sets
     if (object instanceof Set) {
-        return new Set([...object].map((item) => clone(item, true))) as T;
+        return new Set([...object].map(item => deep ? clone(item) : item)) as T;
     }
 
+    // If it's not deep, clone using spreads
+    if (!deep) return { ...object };
+
     // Handle plain objects
-    const proto = Object.getPrototypeOf(object);
+    const proto: object = Object.getPrototypeOf(object);
     const result = Object.create(proto);
 
     for (const key of Reflect.ownKeys(object)) {
-        //@ts-expect-error
-        const value = object[key];
-        result[key] = deep ? clone(value, true) : value;
+        const value = Reflect.get(object, key);
+        Reflect.set(result, key, deep ? clone(value, true) : value);
     }
 
     return result;

@@ -1254,7 +1254,7 @@ describe("HTMLInputElement.#.$val: InputValueAccessor", () => {
             ["text", "1", "boolean"],
             ["text", "0", "boolean"],
             ["text", "Hello", "string"]
-        ] as const)("should infer %s input value %s as %s", (inputType, value, expected) => {
+        ])("should infer %s input value %s as %s", (inputType, value, expected) => {
             el.type = inputType;
             el.value = value;
 

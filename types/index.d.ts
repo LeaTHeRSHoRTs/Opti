@@ -1379,7 +1379,7 @@ declare global {
          * @opti
          * @since 1.0.0
          * @param object The object to clone
-         * @param deep Whether the clone should be deep or not
+         * @param deep Whether the clone should be deep or not. Default is `true`
          * @returns A duplication of the object
          * @example
          *     class Example {
@@ -1408,7 +1408,7 @@ declare global {
          * @opti
          * @since 1.0.0
          * @param object The object to clone
-         * @param deep Whether the clone should be deep or not
+         * @param deep Whether the clone should be deep or not. Default is `true`
          * @throws {CloneError} When the object specified is a symbol
          * @example
          *     const symbol = Symbol("Example");

@@ -270,6 +270,22 @@ describe(`Object.$clone.{
 
         expect(copied).toEqual(original);
         expect(copied).not.toBe(original);
+        expect(copied.b).not.toBe(original.b);
+
+        copied.b.c = 3;
+        expect(original.b.c).toBe(2);
+    });
+        
+    it("should clone objects shallowly", () => {
+        const original = { a: 1, b: { c: 2 } };
+        const copied = Object.$clone(original, false);
+        
+        expect(copied).toEqual(original);
+        expect(copied).not.toBe(original);
+        expect(copied.b).toBe(original.b);
+        
+        copied.b.c = 3;
+        expect(original.b.c).toBe(3);
     });
 
     it("clones arrays deeply", () => {
@@ -278,6 +294,25 @@ describe(`Object.$clone.{
 
         expect(copied).toEqual(arr);
         expect(copied).not.toBe(arr);
+    });
+
+    it("should shallow clone arrays", () => {
+        const object: [[number, number], { value: number }, ...(number[] | { value: number })[]] = [[1, 2], { value: 3 }];
+        const clone = Object.$clone(object, false);
+        
+        expect(clone).not.toBe(object);
+        
+        // Outer array is independent
+        clone.push([4]);
+        expect(object).toHaveLength(2);
+        
+        // Nested arrays are shared
+        clone[0]?.push(3);
+        expect(object[0]).toEqual([1, 2, 3]);
+        
+        // Nested objects are shared
+        clone[1].value = 4;
+        expect(object[1]?.value).toBe(4);
     });
 
     it("preserves prototype chain", () => {
@@ -308,6 +343,68 @@ describe(`Object.$clone.{
 
         expect(Object.$clone(obj)).toEqual(obj);
         expect(Object.$clone(arr)).toEqual(arr);
+    });
+
+    it("should clone dates, sets and maps correctly", () => {
+        const date = new Date(2024, 6, 22);
+        const set = new Set([1, 2, 3, 4, 5]);
+        const map = new Map([["x", 4], ["y", 2], ["z", 0]]);
+    
+        const copiedDate = Object.$clone(date, false);
+        const copiedSet = Object.$clone(set, false);
+        const copiedMap = Object.$clone(map, false);
+    
+        // Dates
+        expect(copiedDate).toEqual(date);
+        expect(copiedDate).not.toBe(date);
+    
+        copiedDate.setFullYear(2025);
+        expect(date.getFullYear()).toBe(2024);
+    
+        // Sets
+        expect(copiedSet).toEqual(set);
+        expect(copiedSet).not.toBe(set);
+    
+        copiedSet.add(6);
+        expect(set.has(6)).toBe(false);
+    
+        // Maps
+        expect(copiedMap).toEqual(map);
+        expect(copiedMap).not.toBe(map);
+    
+        copiedMap.set("x", 10);
+        expect(map.get("x")).toBe(4);
+    });
+
+    it("should deeply clone dates, sets and maps correctly", () => {
+        const date = new Date(2024, 6, 22);
+        const set = new Set([1, 2, 3, 4, 5]);
+        const map = new Map([["x", 4], ["y", 2], ["z", 0]]);
+    
+        const copiedDate = Object.$clone(date);
+        const copiedSet = Object.$clone(set);
+        const copiedMap = Object.$clone(map);
+    
+        // Dates
+        expect(copiedDate).toEqual(date);
+        expect(copiedDate).not.toBe(date);
+    
+        copiedDate.setFullYear(2025);
+        expect(date.getFullYear()).toBe(2024);
+    
+        // Sets
+        expect(copiedSet).toEqual(set);
+        expect(copiedSet).not.toBe(set);
+    
+        copiedSet.add(6);
+        expect(set.has(6)).toBe(false);
+    
+        // Maps
+        expect(copiedMap).toEqual(map);
+        expect(copiedMap).not.toBe(map);
+    
+        copiedMap.set("x", 10);
+        expect(map.get("x")).toBe(4);
     });
 });
 
