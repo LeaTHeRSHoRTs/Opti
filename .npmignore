@@ -4,19 +4,18 @@
 .idea/*
 *.iml
 *.log
-oxlint.config.ts
+ox*.config.ts
 
-# Code directories
-test/
-cli/
+# Source and tests
 src/
+internal/
+tests/
+cli/
 
-# Node
-**/node_modules
+# Development dependencies
+node_modules/
 .env
+.env.*
 
 # Generated
-**/coverage
-
-# Logs
-**/*.log
+**/coverage/

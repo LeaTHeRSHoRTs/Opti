@@ -3,6 +3,6 @@
     "compilerOptions": {
         "allowImportingTsExtensions": true
     },
-    "include": ["*.ts", "*.js"],
+    "include": ["**/*.ts", "**/*.js"],
     "exclude": ["src", "tests", "types", "coverage", "dist"]
 }

@@ -1,6 +1,9 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
+    define: {
+        __VERSION__: [1, 0, 0]
+    },
     build: {
         lib: {
             entry: "src/index.ts",

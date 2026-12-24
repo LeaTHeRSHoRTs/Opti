@@ -31,8 +31,8 @@ describe("Opti", () => {
         expect(version.major).toBe(1);
         expect(version.minor).toBe(0);
         expect(version.patch).toBe(0);
-        expect(version.toString()).toBe("1.0.0");
-        expect(version.toString(true)).toBe("1.0.0");
+        expect(version.toString()).toBe(__VERSION__.join('.'));
+        expect(version.toString(true)).toBe(__VERSION__.slice(0, 2).join('.'));
         expect(version.toString(false)).toBe("1.0");
     });
 });

@@ -3,7 +3,7 @@ import type {} from "../types/index.d.ts";
 if (typeof window === "undefined" || typeof document === "undefined") throw new Error("Opti requires a browser environment.");
 
 // Import helpers and rest of code
-const { weak, strong } = await import("./helpers");
+const { strong } = await import("./helpers");
 const Registry = await import("./registry");
 const Globals = await import("./globals");
 const Objects = await import("./objects");
@@ -20,10 +20,12 @@ export function throwPlaceholder(): never {
 strong(globalThis, "Opti", {
     value: {
         version() {
+            const [major, minor, patch] = __VERSION__;
+
             return {
-                major: 1,
-                minor: 0,
-                patch: 0,
+                major,
+                minor,
+                patch,
                 toString(includePatch = true) {
                     return `${this.major}.${this.minor}${includePatch ? "." + this.patch : ""}`;
                 }

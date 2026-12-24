@@ -19,7 +19,6 @@
         // JS Interop
         "allowJs": true,
         "checkJs": true,
-        "esModuleInterop": true,
 
         // Features and Emit
         "noEmit": true,
@@ -29,9 +28,10 @@
         "useDefineForClassFields": true,
         "experimentalDecorators": true,
 
-        // Libs
+        // Libs and types
         "lib": ["DOM", "DOM.Iterable", "ES2022"],
         "types": []
     },
+    "files": ["vite-globals.d.ts"],
     "exclude": ["**/node_modules/**", "**/dist/**"]
 }

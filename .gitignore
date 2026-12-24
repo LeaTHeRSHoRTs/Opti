@@ -1,16 +1,16 @@
 # Node
 **/node_modules
 .env
+.env.*
 
 # Generated
-**/dist
-**/bin
-**/coverage
+**/dist/
+**/coverage/
 
 # Logs
 **/*.log
 
-# Code editor folders
+# Code editors
 .vscode/*
 !.vscode/tasks.json
 !.vscode/launch.json
