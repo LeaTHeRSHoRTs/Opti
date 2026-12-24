@@ -2,7 +2,7 @@
     "name": "optijs",
     "version": "0.0.4",
     "private": false,
-    "description": "Lightweight DOM manipulation, styling, and utility extension for native JavaScript objects — without wrappers.",
+    "description": "Opti is a JavaScript and Typescript module that extends the built-in prototypes instead of using imports and wrappers.",
     "keywords": [
         "dom",
         "dom manipulation",
@@ -11,7 +11,8 @@
         "library",
         "opti",
         "optijs",
-        "utility",
+        "typescript",
+        "utilities",
         "web"
     ],
     "homepage": "https://github.com/LeaTHeRSHoRTs/Opti",
@@ -40,16 +41,14 @@
     },
     "scripts": {
         "lint": "oxlint src tests types",
-        "lint:fix": "oxlint --fix src tests types",
-        "format": "oxfmt",
-        "ox": "npm run format && npm run lint:fix",
-        "test": "vitest",
-        "typecheck": "npm run typecheck:src && npm run typecheck:types && npm run typecheck:tests",
-        "typecheck:src": "tsc -p src",
-        "typecheck:tests": "tsc -p tests",
-        "typecheck:types": "tsc -p types",
         "check": "npm run lint && npm run typecheck",
-        "build": "vite build"
+        "test": "vitest",
+        "typecheck": "tsc -p src && tsc -p types && tsc -p tests",
+        "format": "oxfmt",
+        "lint:fix": "oxlint --fix src tests types",
+        "fix": "npm run format && npm run lint:fix",
+        "build": "vite build",
+        "prepublishOnly": "npm run check && npm run build"
     },
     "devDependencies": {
         "@oxlint/plugins": "^1.96.0",
@@ -69,11 +68,6 @@
         "typescript": "^7.0.2",
         "vite": "^8.3.1",
         "vitest": "5.1.2"
-    },
-    "babel": {
-        "presets": [
-            "@babel/preset-env"
-        ]
     },
     "engines": {
         "node": ">=23.0.0"
