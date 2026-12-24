@@ -304,8 +304,8 @@ describe("Bool.Truthy<T>", () => {
     });
 
     it("should use its default type", () => {
-        expectTypeOf<Bool.Truthy<boolean>>().toEqualTypeOf<boolean>();
-        expectTypeOf<Bool.Truthy>().toEqualTypeOf<string | number | boolean | object | symbol>();
+        expectTypeOf<Bool.Truthy<boolean>>().toEqualTypeOf<true>();
+        expectTypeOf<Bool.Truthy>().toEqualTypeOf<string | number | true | object | symbol>();
     });
 
     it("should preserve broad types", () => {
