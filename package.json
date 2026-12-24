@@ -1,6 +1,6 @@
 {
     "name": "optijs",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "private": false,
     "description": "Opti is a JavaScript and Typescript module that extends the built-in prototypes instead of using imports and wrappers.",
     "keywords": [
@@ -31,12 +31,12 @@
     ],
     "type": "module",
     "sideEffects": true,
-    "main": "./dist/index.js",
+    "main": "./dist/opti.js",
     "types": "./types/index.d.ts",
     "exports": {
         ".": {
             "types": "./types/index.d.ts",
-            "import": "./dist/index.js"
+            "import": "./dist/opti.js"
         }
     },
     "scripts": {
