@@ -16,7 +16,7 @@ function parseUnit(unit: string): string | number {
     if (unit === "") return unit;
     if (/^0(?:\.0+)?[a-z%]+$/i.test(unit)) return 0;
     if (!isNaN(Number(unit))) return Number(unit);
-    
+
     return unit;
 }
 
@@ -48,7 +48,7 @@ export function leaving(callback: (this: Document, ev: Event) => unknown): void 
 
     document.addEventListener(
         "visibilitychange",
-        (e) => {
+        e => {
             if (document.visibilityState === "hidden") {
                 handler(e);
             }
@@ -61,10 +61,7 @@ export function documentCss(element: keyof HTMLElementTagNameMap): CSS.Object;
 export function documentCss(element: keyof HTMLElementTagNameMap, object: Obj.NullableValues<CSS.Object>): void;
 export function documentCss(element: string): Partial<Record<keyof CSSStyleDeclaration, string>>;
 export function documentCss(element: string, object: Obj.NullableValues<CSS.Object>): void;
-export function documentCss(
-    element: string,
-    object?: Obj.NullableValues<CSS.Object>
-): CSS.Object | void {
+export function documentCss(element: string, object?: Obj.NullableValues<CSS.Object>): CSS.Object | void {
     // Refine and validate the selector
     const selector = element.trim();
     if (!selector) throw new SyntaxError("Selector cannot be empty.");
@@ -107,7 +104,7 @@ export function documentCss(
     const newStyles: StringRecord<string | null> = {};
     for (const [prop, value] of Object.entries(object)) {
         if (value !== undefined) {
-            const kebab = prop.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
+            const kebab = prop.replace(/[A-Z]/g, m => `-${m.toLowerCase()}`);
             newStyles[kebab] = value === null ? null : value.toString();
         }
     }
@@ -170,7 +167,7 @@ export function getSiblings(this: ChildNode, inclusive?: boolean): Arr<ChildNode
     } else {
         return call(
             asArr,
-            siblings.filter((node) => !node.isSameNode(this))
+            siblings.filter(node => !node.isSameNode(this))
         );
     }
 }
@@ -206,8 +203,16 @@ export function css(this: HTMLElement): CSS.Object;
 export function css(this: HTMLElement, key: CSS.PropertyName): string | number;
 export function css(this: HTMLElement, key: CSS.PropertyName, value: string | number | null): void;
 export function css(this: HTMLElement, key: Obj.NullableValues<CSS.Object>): void;
-export function css(this: HTMLElement, key?: CSS.PropertyName | Obj.NullableValues<CSS.Object>, value?: string | number | null): CSS.Object | string | number | void;
-export function css(this: HTMLElement, key?: CSS.PropertyName | Obj.NullableValues<CSS.Object>, value?: string | number | null): CSS.Object | string | number | void {
+export function css(
+    this: HTMLElement,
+    key?: CSS.PropertyName | Obj.NullableValues<CSS.Object>,
+    value?: string | number | null
+): CSS.Object | string | number | void;
+export function css(
+    this: HTMLElement,
+    key?: CSS.PropertyName | Obj.NullableValues<CSS.Object>,
+    value?: string | number | null
+): CSS.Object | string | number | void {
     const icss = this.style;
 
     // If request for all styles
@@ -215,7 +220,7 @@ export function css(this: HTMLElement, key?: CSS.PropertyName | Obj.NullableValu
         // Return all styles
         const result: Record<string, string | number> = {};
         for (const prop of icss) {
-            const camelProp = call(toCase, prop, 'camel');
+            const camelProp = call(toCase, prop, "camel");
             const style = icss.getPropertyValue(prop).trim();
 
             result[camelProp] = parseUnit(style);
@@ -228,23 +233,23 @@ export function css(this: HTMLElement, key?: CSS.PropertyName | Obj.NullableValu
     if (typeof key === "string") {
         if (value === undefined) {
             // The user wants the current value
-            return parseUnit(icss.getPropertyValue(call(toCase, key, 'kebab')).trim());
+            return parseUnit(icss.getPropertyValue(call(toCase, key, "kebab")).trim());
         } else if (value === null) {
             // The user wants to remove the current value
-            icss.removeProperty(call(toCase, key, 'kebab'));
+            icss.removeProperty(call(toCase, key, "kebab"));
         } else {
             // There's a value as well
-            icss.setProperty(call(toCase, key, 'kebab'), value.toString());
+            icss.setProperty(call(toCase, key, "kebab"), value.toString());
         }
     } else {
         // Set multiple
         for (const [prop, ival] of Object.entries(key)) {
             if (ival === null) {
-                icss.removeProperty(call(toCase, prop, 'kebab'));
+                icss.removeProperty(call(toCase, prop, "kebab"));
                 continue;
             }
 
-            icss.setProperty(call(toCase, prop, 'kebab'), ival.toString());
+            icss.setProperty(call(toCase, prop, "kebab"), ival.toString());
         }
     }
 }
@@ -296,7 +301,7 @@ const defaultCopy: Required<Omit<ElementCopyOptions, "fallbackId">> = {
     copyStyles: true,
     copyAttributes: true,
     copyChildren: false,
-    copyAll: false,
+    copyAll: false
 };
 
 export function copy<T extends Element>(this: T, object: ElementCopyOptions): T;
@@ -316,13 +321,7 @@ export function copy<T extends Element>(this: T, childrenOrObject: boolean | Ele
         };
     }
 
-    const { 
-        copyAll,
-        copyAttributes,
-        copyChildren,
-        copyStyles,
-        fallbackId
-    } = options;
+    const { copyAll, copyAttributes, copyChildren, copyStyles, fallbackId } = options;
 
     // Check if there would be an ID conflict if cloned
     if (this.id !== "" && (fallbackId === undefined || fallbackId === this.id)) {
@@ -330,15 +329,13 @@ export function copy<T extends Element>(this: T, childrenOrObject: boolean | Ele
     }
 
     // Clone the element
-    const clone = copyAttributes || copyAll
-        ? this.cloneNode(false) as T
-        : document.createElementNS(this.namespaceURI, this.tagName) as T;
+    const clone = copyAttributes || copyAll ? (this.cloneNode(false) as T) : (document.createElementNS(this.namespaceURI, this.tagName) as T);
 
     // Set the ID afterwards to prevent ID conflicts, if the user specified they want to
     if (this.id !== "" && fallbackId !== null && fallbackId !== undefined) {
         clone.id = fallbackId;
     }
- 
+
     // Handle special elements separately
     if (this instanceof HTMLInputElement && clone instanceof HTMLInputElement) {
         clone.value = this.value;
@@ -352,10 +349,8 @@ export function copy<T extends Element>(this: T, childrenOrObject: boolean | Ele
     // Copy children
     if (copyChildren || copyAll) {
         for (const child of Array.from(this.childNodes)) {
-            const childCopy = child instanceof Element
-                ? call(copy, child, true)
-                : child.cloneNode(true);
-    
+            const childCopy = child instanceof Element ? call(copy, child, true) : child.cloneNode(true);
+
             clone.appendChild(childCopy);
         }
     }
@@ -437,7 +432,7 @@ export function val(this: HTMLInputElement): InputValueAccessor {
         },
         asDate() {
             if (self.type === "time") {
-                return ((value) => {
+                return (value => {
                     const [h, m, s] = value.split(":");
                     const [sec, ms] = (s ?? "0").split(".");
                     const innerDate = new Date();

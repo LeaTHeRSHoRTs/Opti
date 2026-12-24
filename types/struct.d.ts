@@ -169,7 +169,7 @@ declare global {
          * Struct.matches(["hello", true], values); // false
          */
         array<T extends readonly Struct[]>(...types: Arr.Present<T[number]>): Struct.Array<T[number]>;
-        
+
         /**
          * Creates a struct representing a union of multiple types
          *

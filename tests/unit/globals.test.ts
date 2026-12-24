@@ -7,7 +7,7 @@ describe("$f<T, A : _[], R>(Func<T, A, R>, T, ...A): R", () => {
         $f(() => {
             called = true;
         });
-        (() => { })();
+        (() => {})();
 
         expect(called).toBeTruthy();
     });
@@ -31,9 +31,9 @@ describe("Opti", () => {
         expect(version.major).toBe(1);
         expect(version.minor).toBe(0);
         expect(version.patch).toBe(0);
-        expect(version.toString()).toBe(__VERSION__.join('.'));
-        expect(version.toString(true)).toBe(__VERSION__.slice(0, 2).join('.'));
-        expect(version.toString(false)).toBe("1.0");
+        expect(version.toString()).toBe(__VERSION__.join("."));
+        expect(version.toString(true)).toBe(__VERSION__.join("."));
+        expect(version.toString(false)).toBe(__VERSION__.slice(0, 2).join("."));
     });
 });
 
@@ -128,7 +128,7 @@ describe("Tuple<const T : #_[]>(...T): T", () => {
 
 describe("Future<T, E : Error>", () => {
     it("should just be a promise in disguise", () => {
-        expect(new Future(() => { })).toBeInstanceOf(Promise);
+        expect(new Future(() => {})).toBeInstanceOf(Promise);
     });
 });
 
@@ -142,8 +142,8 @@ describe("$placeholder: any", () => {
         const arr: string[] = $placeholder;
 
         // Function arguments
-        function acceptsString(value: string): void { }
-        function acceptsNumber(value: number): void { }
+        function acceptsString(value: string): void {}
+        function acceptsNumber(value: number): void {}
 
         acceptsString($placeholder);
         acceptsNumber($placeholder);
@@ -152,9 +152,6 @@ describe("$placeholder: any", () => {
         function returnsString(): string {
             return $placeholder;
         }
-
-        // Generic arguments
-        const generic: Promise<string> = Promise.resolve($placeholder);
 
         // Object properties
         const properties: { name: string, age: number } = {

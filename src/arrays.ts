@@ -5,16 +5,16 @@ function arrType<T extends Class.Constructor | StringConstructor | NumberConstru
     array: unknown[],
     type: T
 ): array is Unboxed<T>[] {
-    return array.every((v) =>
+    return array.every(v =>
         type === String
             ? typeof v === "string"
             : type === Number
-                ? typeof v === "number"
-                : type === Boolean
-                    ? typeof v === "boolean"
-                    : type === Symbol
-                        ? typeof v === "symbol"
-                        : v instanceof type
+              ? typeof v === "number"
+              : type === Boolean
+                ? typeof v === "boolean"
+                : type === Symbol
+                  ? typeof v === "symbol"
+                  : v instanceof type
     );
 }
 

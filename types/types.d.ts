@@ -357,7 +357,7 @@ namespace El {
 
     /**
      * Extracts deprecated HTML tags from a HTMLElement type
-     * 
+     *
      * @opti
      * @since 1.0.0
      */
@@ -365,7 +365,7 @@ namespace El {
 
     /**
      * Extracts non-deprecated HTML tags from a HTMLElement type
-     * 
+     *
      * @opti
      * @since 1.0.0
      */
@@ -632,7 +632,7 @@ declare namespace Class {
      * @opti
      * @since 1.0.0
      */
-    type StaticFields<T extends Class> = Exclude<{ [K in keyof T]: T[K] extends Func ? never : K }[keyof T], 'prototype'>;
+    type StaticFields<T extends Class> = Exclude<{ [K in keyof T]: T[K] extends Func ? never : K }[keyof T], "prototype">;
 
     /**
      * Collects all the static properties of a class
@@ -813,7 +813,7 @@ declare namespace Obj {
      * @since 1.0.0
      */
     type Methods<T> = {
-        [K in keyof T]: T[K] extends (...args: _[]) => unknown ? K : never
+        [K in keyof T]: T[K] extends (...args: _[]) => unknown ? K : never;
     }[keyof T];
 
     /**
@@ -847,13 +847,11 @@ declare namespace Obj {
      * @since 1.0.0
      */
     type Writable<T> = {
-        [K in keyof T]-?:
-            T[K] extends Func
-                ? never
-                : (<U>() => U extends { -readonly [P in K]: T[K] } ? 1 : 2) extends
-                  (<U>() => U extends Pick<T, K> ? 1 : 2)
-                    ? K
-                    : never;
+        [K in keyof T]-?: T[K] extends Func
+            ? never
+            : (<U>() => U extends { -readonly [P in K]: T[K] } ? 1 : 2) extends <U>() => U extends Pick<T, K> ? 1 : 2
+              ? K
+              : never;
     }[keyof T];
 
     /**
@@ -866,7 +864,7 @@ declare namespace Obj {
 
     /**
      * Makes all values in the object `T` nullable
-     * 
+     *
      * @opti
      * @since 1.0.0
      */

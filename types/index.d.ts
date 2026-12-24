@@ -354,7 +354,7 @@ declare global {
          *
          */
         $parent(this: ChildNode): ParentNode | null;
-        
+
         /**
          * Gets the element's ancestor based on a css selector
          *
@@ -1171,7 +1171,7 @@ declare global {
 
         /**
          * Sorts an array by an expected type of sorting, as listed below:
-         * 
+         *
          * - Numerical arrays are sorted going small to large
          * - String arrays are sorted like sort
          * - Date arrays are sorted by earliest to latest
@@ -1318,7 +1318,7 @@ declare global {
          *
          */
         $memo<T extends Func>(func: T): T;
-        
+
         /**
          * Returns a debounced version of the provided function, delaying its execution until the specified
          * interval has elapsed since the last call.
@@ -1345,7 +1345,7 @@ declare global {
          *
          */
         $debounce<T, A extends unknown[], R>(func: Func<T, A, R>, ms: number): Func<T, A, Future<R>>;
-        
+
         /**
          * Returns a throttled version of the provided function, limiting its execution to at most once
          * per specified interval.

@@ -14,7 +14,7 @@ afterAll(() => {
 
 describe("Document.#.$ready((@Document, Event););", () => {
     it("should run on DOMContentLoaded", async () => {
-        const promise = new Promise<void>((resolve) => {
+        const promise = new Promise<void>(resolve => {
             document.$ready(() => {
                 expect(true).toBeTruthy();
                 resolve();
@@ -84,7 +84,7 @@ describe(`Document.#.$css.{
 
         expect(sheet).toBeDefined();
 
-        const rule = Array.from(sheet?.cssRules ?? []).find((r) => r instanceof CSSStyleRule && r.selectorText === "div.target") as CSSStyleRule | null;
+        const rule = Array.from(sheet?.cssRules ?? []).find(r => r instanceof CSSStyleRule && r.selectorText === "div.target") as CSSStyleRule | null;
 
         expect(rule).toBeDefined();
         expect(rule?.style.color).toBe("red");
@@ -133,7 +133,7 @@ describe(`Document.#.$css.{
         document.$css("div", {
             backgroundColor: "red",
             borderTopWidth: "2px",
-            marginLeft: "10px",
+            marginLeft: "10px"
         });
 
         const rule = document.styleSheets[0]?.cssRules[0];
@@ -159,11 +159,11 @@ describe(`Document.#.$css.{
     it("should remove CSS properties when given null", () => {
         document.$css("div", {
             color: "red",
-            backgroundColor: "blue",
+            backgroundColor: "blue"
         });
 
         document.$css("div", {
-            color: null,
+            color: null
         });
 
         const sheet = document.querySelector<HTMLStyleElement>("style[opti-styles]")?.sheet;
@@ -498,7 +498,7 @@ describe(`Element.#.$txt{
 
     it("should be able to set the content based on a function", () => {
         element.textContent = "Hello";
-        element.$txt((original) => original + "_World");
+        element.$txt(original => original + "_World");
         expect(element.textContent).toBe("Hello_World");
     });
 });
@@ -681,7 +681,6 @@ describe(`Element.#.$copy{
             value: "c",
             selected: true
         });
-
     });
 
     it("should be able to copy over children", () => {
@@ -711,7 +710,7 @@ describe(`Element.#.$copy{
 
     it("should support using all options using copyAll", () => {
         const copy = el.$copy({ copyAll: true });
-        
+
         expect(copy).toMatchObject<Partial<HTMLElement>>({
             tagName: "DIV",
             title: "My Title",
@@ -744,7 +743,7 @@ describe(`Element.#.$copy{
             copyAttributes: false,
             copyAll: true
         });
-        
+
         expect(copy).toMatchObject<Partial<HTMLElement>>({
             tagName: "DIV",
             title: "My Title",
@@ -964,7 +963,7 @@ describe("HTMLElement.#.$show();", () => {
     });
 
     it("should show the element", () => {
-        element.style.visibility = 'hidden';
+        element.style.visibility = "hidden";
         element.$show();
         expect(element.style.visibility).toBe("visible");
     });
@@ -1262,7 +1261,6 @@ describe("HTMLInputElement.#.$val: InputValueAccessor", () => {
         });
     });
 });
-
 
 describe("HTMLElement.#.$isVisible: boolean", () => {
     beforeAll(() => {

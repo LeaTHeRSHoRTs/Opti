@@ -122,7 +122,7 @@ export function clone<T>(object: T, deep: boolean = true): T {
 
     // Handle Arrays deeply
     if (Array.isArray(object)) {
-        return deep ? object.map(i => clone(i)) as T : [...object] as T;
+        return deep ? (object.map(i => clone(i)) as T) : ([...object] as T);
     }
 
     // Handle Maps
@@ -132,7 +132,7 @@ export function clone<T>(object: T, deep: boolean = true): T {
 
     // Handle Sets
     if (object instanceof Set) {
-        return new Set([...object].map(item => deep ? clone(item) : item)) as T;
+        return new Set([...object].map(item => (deep ? clone(item) : item))) as T;
     }
 
     // If it's not deep, clone using spreads
@@ -168,7 +168,10 @@ export function randomRange(minOrMax: number, max?: number): number {
 
 export function randomIntRange(minOrMax: number, max?: number): number {
     if (!Number.isInteger(minOrMax) || (max !== undefined && !Number.isInteger(max))) {
-        throw new ParameterError(FloatingPointError, "Cannot set the limit to a floating point number. Limits must be whole numbers (integers) on the function randomIntRange");
+        throw new ParameterError(
+            FloatingPointError,
+            "Cannot set the limit to a floating point number. Limits must be whole numbers (integers) on the function randomIntRange"
+        );
     }
 
     const min = max === undefined ? Math.min(0, minOrMax) : Math.min(minOrMax, max);

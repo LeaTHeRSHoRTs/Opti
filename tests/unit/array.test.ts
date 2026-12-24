@@ -63,7 +63,7 @@ describe("Array.<T>.$chunk(+size-): T[][]", () => {
         expect(result[1]).toHaveLength(2);
     });
 
-    it.each([0, -1, -2, -Infinity])("should throw a RangeError for invalid chunk size %i", (size) =>
+    it.each([0, -1, -2, -Infinity])("should throw a RangeError for invalid chunk size %i", size =>
         expect(() => [1, 2, 3].$chunk(size)).toThrow(parameterError(RangeError))
     );
 });
@@ -85,18 +85,18 @@ describe(`Array.<T>.$pluck.{
     });
 
     it("should be able to take values from arrays", () => {
-        const val = arr.$pluck((v) => typeof v === "boolean");
+        const val = arr.$pluck(v => typeof v === "boolean");
         expect(val).toBe(true);
         expect(arr).not.toContain(true);
     });
 
     it("should gracefully handle errors when the value isn't available", () => {
-        const val = arr.$pluck((v) => typeof v === "function" && v === true);
+        const val = arr.$pluck(v => typeof v === "function" && v === true);
         expect(val).toBe(null);
         expect(arr).toContain(true);
     });
 
-    it.each([-1, 6, 100, -Infinity, Infinity])("should throw a RangeError for invalid index %i", (index) =>
+    it.each([-1, 6, 100, -Infinity, Infinity])("should throw a RangeError for invalid index %i", index =>
         expect(() => [1, 2, 3, 4, 5].$pluck(index)).toThrow(parameterError(RangeError))
     );
 
@@ -108,7 +108,7 @@ describe(`Array.<T>.$pluck.{
         const values = [undefined];
 
         expect(values.$pluck(0)).toBe(null);
-        expect(values.$pluck((val) => val === undefined)).toBe(null);
+        expect(values.$pluck(val => val === undefined)).toBe(null);
     });
 });
 
@@ -120,13 +120,13 @@ describe("Array.<T>.$pluckLast(T => boolean): T??", () => {
     });
 
     it("should be able to take values from arrays", () => {
-        const val = arr.$pluckLast((v) => typeof v === "boolean");
+        const val = arr.$pluckLast(v => typeof v === "boolean");
         expect(val).toBe(false);
         expect(arr).not.toContain(false);
     });
 
     it("should return null when the item is not found", () => {
-        const val = arr.$pluckLast((v) => v === 7);
+        const val = arr.$pluckLast(v => v === 7);
         expect(val).toBe(null);
         expect(arr).toStrictEqual([1, true, 3, 4, false, 5]);
     });
@@ -134,7 +134,7 @@ describe("Array.<T>.$pluckLast(T => boolean): T??", () => {
     it("should not convert undefined to null", () => {
         const undefArr = [1, undefined, 3];
 
-        expect(undefArr.$pluckLast((v) => v === undefined)).toBeUndefined();
+        expect(undefArr.$pluckLast(v => v === undefined)).toBeUndefined();
         expect(undefArr).toEqual([1, 3]);
     });
 
@@ -142,7 +142,7 @@ describe("Array.<T>.$pluckLast(T => boolean): T??", () => {
         const holeArr = [1, 2, 3];
         delete holeArr[2];
 
-        expect(holeArr.$pluckLast((v) => v === 1)).toBe(1);
+        expect(holeArr.$pluckLast(v => v === 1)).toBe(1);
         expect(holeArr).toHaveLength(2);
     });
 });
@@ -172,7 +172,7 @@ describe("Array.<T>.$insert(+index-, ...T);", () => {
         expect(arr).toEqual([1, 4, undefined, 3]);
     });
 
-    it.each([-1, -Infinity, Infinity])("should throw a ParameterError for invalid index value %i", (index) => {
+    it.each([-1, -Infinity, Infinity])("should throw a ParameterError for invalid index value %i", index => {
         expect(() => [1, 2, 3].$insert(index, 4)).toThrow(parameterError(RangeError));
     });
 });
@@ -202,14 +202,14 @@ describe("Array.<T>.$relocate(+index-, +offset-): number??", () => {
         expect(arr).toHaveLength(3);
     });
 
-    it.each([-Infinity, Infinity])("should handle the invalid offset %i by returning null", (offset) => {
+    it.each([-Infinity, Infinity])("should handle the invalid offset %i by returning null", offset => {
         const arr = [1, 2, 3];
 
         expect(arr.$relocate(0, offset)).toBe(null);
         expect(arr).toStrictEqual([1, 2, 3]);
     });
 
-    it.each([-Infinity, Infinity])("should handle the invalid index %i by throwing", (index) => {
+    it.each([-Infinity, Infinity])("should handle the invalid index %i by throwing", index => {
         const arr = [1, 2, 3];
 
         expect(() => arr.$relocate(index, 1)).toThrow(parameterError(RangeError));
@@ -233,14 +233,14 @@ describe("Array.<T>.$relocateTo(+index-, +location-): number??", () => {
         expect(arr).toHaveLength(3);
     });
 
-    it.each([-1, 4, 100, -Infinity, Infinity])("should throw for invalid source index %i", (index) => {
+    it.each([-1, 4, 100, -Infinity, Infinity])("should throw for invalid source index %i", index => {
         const arr = [1, 2, 3];
 
         expect(() => arr.$relocateTo(index, 1)).toThrow(parameterError(RangeError));
         expect(arr).toStrictEqual([1, 2, 3]);
     });
 
-    it.each([-1, 3, 4, -Infinity, Infinity])("should handle invalid destination index %i", (index) => {
+    it.each([-1, 3, 4, -Infinity, Infinity])("should handle invalid destination index %i", index => {
         const arr = [1, 2, 3];
 
         expect(() => arr.$relocateTo(0, index)).toThrow(parameterError(RangeError));
@@ -269,9 +269,9 @@ describe(`Array.<T>.$replace.{
     });
 
     it("should be able to replace the first value that succeed the searcher function", () => {
-        const value1 = arr1.$replace((v) => v > 5, 4);
-        const value2 = arr2.$replace((v) => v.includes("Y"), "D");
-        const value3 = arr3.$replace((v) => "y" in v && "z" in v, { c: 3, d: 4 });
+        const value1 = arr1.$replace(v => v > 5, 4);
+        const value2 = arr2.$replace(v => v.includes("Y"), "D");
+        const value3 = arr3.$replace(v => "y" in v && "z" in v, { c: 3, d: 4 });
 
         expect(value1).toBe(100);
         expect(value2).toBe("Y");
@@ -305,7 +305,7 @@ describe(`Array.<T>.$replace.{
     it("should return null when the predicate finds no match", () => {
         const arr = [1, 2, 3];
 
-        expect(arr.$replace((v) => v > 10, 4)).toBe(null);
+        expect(arr.$replace(v => v > 10, 4)).toBe(null);
         expect(arr).toStrictEqual([1, 2, 3]);
     });
 
@@ -325,7 +325,7 @@ describe(`Array.<T>.$replace.{
         expect(arr).toHaveLength(3);
     });
 
-    it.each([-1, 4, 100, -Infinity, Infinity])("should handle invalid index %i", (index) => {
+    it.each([-1, 4, 100, -Infinity, Infinity])("should handle invalid index %i", index => {
         const arr = [1, 2, 3];
 
         expect(() => arr.$replace(index, 4)).toThrow(

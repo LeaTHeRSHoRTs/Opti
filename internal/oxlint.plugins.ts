@@ -1,5 +1,5 @@
-import { Project } from "ts-morph";
 import { definePlugin, defineRule } from "@oxlint/plugins";
+import { Project } from "ts-morph";
 import * as ts from "typescript";
 
 const project = new Project({
@@ -28,9 +28,9 @@ const validatedThrows = defineRule({
         function getThrowsTypes(declaration: ts.Node): string[] {
             return ts
                 .getJSDocTags(declaration)
-                .filter((tag) => tag.tagName.text === "throws" || tag.tagName.text === "exception")
-                .map((tag) => {
-                    const typeExpression = tag.getChildren().find((child) => ts.isJSDocTypeExpression(child));
+                .filter(tag => tag.tagName.text === "throws" || tag.tagName.text === "exception")
+                .map(tag => {
+                    const typeExpression = tag.getChildren().find(child => ts.isJSDocTypeExpression(child));
 
                     return typeExpression
                         ? typeExpression
@@ -103,9 +103,9 @@ const validatedThrows = defineRule({
                 if (!targetSymbol || !implementationSymbol) return;
 
                 // The .d.ts declaration is the source of truth.
-                const declarations = getDeclarations(targetSymbol).filter((declaration) => declaration.getSourceFile().isDeclarationFile);
+                const declarations = getDeclarations(targetSymbol).filter(declaration => declaration.getSourceFile().isDeclarationFile);
 
-                const implementations = getDeclarations(implementationSymbol).filter((declaration) => !declaration.getSourceFile().isDeclarationFile);
+                const implementations = getDeclarations(implementationSymbol).filter(declaration => !declaration.getSourceFile().isDeclarationFile);
 
                 if (!declarations.length || !implementations.length) return;
 

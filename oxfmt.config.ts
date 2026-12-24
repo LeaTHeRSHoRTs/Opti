@@ -1,7 +1,7 @@
 import { defineConfig } from "oxfmt";
 
 export default defineConfig({
-    arrowParens: 'avoid',
+    arrowParens: "avoid",
     printWidth: 160,
     tabWidth: 4,
     useTabs: false,
@@ -9,16 +9,7 @@ export default defineConfig({
     singleQuote: false,
     sortImports: {
         internalPattern: ["./", "../"],
-        groups: [
-            "type-external",
-            "type-internal",
-            "builtin", 
-            "external",
-            ["internal", "subpath"], 
-            ["parent", "sibling", "index"], 
-            "style", 
-            "unknown"
-        ]
+        groups: ["type-external", "type-internal", "builtin", "external", ["internal", "subpath"], ["parent", "sibling", "index"], "style", "unknown"]
     },
     trailingComma: "none"
 });

@@ -30,14 +30,19 @@
     ],
     "type": "module",
     "sideEffects": true,
+    "main": "./dist/index.js",
+    "types": "./types/index.d.ts",
     "exports": {
-        "opti": {
-            "types": "./types/index.d.ts"
+        ".": {
+            "types": "./types/index.d.ts",
+            "import": "./dist/index.js"
         }
     },
     "scripts": {
         "lint": "oxlint src tests types",
+        "lint:fix": "oxlint --fix src tests types",
         "format": "oxfmt",
+        "ox": "npm run format && npm run lint:fix",
         "test": "vitest",
         "typecheck": "npm run typecheck:src && npm run typecheck:types && npm run typecheck:tests",
         "typecheck:src": "tsc -p src",

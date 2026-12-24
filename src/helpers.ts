@@ -17,35 +17,26 @@ export function placeholderFunc(): any {
 
 type SpecPropertyDescriptor<T, V> =
     | {
-        value?: V;
-        writable?: boolean;
-        enumerable?: boolean;
-    } | {
-        get?: (this: T) => V;
-        set?: (this: T, v: V) => void;
-        writable?: never;
-        enumerable?: boolean;
-    };
+          value?: V;
+          writable?: boolean;
+          enumerable?: boolean;
+      }
+    | {
+          get?: (this: T) => V;
+          set?: (this: T, v: V) => void;
+          writable?: never;
+          enumerable?: boolean;
+      };
 
 type OwnProperties<T> = {
     // oxlint-disable-next-line typescript/no-wrapper-object-types typescript/no-restricted-types
-    [K in keyof T as K extends keyof Object ? never : K]: T[K]
+    [K in keyof T as K extends keyof Object ? never : K]: T[K];
 };
-export function weak<T extends object>(
-    obj: T,
-    props: Partial<OwnProperties<T>>
-): void;
-export function weak<T extends object, K extends keyof T>(
-    obj: T,
-    key: K,
-    value: SpecPropertyDescriptor<T, T[K]>
-): void;
-export function weak<T extends object>(
-    obj: T,
-    keyOrProps: PropertyKey | Partial<T>,
-    value?: PropertyDescriptor
-): void {
-    if (typeof keyOrProps !== 'object') { // Individual
+export function weak<T extends object>(obj: T, props: Partial<OwnProperties<T>>): void;
+export function weak<T extends object, K extends keyof T>(obj: T, key: K, value: SpecPropertyDescriptor<T, T[K]>): void;
+export function weak<T extends object>(obj: T, keyOrProps: PropertyKey | Partial<T>, value?: PropertyDescriptor): void {
+    if (typeof keyOrProps !== "object") {
+        // Individual
         if (Object.hasOwn(obj, keyOrProps)) {
             console.warn(`[Opti] Failed to assign ${String(keyOrProps)} to object ${obj.constructor.name}. Property is already defined`);
             return;
@@ -74,21 +65,11 @@ export function weak<T extends object>(
     }
 }
 
-export function strong<T extends object>(
-    obj: T,
-    props: Partial<OwnProperties<T>>
-): void;
-export function strong<T extends object, K extends keyof T>(
-    obj: T,
-    key: K,
-    value: SpecPropertyDescriptor<T, T[K]>
-): void;
-export function strong<T extends object>(
-    obj: T,
-    keyOrProps: PropertyKey | Partial<T>,
-    value?: PropertyDescriptor
-): void {
-    if (typeof keyOrProps !== 'object') { // Individual
+export function strong<T extends object>(obj: T, props: Partial<OwnProperties<T>>): void;
+export function strong<T extends object, K extends keyof T>(obj: T, key: K, value: SpecPropertyDescriptor<T, T[K]>): void;
+export function strong<T extends object>(obj: T, keyOrProps: PropertyKey | Partial<T>, value?: PropertyDescriptor): void {
+    if (typeof keyOrProps !== "object") {
+        // Individual
         if (Object.hasOwn(obj, keyOrProps)) {
             throw new ReferenceError(`[Opti] Failed to assign ${String(keyOrProps)} to object ${obj.constructor.name}. Property is already defined`);
         }

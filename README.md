@@ -1,6 +1,6 @@
 # Opti
 
-*Power that's simply there*
+_Power that's simply there_
 
 [![npm version](https://img.shields.io/npm/v/opti)](https://www.npmjs.com/package/optijs)
 [![bundlephobia](https://img.shields.io/bundlephobia/minzip/optijs)](https://bundlephobia.com/result?p=optijs)
@@ -11,6 +11,7 @@ Opti (also known as Opti.js) is a JavaScript and Typescript module that extends 
 ## Installation and Usage
 
 ### Requirements
+
 - A modern browser supporting ES modules and import maps when using the CDN.
 - **Optional:** Node.js and npm for installing Opti's TypeScript declarations through npm.
 
@@ -20,13 +21,14 @@ Opti can be used directly in the browser through an import map, without requirin
 
 ```html
 <script type="importmap">
-{
-    "imports": {
-        "opti": "https://cdn.jsdelivr.net/npm/optijs@1.0.0/+esm"
+    {
+        "imports": {
+            "opti": "https://cdn.jsdelivr.net/npm/optijs@1.0.0/+esm"
+        }
     }
-}
 </script>
 ```
+
 jsDelivr is used in this example, but any CDN capable of delivering browser-compatible ES modules can be used.
 
 Once configured, Opti can be imported from any module using its package name:

@@ -118,8 +118,12 @@ describe("Struct.matches<T>(*value*, Struct<T>): value is Struct.Unwrap<T>", () 
 
     it("should match functions", () => {
         expect(Struct.matches(() => {}, Struct.Function)).toBe(true);
-        expect(Struct.matches((value: string) => value + '.', Struct.Function)).toBe(true);
-        expect(Struct.matches(function(val: unknown) { throw val; }, Struct.Function)).toBe(true);
+        expect(Struct.matches((value: string) => value + ".", Struct.Function)).toBe(true);
+        expect(
+            Struct.matches(function (val: unknown) {
+                throw val;
+            }, Struct.Function)
+        ).toBe(true);
     });
 
     it("should reject arrays as objects", () => {
@@ -204,11 +208,7 @@ describe("Struct.union<const T : #[Struct, Struct, ...Struct]>(...T): Struct<T[n
         const values = Struct.array(Struct.Number);
 
         const union1 = Struct.union(person, values);
-        const union2 = Struct.union(
-            Struct.object({ enabled: Struct.Boolean }),
-            Struct.array(Struct.String),
-            Struct.Null
-        );
+        const union2 = Struct.union(Struct.object({ enabled: Struct.Boolean }), Struct.array(Struct.String), Struct.Null);
 
         // Object | Array
         expect(Struct.matches({ name: "Alex", age: 20 }, union1)).toBe(true);
@@ -223,7 +223,6 @@ describe("Struct.union<const T : #[Struct, Struct, ...Struct]>(...T): Struct<T[n
         expect(Struct.matches({ enabled: "yes" }, union2)).toBe(false);
         expect(Struct.matches([1, 2, 3], union2)).toBe(false);
         expect(Struct.matches(undefined, union2)).toBe(false);
-
     });
 });
 
@@ -270,21 +269,40 @@ describe("Struct.array<T : #Struct[]>(...types: Arr.Present<T[number]>): Struct.
 
         const arr = Struct.array(Person);
 
-        expect(Struct.matches([
-            { name: "John", age: 22 },
-            { name: "Mary", age: 25 }
-        ], arr)).toBe(true);
+        expect(
+            Struct.matches(
+                [
+                    { name: "John", age: 22 },
+                    { name: "Mary", age: 25 }
+                ],
+                arr
+            )
+        ).toBe(true);
 
-        expect(Struct.matches([
-            { name: "John", age: "22" }
-        ], arr)).toBe(false);
+        expect(Struct.matches([{ name: "John", age: "22" }], arr)).toBe(false);
     });
 
     it("should support nested arrays", () => {
         const arr = Struct.array(Struct.array(Struct.Number));
 
-        expect(Struct.matches([[1, 2], [3, 4]], arr)).toBe(true);
-        expect(Struct.matches([[1, 2], ["3", 4]], arr)).toBe(false);
+        expect(
+            Struct.matches(
+                [
+                    [1, 2],
+                    [3, 4]
+                ],
+                arr
+            )
+        ).toBe(true);
+        expect(
+            Struct.matches(
+                [
+                    [1, 2],
+                    ["3", 4]
+                ],
+                arr
+            )
+        ).toBe(false);
     });
 
     it("should support arrays containing different complex structures", () => {
@@ -341,21 +359,31 @@ describe("Struct.object<T extends Record<Key, Struct>>(obj: T): Struct.Object<T>
             })
         });
 
-        expect(Struct.matches({
-            name: "John",
-            address: {
-                street: "Main Street",
-                number: 12
-            }
-        }, Person)).toBe(true);
+        expect(
+            Struct.matches(
+                {
+                    name: "John",
+                    address: {
+                        street: "Main Street",
+                        number: 12
+                    }
+                },
+                Person
+            )
+        ).toBe(true);
 
-        expect(Struct.matches({
-            name: "John",
-            address: {
-                street: "Main Street",
-                number: "12"
-            }
-        }, Person)).toBe(false);
+        expect(
+            Struct.matches(
+                {
+                    name: "John",
+                    address: {
+                        street: "Main Street",
+                        number: "12"
+                    }
+                },
+                Person
+            )
+        ).toBe(false);
     });
 
     it("should support array properties", () => {
@@ -364,15 +392,25 @@ describe("Struct.object<T extends Record<Key, Struct>>(obj: T): Struct.Object<T>
             friends: Struct.array(Struct.String)
         });
 
-        expect(Struct.matches({
-            name: "John",
-            friends: ["Mary", "Alex"]
-        }, Person)).toBe(true);
+        expect(
+            Struct.matches(
+                {
+                    name: "John",
+                    friends: ["Mary", "Alex"]
+                },
+                Person
+            )
+        ).toBe(true);
 
-        expect(Struct.matches({
-            name: "John",
-            friends: [123]
-        }, Person)).toBe(false);
+        expect(
+            Struct.matches(
+                {
+                    name: "John",
+                    friends: [123]
+                },
+                Person
+            )
+        ).toBe(false);
     });
 
     it("should support properties with union types", () => {
@@ -422,10 +460,10 @@ describe("Struct.object<T extends Record<Key, Struct>>(obj: T): Struct.Object<T>
             name: Struct.String,
             age: undefined
         };
-    
+
         //@ts-expect-error
         const struct = Struct.object(obj);
-    
+
         expect(Struct.matches({ name: "Alice" }, struct)).toBe(true);
         expect(Struct.matches({ name: "Alice", age: 25 }, struct)).toBe(true);
         expect(Struct.matches({ name: 123 }, struct)).toBe(false);

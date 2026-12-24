@@ -80,7 +80,7 @@ strong(Node.prototype, {
     $parent: Dom.getParent,
     $ancestor: Dom.getAncestor,
     $siblings: Dom.getSiblings,
-    $children: Dom.getChildren,
+    $children: Dom.getChildren
 });
 
 strong(Element.prototype, {
@@ -91,31 +91,31 @@ strong(Element.prototype, {
     $removeClass: Dom.removeClass,
     $toggleClass: Dom.toggleClass,
     $hasClass: Dom.hasClass,
-    $attr: Dom.attr,
+    $attr: Dom.attr
 });
 strong(HTMLElement.prototype, {
     $css: Dom.css,
     $show: Dom.show,
     $hide: Dom.hide,
-    $toggle: Dom.toggle,
+    $toggle: Dom.toggle
 });
 
 strong(HTMLElement.prototype, "$isVisible", { get: Dom.isVisible });
 strong(HTMLInputElement.prototype, "$val", { get: Dom.val });
 strong(HTMLFormElement.prototype, {
-    $serialize: Dom.serialize,
+    $serialize: Dom.serialize
 });
 
 strong(NodeList.prototype, {
     $addClass: Dom.addClassList,
     $removeClass: Dom.removeClassList,
-    $toggleClass: Dom.toggleClassList,
+    $toggleClass: Dom.toggleClassList
 });
 
 strong(HTMLCollection.prototype, {
     $addClass: Dom.addClassList,
     $removeClass: Dom.removeClassList,
-    $toggleClass: Dom.toggleClassList,
+    $toggleClass: Dom.toggleClassList
 });
 
 strong(String.prototype, {
@@ -123,11 +123,11 @@ strong(String.prototype, {
     $removeCaptured: Primitives.removeCaptured,
     $contains: Primitives.contains,
     $capitalize: Primitives.capitalize,
-    $toCase: Primitives.toCase,
+    $toCase: Primitives.toCase
 });
 
 strong(Number.prototype, {
-    $repeat: Primitives.repeat,
+    $repeat: Primitives.repeat
 });
 
 strong(Function, {

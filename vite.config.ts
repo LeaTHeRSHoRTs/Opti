@@ -12,7 +12,7 @@ export default defineConfig({
         },
         outDir: "dist",
         emptyOutDir: true,
-        minify: 'oxc',
+        minify: "oxc",
         rolldownOptions: {
             output: {
                 codeSplitting: false,
