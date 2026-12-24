@@ -1,9 +1,9 @@
-import type {} from "../types/index.d.ts";
+import type {} from "../../types/index.js";
 
 if (typeof window === "undefined" || typeof document === "undefined") throw new Error("Opti requires a browser environment.");
 
 // Import helpers and rest of code
-const { strong } = await import("./helpers");
+const { strong } = await import("../helpers.js");
 const Registry = await import("./registry");
 const Globals = await import("./globals");
 const Objects = await import("./objects");

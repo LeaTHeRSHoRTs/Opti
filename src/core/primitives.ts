@@ -1,4 +1,4 @@
-import call from "./helpers";
+import call from "../helpers";
 
 //* Number
 export function repeat(this: number, iterator: (i: number) => void): void {

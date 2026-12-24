@@ -1,5 +1,5 @@
 import { unique } from "./arrays";
-import call from "./helpers";
+import call from "../helpers";
 
 type _StructType =
     | {

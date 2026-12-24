@@ -1,6 +1,6 @@
 import { asArr } from "./arrays";
 import { CopyError, RuntimeError } from "./errors";
-import call from "./helpers";
+import call from "../helpers";
 import { toCase } from "./primitives";
 
 /* Helpers */
